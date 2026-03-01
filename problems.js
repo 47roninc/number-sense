@@ -547,6 +547,63 @@ const TOPICS = [
               { q: "50 × (3/5) = ___", a: 30 },
               { q: "12 × (12/5) = ___", a: "144/5" }
             ]
+          },
+          {
+            id: "1.5.3",
+            name: "Binomial Approximation",
+            trick: "<strong>Trick: (1+x)ⁿ ≈ 1 + nx for small |x|. Higher-order terms are negligible.</strong><ul><li>First-order binomial approximation: (1+x)ⁿ ≈ 1+nx when x is small.</li><li>Example: (1.02)⁵ ≈ 1+5(0.02) = <strong>1.10</strong>. (Exact: 1.1041.)</li><li>Example: (0.98)⁴ = (1−0.02)⁴ ≈ 1−4(0.02) = <strong>0.92</strong>.</li><li>Example: (0.99)³ ≈ 1−3(0.01) = <strong>0.97</strong>.</li><li>The dropped term is proportional to x², so accuracy improves as x→0.</li></ul>",
+            problems: [
+              { q: "(1.02)⁵ ≈ ___ (binomial approx, 2 decimal places)", a: "1.10" },
+              { q: "(0.98)⁴ ≈ ___ (binomial approx, 2 decimal places)", a: "0.92" },
+              { q: "(1.03)² ≈ ___ (binomial approx)", a: "1.06" },
+              { q: "(1+x)ⁿ ≈ ___ for small x", a: "1+nx" },
+              { q: "(0.99)³ ≈ ___ (binomial approx, 2 decimal places)", a: "0.97" },
+              { q: "(1.05)⁴ ≈ ___ (binomial approx, 2 decimal places)", a: "1.20" },
+              { q: "(1.01)¹⁰ ≈ ___ (binomial approx, 2 decimal places)", a: "1.10" },
+              { q: "(0.96)⁵ ≈ ___ (binomial approx, 2 decimal places)", a: "0.80" },
+              { q: "(1.04)³ ≈ ___ (binomial approx, 2 decimal places)", a: "1.12" },
+              { q: "For small x, which term is dropped in (1+x)² ≈ 1+2x?", a: "x²" },
+              { q: "(1.02)¹⁰ ≈ ___ (binomial approx, 2 decimal places)", a: "1.20" },
+              { q: "(0.97)³ ≈ ___ (binomial approx, 2 decimal places)", a: "0.91" }
+            ]
+          },
+          {
+            id: "1.5.4",
+            name: "Multiplying by a Number Near a Round Number",
+            trick: "<strong>Trick: A × (R ± d) = A×R ± A×d. Use a nearby round number plus a small offset.</strong><ul><li>Example: 47×99 = 47×100 − 47 = 4700 − 47 = <strong>4653</strong>.</li><li>Example: 53×101 = 53×100 + 53 = 5300 + 53 = <strong>5353</strong>.</li><li>Example: 36×48 = 36×50 − 36×2 = 1800 − 72 = <strong>1728</strong>.</li><li>Choose the round number closest to minimize the offset calculation.</li><li>Also: 7 × (8/7) = 8 (multiply by a fraction just above 1).</li></ul>",
+            problems: [
+              { q: "47 × 99 = ___", a: 4653 },
+              { q: "53 × 101 = ___", a: 5353 },
+              { q: "36 × 48 = ___", a: 1728 },
+              { q: "24 × 98 = ___", a: 2352 },
+              { q: "63 × 101 = ___", a: 6363 },
+              { q: "45 × 99 = ___", a: 4455 },
+              { q: "75 × 102 = ___", a: 7650 },
+              { q: "88 × 99 = ___", a: 8712 },
+              { q: "32 × 51 = ___", a: 1632 },
+              { q: "67 × 98 = ___", a: 6566 },
+              { q: "7 × (8/7) = ___", a: 8 },
+              { q: "12 × (13/12) = ___", a: 13 }
+            ]
+          },
+          {
+            id: "1.5.5",
+            name: "Identity: n² + n = n(n+1)",
+            trick: "<strong>Trick: n² + n = n(n+1). Also: (n+1)²−(n+1) = n(n+1). So n²+n = (n+1)²−(n+1).</strong><ul><li>n²+n factors as n(n+1), the product of two consecutive integers.</li><li>This is always even. It equals the (n)th pronic (oblong) number.</li><li>Example: 7²+7 = 56 = 7×8 = 8²−8.</li><li>Sum of first n even numbers = n(n+1). Example: 2+4+6+...+2n = n(n+1).</li><li>Example: 2+4+6+8+10 = 5×6 = <strong>30</strong>.</li></ul>",
+            problems: [
+              { q: "7² + 7 = ___", a: 56 },
+              { q: "12² + 12 = ___", a: 156 },
+              { q: "n² + n = ___ (factored form)", a: "n(n+1)" },
+              { q: "10² + 10 = ___", a: 110 },
+              { q: "15² + 15 = ___", a: 240 },
+              { q: "8² + 8 = ___", a: 72 },
+              { q: "If n = 9, what is n² + n?", a: 90 },
+              { q: "2 + 4 + 6 + 8 + 10 = ___", a: 30 },
+              { q: "2 + 4 + 6 + ... + 20 = ___", a: 110 },
+              { q: "20² + 20 = ___", a: 420 },
+              { q: "(n+1)² − (n+1) = ___ (simplified)", a: "n(n+1)" },
+              { q: "5² + 5 = ___", a: 30 }
+            ]
           }
         ]
       }
@@ -807,6 +864,50 @@ const TOPICS = [
             ]
           }
         ]
+      },
+      {
+        id: "2.5",
+        name: "Subtraction Tricks",
+        categories: [
+          {
+            id: "2.5.1",
+            name: "Complement Method (Subtracting from Powers of 10)",
+            trick: "<strong>Trick: 10ⁿ − N = complement. Subtract each digit from 9, then add 1 to the last digit.</strong><ul><li>10's complement of N: subtract each digit from 9, add 1 to rightmost → gives 10ⁿ−N.</li><li>9's complement of N: subtract each digit from 9 (no +1 at end).</li><li>Example: 1000 − 374 → 9's complement = 625 → add 1 → <strong>626</strong>.</li><li>Example: 10000 − 3765 → complement of 3765: 9999−3765=6234, +1=<strong>6235</strong>.</li><li>Useful for mental subtraction from round numbers.</li></ul>",
+            problems: [
+              { q: "1000 − 374 = ___", a: 626 },
+              { q: "1000 − 237 = ___", a: 763 },
+              { q: "1000 − 861 = ___", a: 139 },
+              { q: "100 − 63 = ___", a: 37 },
+              { q: "1000 − 508 = ___", a: 492 },
+              { q: "What is the 9's complement of 374?", a: 625 },
+              { q: "What is the 10's complement of 374?", a: 626 },
+              { q: "10000 − 3765 = ___", a: 6235 },
+              { q: "1000 − 999 = ___", a: 1 },
+              { q: "100 − 47 = ___", a: 53 },
+              { q: "10000 − 4321 = ___", a: 5679 },
+              { q: "What is the 9's complement of 258?", a: 741 }
+            ]
+          },
+          {
+            id: "2.5.2",
+            name: "Fraction Subtraction: Consecutive Pattern",
+            trick: "<strong>Trick: N/(N+1) − (N−1)/N = 1/(N(N+1)). Recognize the pattern to instantly find small differences.</strong><ul><li>Consecutive fractions: a/b − c/d = (ad−bc)/(bd).</li><li>Pattern: if fractions are n/(n+1) − (n−1)/n = 1/(n(n+1)).</li><li>Example: 3/4 − 2/3 = (9−8)/12 = <strong>1/12</strong>.</li><li>Example: 5/6 − 4/5 = (25−24)/30 = <strong>1/30</strong>.</li><li>Example: 7/8 − 6/7 = (49−48)/56 = <strong>1/56</strong>.</li></ul>",
+            problems: [
+              { q: "3/4 − 2/3 = ___", a: "1/12" },
+              { q: "5/6 − 4/5 = ___", a: "1/30" },
+              { q: "7/8 − 6/7 = ___", a: "1/56" },
+              { q: "4/5 − 3/4 = ___", a: "1/20" },
+              { q: "2/3 − 1/2 = ___", a: "1/6" },
+              { q: "6/7 − 5/6 = ___", a: "1/42" },
+              { q: "N/(N+1) − (N−1)/N = ___ (simplified form)", a: "1/(N(N+1))" },
+              { q: "5/4 − 4/3 = ___", a: "1/12" },
+              { q: "9/10 − 8/9 = ___", a: "1/90" },
+              { q: "3/5 − 2/5 = ___", a: "1/5" },
+              { q: "7/6 − 5/6 = ___", a: "1/3" },
+              { q: "10/11 − 9/10 = ___", a: "1/110" }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -999,6 +1100,50 @@ const TOPICS = [
               { q: "What fraction equals 0.5454...?", a: "6/11" },
               { q: "What fraction equals 0.0833...?", a: "1/12" },
               { q: "What fraction equals 0.16666...?", a: "1/6" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "3.4",
+        name: "Mental Division Techniques",
+        categories: [
+          {
+            id: "3.4.1",
+            name: "Dividing by 9 — Running Sum Method",
+            trick: "<strong>Trick: Divide N by 9 by accumulating a running sum of digits left to right. Final sum mod 9 is the remainder.</strong><ul><li>Shortcut: the digit sum of N gives N mod 9. So 9 divides N iff sum of digits is divisible by 9.</li><li>For the quotient: N ÷ 9 ≈ N/9. For exact value, just divide normally if needed.</li><li>Example: 153 ÷ 9 = 17 (check: 1+5+3=9 → divisible by 9).</li><li>Example: 2376 ÷ 9: 2+3+7+6=18 → divisible by 9 → quotient 264.</li><li>Any number is divisible by 9 iff its digit sum is divisible by 9.</li></ul>",
+            problems: [
+              { q: "153 ÷ 9 = ___", a: 17 },
+              { q: "207 ÷ 9 = ___", a: 23 },
+              { q: "342 ÷ 9 = ___", a: 38 },
+              { q: "459 ÷ 9 = ___", a: 51 },
+              { q: "567 ÷ 9 = ___", a: 63 },
+              { q: "765 ÷ 9 = ___", a: 85 },
+              { q: "891 ÷ 9 = ___", a: 99 },
+              { q: "1044 ÷ 9 = ___", a: 116 },
+              { q: "1233 ÷ 9 = ___", a: 137 },
+              { q: "2376 ÷ 9 = ___", a: 264 },
+              { q: "What is the remainder when 146 is divided by 9?", a: 2 },
+              { q: "4500 ÷ 9 = ___", a: 500 }
+            ]
+          },
+          {
+            id: "3.4.2",
+            name: "Converting Fractions to Decimals (Special Denominators)",
+            trick: "<strong>Trick: Multiply numerator and denominator to make denominator a power of 10.</strong><ul><li>Denominator 4: ×25 → 100. Example: 3/4 = 75/100 = <strong>0.75</strong>.</li><li>Denominator 8: ×125 → 1000. Example: 3/8 = 375/1000 = <strong>0.375</strong>.</li><li>Denominator 40: ×25 → 1000. Example: 7/40 = 175/1000 = <strong>0.175</strong>.</li><li>Denominator 20: ×5 → 100. Example: 9/20 = 45/100 = <strong>0.45</strong>.</li><li>Denominator 80: 7/80 → 7×125/10000 = 875/10000 = <strong>0.0875</strong>.</li></ul>",
+            problems: [
+              { q: "3/4 as a decimal = ___", a: "0.75" },
+              { q: "3/8 as a decimal = ___", a: "0.375" },
+              { q: "7/40 as a decimal = ___", a: "0.175" },
+              { q: "9/20 as a decimal = ___", a: "0.45" },
+              { q: "7/80 as a decimal = ___", a: "0.0875" },
+              { q: "3/16 as a decimal = ___", a: "0.1875" },
+              { q: "11/40 as a decimal = ___", a: "0.275" },
+              { q: "5/8 as a decimal = ___", a: "0.625" },
+              { q: "13/20 as a decimal = ___", a: "0.65" },
+              { q: "7/8 as a decimal = ___", a: "0.875" },
+              { q: "3/40 as a decimal = ___", a: "0.075" },
+              { q: "11/80 as a decimal = ___", a: "0.1375" }
             ]
           }
         ]
@@ -1540,6 +1685,50 @@ const TOPICS = [
               { q: "An equilateral triangle has height 6√3. What is its side?", a: 12 },
               { q: "An equilateral triangle has side 3. What is its height?", a: "3√3/2" },
               { q: "An equilateral triangle has area 16√3. What is its side?", a: 8 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "6.4",
+        name: "Distance Formulas",
+        categories: [
+          {
+            id: "6.4.1",
+            name: "Distance from a Point to a Line",
+            trick: "<strong>Trick: Distance from (x₀,y₀) to ax+by+c=0 is |ax₀+by₀+c| / √(a²+b²).</strong><ul><li>Write the line in standard form ax+by+c=0.</li><li>Plug in the point: compute |ax₀+by₀+c| then divide by √(a²+b²).</li><li>Example: Distance from (3,4) to 3x+4y−10=0 → |9+16−10|/√(9+16) = 15/5 = <strong>3</strong>.</li><li>Example: Distance from (0,0) to 3x+4y+5=0 → |5|/5 = <strong>1</strong>.</li></ul>",
+            problems: [
+              { q: "Distance from (3,4) to 3x+4y−10=0 = ___", a: 3 },
+              { q: "Distance from (0,0) to 3x+4y+5=0 = ___", a: 1 },
+              { q: "Distance from (1,2) to x+y−1=0 = ___", a: "√2" },
+              { q: "Distance from (0,0) to 5x+12y−13=0 = ___", a: 1 },
+              { q: "Distance from (2,3) to 4x+3y−12=0 = ___", a: 1 },
+              { q: "Distance from (1,1) to 3x+4y−5=0 = ___", a: "2/5" },
+              { q: "Distance from (0,0) to x+y+6=0 = ___", a: "3√2" },
+              { q: "Distance from (4,0) to 3x+4y−24=0 = ___", a: "12/5" },
+              { q: "Distance from (2,1) to x−y+1=0 = ___", a: "√2" },
+              { q: "Distance from (3,4) to x+y−1=0 = ___", a: "3√2" },
+              { q: "Distance from (0,0) to 5x+12y+13=0 = ___", a: 1 },
+              { q: "Distance from (0,5) to 3x+4y−20=0 = ___", a: 0 }
+            ]
+          },
+          {
+            id: "6.4.2",
+            name: "Distance Between Parallel Lines",
+            trick: "<strong>Trick: Distance between ax+by+c₁=0 and ax+by+c₂=0 is |c₁−c₂|/√(a²+b²).</strong><ul><li>Parallel lines share the same a and b coefficients.</li><li>Distance = |c₁−c₂|/√(a²+b²).</li><li>Example: 3x+4y+5=0 and 3x+4y+20=0 → |5−20|/5 = <strong>3</strong>.</li><li>Example: x+y+1=0 and x+y+7=0 → |1−7|/√2 = 6/√2 = <strong>3√2</strong>.</li></ul>",
+            problems: [
+              { q: "Distance between 3x+4y+5=0 and 3x+4y+20=0 = ___", a: 3 },
+              { q: "Distance between x+y+1=0 and x+y+7=0 = ___", a: "3√2" },
+              { q: "Distance between 5x+12y+3=0 and 5x+12y+16=0 = ___", a: 1 },
+              { q: "Distance between 4x+3y+2=0 and 4x+3y+7=0 = ___", a: 1 },
+              { q: "Distance between x−y+3=0 and x−y+5=0 = ___", a: "√2" },
+              { q: "Distance between 3x+4y−5=0 and 3x+4y+10=0 = ___", a: 3 },
+              { q: "Distance between 2x+2y+1=0 and 2x+2y+5=0 = ___", a: "√2" },
+              { q: "Distance between 5x+12y−13=0 and 5x+12y+13=0 = ___", a: 2 },
+              { q: "Distance between lines x+y=0 and x+y=4 = ___", a: "2√2" },
+              { q: "Distance between 3x−4y+3=0 and 3x−4y+8=0 = ___", a: 1 },
+              { q: "Distance between 12x+5y+1=0 and 12x+5y+14=0 = ___", a: 1 },
+              { q: "Distance between x+y+3=0 and x+y−3=0 = ___", a: "3√2" }
             ]
           }
         ]
@@ -2138,6 +2327,44 @@ const TOPICS = [
               { q: "Convert 111₅ to base 10.", a: 31 },
               { q: "What is FF₁₆ in base 10?", a: 255 }
             ]
+          },
+          {
+            id: "10.1.3",
+            name: "Arithmetic in Other Bases",
+            trick: "<strong>Trick: Add/subtract in base b just like base 10, but carry/borrow when the column reaches b.</strong><ul><li>Example (base 2): 1011₂+0110₂ → add bit by bit, carry when sum=2.</li><li>Example (base 8): 37₈+25₈ → 7+5=12=1×8+4 → write 4 carry 1; 3+2+1=6 → <strong>64₈</strong>.</li><li>Base 16: A=10, B=11, ..., F=15. A+7=17=11₁₆ (write 1, carry 1).</li><li>For multiplication: same digit-by-digit process with base-b carries.</li></ul>",
+            problems: [
+              { q: "1011₂ + 0110₂ = ___₂", a: "10001" },
+              { q: "37₈ + 25₈ = ___₈", a: "64" },
+              { q: "1100₂ − 0101₂ = ___₂", a: "111" },
+              { q: "1A₁₆ + 0B₁₆ = ___₁₆", a: "25" },
+              { q: "77₈ + 11₈ = ___₈", a: "110" },
+              { q: "1111₂ + 1111₂ = ___₂", a: "11110" },
+              { q: "FF₁₆ + 01₁₆ = ___₁₆", a: "100" },
+              { q: "101₂ × 11₂ = ___₂", a: "1111" },
+              { q: "22₃ + 11₃ = ___₃", a: "110" },
+              { q: "34₅ + 43₅ = ___₅", a: "132" },
+              { q: "10000₂ − 1₂ = ___₂", a: "1111" },
+              { q: "In base 7, what is 6 + 4?", a: "13" }
+            ]
+          },
+          {
+            id: "10.1.4",
+            name: "Converting Between Non-Decimal Bases",
+            trick: "<strong>Trick: Binary ↔ Octal: group bits in threes. Binary ↔ Hex: group bits in fours.</strong><ul><li>Binary to Octal: group binary digits in threes from the right. Each group = one octal digit.</li><li>Binary to Hex: group binary digits in fours from the right.</li><li>Example: 101110₂ → 101|110 → 5 and 6 → <strong>56₈</strong>.</li><li>Example: 10111100₂ → 1011|1100 → B and C → <strong>BC₁₆</strong>.</li><li>Octal ↔ Hex: convert each to binary first, then regroup.</li></ul>",
+            problems: [
+              { q: "Convert 101110₂ to octal.", a: "56" },
+              { q: "Convert 10111100₂ to hexadecimal.", a: "BC" },
+              { q: "Convert 57₈ to hexadecimal.", a: "2F" },
+              { q: "Convert 3F₁₆ to octal.", a: "77" },
+              { q: "Convert 11010₂ to octal.", a: "32" },
+              { q: "Convert A4₁₆ to octal.", a: "244" },
+              { q: "Convert 111111₂ to octal.", a: "77" },
+              { q: "Convert 111111₂ to hexadecimal.", a: "3F" },
+              { q: "Convert 100₈ to binary.", a: "1000000" },
+              { q: "Convert 10₁₆ to octal.", a: "20" },
+              { q: "Convert 1001001₂ to hexadecimal.", a: "49" },
+              { q: "Convert FF₁₆ to binary.", a: "11111111" }
+            ]
           }
         ]
       },
@@ -2319,6 +2546,25 @@ const TOPICS = [
               { q: "cos(2×45°) = ___", a: 0 },
               { q: "sin(2×45°) = ___", a: 1 },
               { q: "sin(60°+45°) − this equals (√6+√2)/4. True or False?", a: "True" }
+            ]
+          },
+          {
+            id: "11.2.2",
+            name: "Graphs of Sine and Cosine",
+            trick: "<strong>Trick: y=A sin(Bx+C)+D. Amplitude=|A|, Period=2π/B, Phase shift=−C/B, Midline=D.</strong><ul><li>Amplitude: maximum distance from midline. |A|.</li><li>Period: one full cycle length. 2π/B.</li><li>Phase shift: horizontal displacement. −C/B (positive = right).</li><li>Vertical shift (midline): D.</li><li>cos(x) = sin(x+π/2): cosine is sine shifted left by π/2.</li><li>Example: y=3sin(2x) → amplitude 3, period π.</li></ul>",
+            problems: [
+              { q: "What is the amplitude of y = 3sin(2x)?", a: 3 },
+              { q: "What is the period of y = sin(2x)?", a: "π" },
+              { q: "What is the period of y = cos(x/2)?", a: "4π" },
+              { q: "What is the amplitude of y = −5cos(x)?", a: 5 },
+              { q: "What is the period of y = sin(πx)?", a: 2 },
+              { q: "What is the phase shift of y = sin(x − π/4)?", a: "π/4 (right)" },
+              { q: "What is the vertical shift of y = cos(x) + 3?", a: 3 },
+              { q: "y = 2sin(3x). What is its period?", a: "2π/3" },
+              { q: "What is the maximum value of y = 4cos(x) − 1?", a: 3 },
+              { q: "What is the minimum value of y = 2sin(x) + 5?", a: 3 },
+              { q: "What is the period of y = tan(x)?", a: "π" },
+              { q: "cos(x) = sin(x + ___)?", a: "π/2" }
             ]
           }
         ]
@@ -2520,6 +2766,213 @@ const TOPICS = [
               { q: "Harmonic mean of 4 and 4 = ___", a: 4 },
               { q: "A car travels 60 mph one way and 40 mph back. What is the average speed?", a: 48 },
               { q: "For any two positive numbers, which is always smallest: AM, GM, or HM?", a: "HM" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "12.5",
+        name: "Fibonacci Sequences",
+        categories: [
+          {
+            id: "12.5.1",
+            name: "Fibonacci Sequence and Basic Properties",
+            trick: "<strong>Trick: F₁=1, F₂=1, Fₙ=Fₙ₋₁+Fₙ₋₂. Memorize through F₁₂=144.</strong><ul><li>Sequence: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, ...</li><li>Sum of first n Fibonacci numbers = Fₙ₊₂ − 1.</li><li>Example: 1+1+2+3+5+8 = F₈−1 = 21−1 = <strong>20</strong>.</li><li>Every 3rd Fibonacci number is even (F₃=2, F₆=8, F₉=34, ...).</li><li>Every 4th is divisible by 3 (F₄=3, F₈=21, F₁₂=144).</li></ul>",
+            problems: [
+              { q: "What is the 7th Fibonacci number?", a: 13 },
+              { q: "What is the 10th Fibonacci number?", a: 55 },
+              { q: "What is the 12th Fibonacci number?", a: 144 },
+              { q: "1 + 1 + 2 + 3 + 5 + 8 = ___", a: 20 },
+              { q: "What is F₈ (8th Fibonacci number)?", a: 21 },
+              { q: "F₅ = ___", a: 5 },
+              { q: "F₁ + F₂ + F₃ + ... + F₆ = ___", a: 20 },
+              { q: "Is every 3rd Fibonacci number even? (Yes/No)", a: "Yes" },
+              { q: "What is F₁₁?", a: 89 },
+              { q: "What is F₉?", a: 34 },
+              { q: "1 + 1 + 2 + 3 + 5 + 8 + 13 = ___", a: 33 },
+              { q: "What is the sum of the first 10 Fibonacci numbers?", a: 143 }
+            ]
+          },
+          {
+            id: "12.5.2",
+            name: "Fibonacci Identities and Special Properties",
+            trick: "<strong>Trick: Cassini's Identity: Fₙ₋₁×Fₙ₊₁ − Fₙ² = (−1)ⁿ. Golden Ratio φ = (1+√5)/2 ≈ 1.618.</strong><ul><li>Cassini example (n=4): F₃×F₅ − F₄² = 2×5 − 9 = 1 = (−1)⁴. ✓</li><li>GCD property: gcd(Fₘ, Fₙ) = F_{gcd(m,n)}.</li><li>φ² = φ+1. Also 1/φ = φ−1 ≈ 0.618.</li><li>Lucas numbers: L₁=1, L₂=3, Lₙ=Lₙ₋₁+Lₙ₋₂: 1,3,4,7,11,18,29,47,...</li><li>Binet's formula: Fₙ ≈ φⁿ/√5 for large n.</li></ul>",
+            problems: [
+              { q: "Verify Cassini: F₃×F₅ − F₄² = ___", a: 1 },
+              { q: "What is the Golden Ratio φ to 3 decimal places?", a: "1.618" },
+              { q: "φ² = ___", a: "φ+1" },
+              { q: "1/φ = φ − ___", a: 1 },
+              { q: "gcd(F₆, F₄) = F_{gcd(6,4)} = F₂ = ___", a: 1 },
+              { q: "F₄×F₆ − F₅² = ___", a: -1 },
+              { q: "What are the first 5 Lucas numbers?", a: "1,3,4,7,11" },
+              { q: "F₁² + F₂² + F₃² + F₄² = ___", a: 15 },
+              { q: "Is gcd(F₁₂, F₈) = F₄? (Yes/No)", a: "Yes" },
+              { q: "φ × (φ−1) = ___", a: 1 },
+              { q: "What is L₆ (6th Lucas number)?", a: 18 },
+              { q: "Which Fibonacci number is closest to φ¹⁰/√5?", a: 55 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "12.6",
+        name: "Advanced Formulas",
+        categories: [
+          {
+            id: "12.6.1",
+            name: "Sum of Reciprocals of Triangular Numbers",
+            trick: "<strong>Trick: 1/Tₙ = 2/(n(n+1)) = 2(1/n − 1/(n+1)). Telescoping: Σ 1/Tₙ from 1 to N = 2N/(N+1).</strong><ul><li>Triangular numbers: Tₙ = n(n+1)/2, so 1/Tₙ = 2/(n(n+1)).</li><li>Sum telescopes: 1/T₁+1/T₂+...+1/Tₙ = 2·(1−1/(n+1)) = 2n/(n+1).</li><li>Example: 1/1+1/3+1/6+1/10 = 2×4/5 = <strong>8/5</strong>.</li><li>As n→∞ the sum approaches 2.</li></ul>",
+            problems: [
+              { q: "1/T₁ + 1/T₂ = 1/1 + 1/3 = ___", a: "4/3" },
+              { q: "1/T₁ + 1/T₂ + 1/T₃ = ___", a: "3/2" },
+              { q: "1/1 + 1/3 + 1/6 + 1/10 = ___", a: "8/5" },
+              { q: "Sum 1/Tₙ from n=1 to n=4 = ___", a: "8/5" },
+              { q: "What does Σ 1/Tₙ (n=1 to ∞) converge to?", a: 2 },
+              { q: "1/T₂ = 1/3. Using the formula, 1/T₂ = 2/(2×3) = ___", a: "1/3" },
+              { q: "Sum 1/Tₙ for n=1 to 9 = ___", a: "9/5" },
+              { q: "What is 2N/(N+1) for N=4?", a: "8/5" },
+              { q: "T₅ = ___", a: 15 },
+              { q: "1/T₃ = ___", a: "1/6" },
+              { q: "Sum 1/Tₙ for n=1 to 99 = ___", a: "99/50" },
+              { q: "Sum 1/Tₙ for n=1 to 19 = ___", a: "19/10" }
+            ]
+          },
+          {
+            id: "12.6.2",
+            name: "Special Fraction Identities",
+            trick: "<strong>Trick: a²−b² = (a+b)(a−b); a/b + b/a minimum is 2; x+1/x=k → x²+1/x² = k²−2.</strong><ul><li>Difference of squares: a²−b² = (a+b)(a−b). Use to simplify fraction differences.</li><li>Example: (9²−5²)/(9+5) = (9−5) = 4.</li><li>Sum identity: a/b + b/a = (a²+b²)/(ab). Minimum value is 2 (when a=b).</li><li>Useful: if x + 1/x = k, then x² + 1/x² = k² − 2.</li><li>Example: x+1/x=3 → x²+1/x² = 9−2 = <strong>7</strong>.</li></ul>",
+            problems: [
+              { q: "7/8 = 1 − ___", a: "1/8" },
+              { q: "3/4 + 4/3 = ___", a: "25/12" },
+              { q: "(a+b)(a−b) = ___", a: "a²−b²" },
+              { q: "(9²−5²)/(9+5) = ___", a: 4 },
+              { q: "What is the minimum value of x/y + y/x for x,y>0?", a: 2 },
+              { q: "a/(a+1) = 1 − ___", a: "1/(a+1)" },
+              { q: "(10²−8²)/(10+8) = ___", a: 2 },
+              { q: "5/4 = 1 + ___", a: "1/4" },
+              { q: "(100−49)/(10+7) = ___", a: 3 },
+              { q: "2/3 + 3/2 = ___", a: "13/6" },
+              { q: "(7²−3²)/(7−3) = ___", a: 10 },
+              { q: "If x + 1/x = 3, what is x² + 1/x²?", a: 7 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "13",
+    name: "Calculus",
+    subtopics: [
+      {
+        id: "13.1",
+        name: "Limits",
+        categories: [
+          {
+            id: "13.1.1",
+            name: "Basic Limits and Continuity",
+            trick: "<strong>Trick: Substitute first. If 0/0, factor and cancel. Key: lim sin(x)/x = 1 as x→0.</strong><ul><li>Direct substitution: lim_{x→a} f(x) = f(a) if f is continuous at a.</li><li>0/0 form: factor and cancel. Example: lim_{x→2}(x²−4)/(x−2) = lim(x+2) = <strong>4</strong>.</li><li>Important limits: lim_{x→0} sin(x)/x = 1; lim_{x→∞}(1+1/x)^x = e.</li><li>Rational limit at ∞: divide by highest power of x.</li><li>L'Hôpital (0/0 or ∞/∞): differentiate top and bottom separately.</li></ul>",
+            problems: [
+              { q: "lim_{x→2} (x²−4)/(x−2) = ___", a: 4 },
+              { q: "lim_{x→0} sin(x)/x = ___", a: 1 },
+              { q: "lim_{x→3} (x²−9)/(x−3) = ___", a: 6 },
+              { q: "lim_{x→∞} (2x+1)/(x+5) = ___", a: 2 },
+              { q: "lim_{x→0} (1+x)^(1/x) = ___", a: "e" },
+              { q: "lim_{x→1} (x²−1)/(x−1) = ___", a: 2 },
+              { q: "lim_{x→4} √x = ___", a: 2 },
+              { q: "lim_{x→∞} 1/x = ___", a: 0 },
+              { q: "lim_{x→0} (sin 3x)/(3x) = ___", a: 1 },
+              { q: "lim_{x→5} (x²−25)/(x−5) = ___", a: 10 },
+              { q: "lim_{x→∞} (3x²+2)/(x²+1) = ___", a: 3 },
+              { q: "lim_{x→0} tan(x)/x = ___", a: 1 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "13.2",
+        name: "Derivatives",
+        categories: [
+          {
+            id: "13.2.1",
+            name: "Power Rule and Basic Derivatives",
+            trick: "<strong>Trick: d/dx[xⁿ] = nxⁿ⁻¹. d/dx[sin x]=cos x. d/dx[eˣ]=eˣ. d/dx[ln x]=1/x.</strong><ul><li>Power rule: d/dx[xⁿ] = nxⁿ⁻¹. d/dx[constant] = 0.</li><li>d/dx[sin x]=cos x; d/dx[cos x]=−sin x; d/dx[tan x]=sec²x.</li><li>d/dx[eˣ]=eˣ; d/dx[ln x]=1/x.</li><li>Chain rule: d/dx[f(g(x))] = f'(g(x))·g'(x).</li><li>Product rule: d/dx[uv] = u'v + uv'.</li><li>Example: d/dx[3x⁴−2x²+5] = 12x³−4x.</li></ul>",
+            problems: [
+              { q: "d/dx[x⁵] = ___", a: "5x⁴" },
+              { q: "d/dx[3x² + 2x] = ___", a: "6x+2" },
+              { q: "d/dx[sin x] = ___", a: "cos x" },
+              { q: "d/dx[eˣ] = ___", a: "eˣ" },
+              { q: "d/dx[ln x] = ___", a: "1/x" },
+              { q: "d/dx[cos x] = ___", a: "−sin x" },
+              { q: "d/dx[x³ − 4x + 7] = ___", a: "3x²−4" },
+              { q: "d/dx[√x] = ___", a: "1/(2√x)" },
+              { q: "d/dx[1/x] = ___", a: "−1/x²" },
+              { q: "If f(x) = x⁴, what is f'(2)?", a: 32 },
+              { q: "d/dx[x²·sin x] using product rule = ___", a: "2x sin x + x² cos x" },
+              { q: "d/dx[e^(3x)] = ___", a: "3e^(3x)" }
+            ]
+          },
+          {
+            id: "13.2.2",
+            name: "Applications of Derivatives",
+            trick: "<strong>Trick: Critical points where f'=0. f''>0 → local min; f''<0 → local max.</strong><ul><li>Solve f'(x)=0 to find critical points.</li><li>Second derivative test: f''(c)>0 → local min; f''(c)<0 → local max.</li><li>Slope of tangent at x=a: m=f'(a). Tangent line: y−f(a)=f'(a)(x−a).</li><li>Example: f(x)=x³−3x → f'(x)=3x²−3=0 → x=±1. f''(1)=6>0 → min; f''(−1)=−6<0 → max.</li><li>Velocity = d(position)/dt; acceleration = d²(position)/dt².</li></ul>",
+            problems: [
+              { q: "f(x) = x² − 4x + 3. Where does f'(x) = 0?", a: "x=2" },
+              { q: "f(x) = x³ − 3x. What are the critical points?", a: "x=1 and x=−1" },
+              { q: "What is the slope of y = x³ at x = 2?", a: 12 },
+              { q: "f(x) = x² − 6x. What is the minimum value?", a: -9 },
+              { q: "f(x) = x². What is the equation of the tangent at x=3?", a: "y=6x−9" },
+              { q: "f(x) = 3x² − 12x + 5. Find the vertex (minimum x-value).", a: 2 },
+              { q: "If position is s(t) = t³ − 3t, velocity at t=2 is ___", a: 9 },
+              { q: "f(x) = x³ − 3x. f''(x) at x=1 = ___", a: 6 },
+              { q: "At a local max, f'' is ___ (positive/negative)", a: "negative" },
+              { q: "f(x) = x⁴. At x=0: local min or max?", a: "local min" },
+              { q: "If f'(x) > 0 on an interval, f is ___ (increasing/decreasing)", a: "increasing" },
+              { q: "At a local minimum, f' changes from ___ to ___", a: "negative to positive" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "13.3",
+        name: "Integration",
+        categories: [
+          {
+            id: "13.3.1",
+            name: "Basic Antiderivatives and Indefinite Integrals",
+            trick: "<strong>Trick: ∫xⁿ dx = xⁿ⁺¹/(n+1)+C (n≠−1). ∫sin x dx = −cos x+C. ∫eˣ dx = eˣ+C.</strong><ul><li>Power rule: ∫xⁿ dx = xⁿ⁺¹/(n+1)+C for n≠−1. ∫1/x dx = ln|x|+C.</li><li>∫sin x dx = −cos x+C; ∫cos x dx = sin x+C.</li><li>∫eˣ dx = eˣ+C; ∫k dx = kx+C.</li><li>Sum rule: integrate term by term.</li><li>Example: ∫(3x²+2x) dx = x³+x²+C.</li></ul>",
+            problems: [
+              { q: "∫x³ dx = ___", a: "x⁴/4+C" },
+              { q: "∫cos x dx = ___", a: "sin x+C" },
+              { q: "∫eˣ dx = ___", a: "eˣ+C" },
+              { q: "∫1/x dx = ___", a: "ln|x|+C" },
+              { q: "∫sin x dx = ___", a: "−cos x+C" },
+              { q: "∫3x² dx = ___", a: "x³+C" },
+              { q: "∫5 dx = ___", a: "5x+C" },
+              { q: "∫(2x + 3) dx = ___", a: "x²+3x+C" },
+              { q: "∫x^(1/2) dx = ___", a: "(2/3)x^(3/2)+C" },
+              { q: "∫(3x² + 2x + 1) dx = ___", a: "x³+x²+x+C" },
+              { q: "What is the antiderivative of 1/x²?", a: "−1/x+C" },
+              { q: "∫e^(2x) dx = ___", a: "(1/2)e^(2x)+C" }
+            ]
+          },
+          {
+            id: "13.3.2",
+            name: "Definite Integrals and Area",
+            trick: "<strong>Trick: ∫_a^b f(x)dx = F(b)−F(a) where F is the antiderivative (Fundamental Theorem).</strong><ul><li>Find the antiderivative F(x), compute F(b)−F(a).</li><li>Geometric meaning: net area between curve and x-axis.</li><li>Example: ∫_0^3 x² dx = [x³/3]_0^3 = 9−0 = <strong>9</strong>.</li><li>Example: ∫_0^π sin x dx = [−cos x]_0^π = 1+1 = <strong>2</strong>.</li><li>Area between curves: ∫[top−bottom] dx on [a,b].</li></ul>",
+            problems: [
+              { q: "∫_0^3 x² dx = ___", a: 9 },
+              { q: "∫_0^π sin x dx = ___", a: 2 },
+              { q: "∫_1^2 2x dx = ___", a: 3 },
+              { q: "∫_0^1 eˣ dx = ___", a: "e−1" },
+              { q: "∫_0^2 (2x+1) dx = ___", a: 6 },
+              { q: "∫_0^π cos x dx = ___", a: 0 },
+              { q: "∫_1^4 √x dx = ___", a: "14/3" },
+              { q: "∫_0^2 x³ dx = ___", a: 4 },
+              { q: "∫_0^1 x⁴ dx = ___", a: "1/5" },
+              { q: "∫_1^e (1/x) dx = ___", a: 1 },
+              { q: "∫_0^1 (x² + x) dx = ___", a: "5/6" },
+              { q: "∫_0^2 3 dx = ___", a: 6 }
             ]
           }
         ]
