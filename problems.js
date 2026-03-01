@@ -162,6 +162,25 @@ const TOPICS = [
               { q: "111 × 72 = ___", a: 7992 },
               { q: "111 × 35 = ___", a: 3885 }
             ]
+          },
+          {
+            id: "1.1.9",
+            name: "Multiplying by 75",
+            trick: "<strong>Trick: 75 × N = 3 × (25 × N). Apply the ×25 trick, then multiply by 3.</strong><ul><li>Since 75 = 3 × 25, use: N ÷ 4 × 100, then triple the result.</li><li>If N divisible by 4: 75 × 24 → 24/4=6 → 6×300 = <strong>1800</strong></li><li>Alternatively: 75N = 50N + 25N. Example: 75×28 → 1400+700 = <strong>2100</strong></li><li>Example: 75 × 52 → 52/4=13 → 13×300 = <strong>3900</strong></li><li>For remainder 1: add 75; remainder 2: add 150; remainder 3: add 225.</li><li>Example: 75 × 33 → 33/4=8 R1 → 800×3+75 = 2400+75 = <strong>2475</strong></li></ul>",
+            problems: [
+              { q: "75 × 12 = ___", a: 900 },
+              { q: "75 × 24 = ___", a: 1800 },
+              { q: "75 × 36 = ___", a: 2700 },
+              { q: "75 × 16 = ___", a: 1200 },
+              { q: "75 × 44 = ___", a: 3300 },
+              { q: "75 × 48 = ___", a: 3600 },
+              { q: "75 × 28 = ___", a: 2100 },
+              { q: "75 × 52 = ___", a: 3900 },
+              { q: "75 × 68 = ___", a: 5100 },
+              { q: "75 × 84 = ___", a: 6300 },
+              { q: "75 × 56 = ___", a: 4200 },
+              { q: "75 × 40 = ___", a: 3000 }
+            ]
           }
         ]
       },
@@ -224,6 +243,25 @@ const TOPICS = [
               { q: "103 × 95 = ___", a: 9785 },
               { q: "108 × 97 = ___", a: 10476 },
               { q: "112 × 96 = ___", a: 10752 }
+            ]
+          },
+          {
+            id: "1.2.4",
+            name: "Two Numbers Equidistant from a Third (a²−b²)",
+            trick: "<strong>Trick: (c+d)(c−d) = c² − d². When two numbers are equidistant from a center, use difference of squares.</strong><ul><li>Find the midpoint c and the distance d. Then product = c² − d².</li><li>Example: 37 × 43 → midpoint=40, d=3 → 40²−9 = 1600−9 = <strong>1591</strong></li><li>Example: 28 × 32 → midpoint=30, d=2 → 900−4 = <strong>896</strong></li><li>Example: 47 × 53 → midpoint=50, d=3 → 2500−9 = <strong>2491</strong></li><li>This works whenever the two numbers sum to an even number (so midpoint is an integer).</li><li>Even works across hundreds: 96 × 104 → mid=100, d=4 → 10000−16 = <strong>9984</strong></li></ul>",
+            problems: [
+              { q: "37 × 43 = ___", a: 1591 },
+              { q: "28 × 32 = ___", a: 896 },
+              { q: "47 × 53 = ___", a: 2491 },
+              { q: "64 × 76 = ___", a: 4864 },
+              { q: "96 × 104 = ___", a: 9984 },
+              { q: "18 × 22 = ___", a: 396 },
+              { q: "33 × 47 = ___", a: 1551 },
+              { q: "58 × 62 = ___", a: 3596 },
+              { q: "73 × 87 = ___", a: 6351 },
+              { q: "49 × 51 = ___", a: 2499 },
+              { q: "24 × 36 = ___", a: 864 },
+              { q: "95 × 105 = ___", a: 9975 }
             ]
           }
         ]
@@ -326,6 +364,44 @@ const TOPICS = [
               { q: "86² = ___", a: 7396 },
               { q: "45² = ___", a: 2025 }
             ]
+          },
+          {
+            id: "1.3.6",
+            name: "Sum of Squares 1² + 2² + ... + n²",
+            trick: "<strong>Trick: Use the formula n(n+1)(2n+1)/6.</strong><ul><li>1² + 2² + 3² + ... + n² = n(n+1)(2n+1) ÷ 6.</li><li>Example: 1²+2²+...+10² → 10×11×21÷6 = 2310÷6 = <strong>385</strong></li><li>Example: 1²+2²+...+5² = 5×6×11÷6 = 330÷6 = <strong>55</strong></li><li>Shortcut: compute n(n+1) first, then multiply by (2n+1), then divide by 6.</li><li>Check: 1+4+9+16+25 = 55 ✓</li></ul>",
+            problems: [
+              { q: "1² + 2² + 3² + 4² + 5² = ___", a: 55 },
+              { q: "1² + 2² + ... + 10² = ___", a: 385 },
+              { q: "1² + 2² + ... + 6² = ___", a: 91 },
+              { q: "1² + 2² + ... + 4² = ___", a: 30 },
+              { q: "1² + 2² + ... + 8² = ___", a: 204 },
+              { q: "What is the sum of the squares of the first 7 positive integers?", a: 140 },
+              { q: "1² + 2² + ... + 12² = ___", a: 650 },
+              { q: "What is 1² + 2² + ... + 9²?", a: 285 },
+              { q: "What is the sum of squares of the first 15 integers?", a: 1240 },
+              { q: "1² + 2² + ... + 3² = ___", a: 14 },
+              { q: "What is 4² + 5² + 6²?", a: 77 },
+              { q: "What is 1² + 2² + ... + 20²?", a: 2870 }
+            ]
+          },
+          {
+            id: "1.3.7",
+            name: "Multiplying Two Numbers Both Ending in 5",
+            trick: "<strong>Trick: (10a+5)(10b+5) = 100ab + 50(a+b) + 25. Last two digits are 25 if a+b is even, 75 if a+b is odd.</strong><ul><li>Left part (hundreds+): a×b + (a+b)÷2 if a+b is even, or a×b + (a+b−1)÷2 if a+b is odd (with 75 ending).</li><li>Example: 35×75 → a=3,b=7, a+b=10 (even) → left=3×7+5=26, right=25 → <strong>2625</strong></li><li>Example: 25×45 → a=2,b=4, a+b=6 (even) → left=8+3=11, right=25 → <strong>1125</strong></li><li>Example: 35×55 → a=3,b=5, a+b=8 (even) → left=15+4=19, right=25 → <strong>1925</strong></li><li>Example: 15×35 → a=1,b=3, a+b=4 (even) → left=3+2=5, right=25 → <strong>525</strong></li></ul>",
+            problems: [
+              { q: "35 × 75 = ___", a: 2625 },
+              { q: "25 × 45 = ___", a: 1125 },
+              { q: "35 × 55 = ___", a: 1925 },
+              { q: "15 × 35 = ___", a: 525 },
+              { q: "45 × 65 = ___", a: 2925 },
+              { q: "55 × 75 = ___", a: 4125 },
+              { q: "25 × 85 = ___", a: 2125 },
+              { q: "65 × 85 = ___", a: 5525 },
+              { q: "15 × 95 = ___", a: 1425 },
+              { q: "45 × 95 = ___", a: 4275 },
+              { q: "35 × 85 = ___", a: 2975 },
+              { q: "75 × 95 = ___", a: 7125 }
+            ]
           }
         ]
       },
@@ -407,6 +483,69 @@ const TOPICS = [
               { q: "74 × 83 = ___", a: 6142 },
               { q: "91 × 47 = ___", a: 4277 },
               { q: "66 × 34 = ___", a: 2244 }
+            ]
+          },
+          {
+            id: "1.4.5",
+            name: "Double and Half Trick",
+            trick: "<strong>Trick: Halve one factor and double the other — the product stays the same.</strong><ul><li>A × B = (A÷2) × (2B) = (2A) × (B÷2). Repeat until one factor is convenient.</li><li>Best when one number is a power of 2 or becomes one after halving.</li><li>Example: 32 × 125 → 16×250 → 8×500 → 4×1000 = <strong>4000</strong></li><li>Example: 16 × 45 → 8×90 → 4×180 → 2×360 = <strong>720</strong></li><li>Example: 64 × 75 → 32×150 → 16×300 → 8×600 = <strong>4800</strong></li><li>Also useful: 15 × 24 → double 15 to 30, halve 24 to 12 → 30×12 = <strong>360</strong></li></ul>",
+            problems: [
+              { q: "32 × 125 = ___", a: 4000 },
+              { q: "16 × 45 = ___", a: 720 },
+              { q: "64 × 75 = ___", a: 4800 },
+              { q: "15 × 24 = ___", a: 360 },
+              { q: "35 × 16 = ___", a: 560 },
+              { q: "125 × 48 = ___", a: 6000 },
+              { q: "24 × 75 = ___", a: 1800 },
+              { q: "32 × 75 = ___", a: 2400 },
+              { q: "28 × 25 = ___", a: 700 },
+              { q: "45 × 32 = ___", a: 1440 },
+              { q: "64 × 125 = ___", a: 8000 },
+              { q: "18 × 50 = ___", a: 900 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "1.5",
+        name: "Advanced Multiplication",
+        categories: [
+          {
+            id: "1.5.1",
+            name: "3-Digit × 2-Digit Multiplication",
+            trick: "<strong>Trick: Extend FOIL — ABC × DE using left-to-right partial products.</strong><ul><li>Split: ABC × DE = ABC×D×10 + ABC×E. Compute each part separately.</li><li>Example: 234 × 56 → 234×50 + 234×6 = 11700 + 1404 = <strong>13104</strong></li><li>Or FOIL-style: (200+30+4)(50+6) = 10000+1200+1500+180+200+24 = <strong>13104</strong></li><li>Example: 347 × 83 → 347×80 + 347×3 = 27760 + 1041 = <strong>28801</strong></li><li>Tip: multiply by the tens digit first (shift decimal), then add the units product.</li></ul>",
+            problems: [
+              { q: "234 × 56 = ___", a: 13104 },
+              { q: "347 × 83 = ___", a: 28801 },
+              { q: "125 × 64 = ___", a: 8000 },
+              { q: "213 × 47 = ___", a: 10011 },
+              { q: "456 × 32 = ___", a: 14592 },
+              { q: "321 × 54 = ___", a: 17334 },
+              { q: "142 × 73 = ___", a: 10366 },
+              { q: "265 × 48 = ___", a: 12720 },
+              { q: "304 × 25 = ___", a: 7600 },
+              { q: "178 × 62 = ___", a: 11036 },
+              { q: "215 × 36 = ___", a: 7740 },
+              { q: "432 × 75 = ___", a: 32400 }
+            ]
+          },
+          {
+            id: "1.5.2",
+            name: "Fraction Multiplication: a × (a/b) Trick",
+            trick: "<strong>Trick: a × (a/b) = a²/b. Square the number, then divide by b.</strong><ul><li>When multiplying a whole number by a fraction where the numerator equals the whole number: a × (a/b) = a²/b.</li><li>Example: 6 × (6/7) = 36/7 = 5 1/7</li><li>Example: 12 × (12/5) = 144/5 = 28.8</li><li>More general: N × (a/b) — if N and b share a factor, cancel first.</li><li>Example: 15 × (2/3) = 15/3 × 2 = 5 × 2 = <strong>10</strong></li><li>Example: 21 × (5/7) = 3 × 5 = <strong>15</strong></li></ul>",
+            problems: [
+              { q: "15 × (2/3) = ___", a: 10 },
+              { q: "21 × (5/7) = ___", a: 15 },
+              { q: "6 × (6/7) = ___", a: "36/7" },
+              { q: "18 × (7/9) = ___", a: 14 },
+              { q: "24 × (5/8) = ___", a: 15 },
+              { q: "35 × (4/7) = ___", a: 20 },
+              { q: "16 × (3/4) = ___", a: 12 },
+              { q: "30 × (7/6) = ___", a: 35 },
+              { q: "45 × (8/9) = ___", a: 40 },
+              { q: "28 × (3/7) = ___", a: 12 },
+              { q: "50 × (3/5) = ___", a: 30 },
+              { q: "12 × (12/5) = ___", a: "144/5" }
             ]
           }
         ]
@@ -624,6 +763,50 @@ const TOPICS = [
             ]
           }
         ]
+      },
+      {
+        id: "2.4",
+        name: "Fraction Addition Tricks",
+        categories: [
+          {
+            id: "2.4.1",
+            name: "a/b + b/a Pattern",
+            trick: "<strong>Trick: a/b + b/a = (a² + b²)/(ab). Also: a/b − b/a = (a²−b²)/(ab).</strong><ul><li>When adding a fraction and its reciprocal: common denominator is ab, numerators are a² and b².</li><li>Example: 2/3 + 3/2 = (4+9)/6 = <strong>13/6</strong></li><li>Example: 3/4 + 4/3 = (9+16)/12 = <strong>25/12</strong></li><li>Note: a/b + b/a ≥ 2 for all positive a,b (AM-GM inequality).</li><li>Example: 1/5 + 5/1 = 1/5 + 5 = 26/5 = <strong>5.2</strong></li><li>Subtraction: 5/4 − 4/5 = (25−16)/20 = <strong>9/20</strong></li></ul>",
+            problems: [
+              { q: "2/3 + 3/2 = ___", a: "13/6" },
+              { q: "3/4 + 4/3 = ___", a: "25/12" },
+              { q: "1/2 + 2/1 = ___", a: "5/2" },
+              { q: "5/4 − 4/5 = ___", a: "9/20" },
+              { q: "2/5 + 5/2 = ___", a: "29/10" },
+              { q: "1/3 + 3/1 = ___", a: "10/3" },
+              { q: "3/5 + 5/3 = ___", a: "34/15" },
+              { q: "4/7 + 7/4 = ___", a: "65/28" },
+              { q: "1/4 + 4/1 = ___", a: "17/4" },
+              { q: "2/7 + 7/2 = ___", a: "53/14" },
+              { q: "3/7 − 7/3 = ___", a: "-40/21" },
+              { q: "5/6 + 6/5 = ___", a: "61/30" }
+            ]
+          },
+          {
+            id: "2.4.2",
+            name: "Telescoping Sums",
+            trick: "<strong>Trick: 1/(n(n+1)) = 1/n − 1/(n+1). The sum collapses to first − last term.</strong><ul><li>Key identity: 1/(n(n+1)) = 1/n − 1/(n+1). This is partial fractions.</li><li>Sum: 1/(1×2) + 1/(2×3) + ... + 1/(n(n+1)) = 1 − 1/(n+1) = n/(n+1).</li><li>Example: 1/6 + 1/12 + 1/20 + 1/30 = 1/(2×3)+1/(3×4)+1/(4×5)+1/(5×6) = 1/2−1/6 = <strong>1/3</strong></li><li>Similarly: a/b·(b+1) + a/(b+1)·(b+2) + ... also telescopes.</li><li>Example: 1/2 + 1/6 + 1/12 + 1/20 = (1/1−1/5) = <strong>4/5</strong></li></ul>",
+            problems: [
+              { q: "1/(1×2) + 1/(2×3) + 1/(3×4) + 1/(4×5) = ___", a: "4/5" },
+              { q: "1/(1×2) + 1/(2×3) + ... + 1/(9×10) = ___", a: "9/10" },
+              { q: "1/6 + 1/12 + 1/20 + 1/30 = ___", a: "1/3" },
+              { q: "1/(2×3) + 1/(3×4) + 1/(4×5) = ___", a: "3/10" },
+              { q: "1/(1×2) + 1/(2×3) = ___", a: "2/3" },
+              { q: "1/2 + 1/6 + 1/12 + 1/20 + 1/30 = ___", a: "5/6" },
+              { q: "1/(5×6) + 1/(6×7) + 1/(7×8) = ___", a: "1/10" },
+              { q: "Sum: 1/(1×2) + 1/(2×3) + ... + 1/(99×100) = ___", a: "99/100" },
+              { q: "1/(3×4) + 1/(4×5) + 1/(5×6) + 1/(6×7) = ___", a: "1/6" },
+              { q: "1/2 + 1/6 + 1/12 = ___", a: "3/4" },
+              { q: "1/(10×11) + 1/(11×12) + 1/(12×13) = ___", a: "3/130" },
+              { q: "What does 1/(n(n+1)) equal using partial fractions?", a: "1/n - 1/(n+1)" }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -797,6 +980,25 @@ const TOPICS = [
               { q: "What is 3/11 as a repeating decimal?", a: "0.2727..." },
               { q: "What is 7/9 as a repeating decimal?", a: "0.777..." },
               { q: "What fraction equals 0.363636...?", a: "4/11" }
+            ]
+          },
+          {
+            id: "3.3.3",
+            name: "Converting Repeating Decimals to Fractions",
+            trick: "<strong>Trick: .aaa... = a/9; .abab... = ab/99; .abbb... = (ab−a)/90; .abcbc... = (abc−a)/990.</strong><ul><li>Form .aaaa... (one repeating digit): fraction = a/9. Example: 0.777... = 7/9.</li><li>Form .ababab... (two repeating digits): fraction = ab/99. Example: 0.363636... = 36/99 = 4/11.</li><li>Form .abbbb... (one fixed, one repeating): fraction = (ab−a)/90. Example: 0.1666... = (16−1)/90 = 15/90 = 1/6.</li><li>Form .abcbcbc... (two repeating, one fixed): fraction = (abc−a)/990.</li><li>Example: 0.0909... = 9/99 = 1/11.</li></ul>",
+            problems: [
+              { q: "What fraction equals 0.777...?", a: "7/9" },
+              { q: "What fraction equals 0.1666...?", a: "1/6" },
+              { q: "What fraction equals 0.1212...?", a: "4/33" },
+              { q: "What fraction equals 0.0909...?", a: "1/11" },
+              { q: "What fraction equals 0.3333...?", a: "1/3" },
+              { q: "What fraction equals 0.8333...?", a: "5/6" },
+              { q: "What fraction equals 0.272727...?", a: "3/11" },
+              { q: "What fraction equals 0.4166...?", a: "5/12" },
+              { q: "What fraction equals 0.142857...?", a: "1/7" },
+              { q: "What fraction equals 0.5454...?", a: "6/11" },
+              { q: "What fraction equals 0.0833...?", a: "1/12" },
+              { q: "What fraction equals 0.16666...?", a: "1/6" }
             ]
           }
         ]
@@ -1278,6 +1480,69 @@ const TOPICS = [
             ]
           }
         ]
+      },
+      {
+        id: "6.3",
+        name: "Polygon Properties",
+        categories: [
+          {
+            id: "6.3.1",
+            name: "Interior and Exterior Angles",
+            trick: "<strong>Trick: Sum of interior angles = (n−2)×180°. Each exterior angle of a regular n-gon = 360°/n.</strong><ul><li>Sum of interior angles of any n-gon: (n−2) × 180°.</li><li>Each interior angle of a regular n-gon: (n−2)×180° / n.</li><li>Each exterior angle of a regular n-gon: 360° / n.</li><li>Interior + exterior = 180° (supplementary angles).</li><li>Example: Regular hexagon → interior sum = 4×180=720° → each angle = 720/6 = <strong>120°</strong>.</li><li>Example: Regular octagon → each exterior angle = 360/8 = <strong>45°</strong>.</li></ul>",
+            problems: [
+              { q: "What is the sum of interior angles of a triangle?", a: 180 },
+              { q: "What is the sum of interior angles of a quadrilateral?", a: 360 },
+              { q: "What is the sum of interior angles of a pentagon?", a: 540 },
+              { q: "What is the sum of interior angles of a hexagon?", a: 720 },
+              { q: "What is each interior angle of a regular hexagon?", a: 120 },
+              { q: "What is each interior angle of a regular pentagon?", a: 108 },
+              { q: "What is each exterior angle of a regular octagon?", a: 45 },
+              { q: "What is each interior angle of a regular octagon?", a: 135 },
+              { q: "What is each exterior angle of a regular 12-gon?", a: 30 },
+              { q: "What is the sum of interior angles of a decagon (10 sides)?", a: 1440 },
+              { q: "A regular polygon has an interior angle of 150°. How many sides does it have?", a: 12 },
+              { q: "A regular polygon has an exterior angle of 40°. How many sides does it have?", a: 9 }
+            ]
+          },
+          {
+            id: "6.3.2",
+            name: "Number of Diagonals of a Polygon",
+            trick: "<strong>Trick: Diagonals = n(n−3)/2, where n is the number of sides.</strong><ul><li>Each vertex connects to (n−3) others by diagonals (not itself or adjacent vertices). Divide by 2 to avoid double-counting.</li><li>Example: Pentagon → 5(5−3)/2 = 5×2/2 = <strong>5 diagonals</strong></li><li>Example: Hexagon → 6×3/2 = <strong>9 diagonals</strong></li><li>Example: Octagon → 8×5/2 = <strong>20 diagonals</strong></li><li>Compare to C(n,2) = n(n−1)/2 total line segments; subtract n sides → C(n,2)−n = n(n−3)/2.</li></ul>",
+            problems: [
+              { q: "How many diagonals does a pentagon have?", a: 5 },
+              { q: "How many diagonals does a hexagon have?", a: 9 },
+              { q: "How many diagonals does an octagon have?", a: 20 },
+              { q: "How many diagonals does a quadrilateral have?", a: 2 },
+              { q: "How many diagonals does a decagon have?", a: 35 },
+              { q: "How many diagonals does a heptagon (7 sides) have?", a: 14 },
+              { q: "How many diagonals does a 12-gon have?", a: 54 },
+              { q: "A polygon has 9 diagonals. How many sides does it have?", a: 6 },
+              { q: "How many diagonals does a triangle have?", a: 0 },
+              { q: "How many diagonals does a nonagon (9 sides) have?", a: 27 },
+              { q: "A polygon has 20 diagonals. How many sides does it have?", a: 8 },
+              { q: "How many diagonals does a 15-gon have?", a: 90 }
+            ]
+          },
+          {
+            id: "6.3.3",
+            name: "Equilateral Triangle Formulas",
+            trick: "<strong>Trick: Equilateral triangle with side s: Area = (s²√3)/4; Height = (s√3)/2.</strong><ul><li>Area = s²√3/4 ≈ 0.433 s².</li><li>Height (altitude) = s√3/2.</li><li>Perimeter = 3s.</li><li>Circumradius (R) = s/√3 = s√3/3. Inradius (r) = s/(2√3) = s√3/6.</li><li>Example: Side 6 → Area = 36√3/4 = <strong>9√3</strong>; Height = 3√3.</li><li>Example: Side 10 → Area = 100√3/4 = <strong>25√3</strong>.</li></ul>",
+            problems: [
+              { q: "An equilateral triangle has side 6. What is its area in simplest radical form?", a: "9√3" },
+              { q: "An equilateral triangle has side 10. What is its area in simplest radical form?", a: "25√3" },
+              { q: "An equilateral triangle has side 4. What is its height?", a: "2√3" },
+              { q: "An equilateral triangle has side 8. What is its height?", a: "4√3" },
+              { q: "An equilateral triangle has side 12. What is its area?", a: "36√3" },
+              { q: "An equilateral triangle has side 2. What is its area?", a: "√3" },
+              { q: "An equilateral triangle has perimeter 18. What is its side?", a: 6 },
+              { q: "An equilateral triangle has side 6. What is its perimeter?", a: 18 },
+              { q: "An equilateral triangle has side 5. What is its area in simplest radical form?", a: "25√3/4" },
+              { q: "An equilateral triangle has height 6√3. What is its side?", a: 12 },
+              { q: "An equilateral triangle has side 3. What is its height?", a: "3√3/2" },
+              { q: "An equilateral triangle has area 16√3. What is its side?", a: 8 }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1329,6 +1594,25 @@ const TOPICS = [
           },
           {
             id: "7.1.3",
+            name: "Function Inverses",
+            trick: "<strong>Trick: To find f⁻¹(x), replace f(x) with y, swap x and y, then solve for y.</strong><ul><li>Step 1: Write y = f(x). Step 2: Swap x and y. Step 3: Solve for y. That's f⁻¹(x).</li><li>Example: f(x) = 2x+3 → y=2x+3 → x=2y+3 → y=(x−3)/2 → f⁻¹(x) = (x−3)/2.</li><li>Domain of f = Range of f⁻¹, and vice versa.</li><li>f(f⁻¹(x)) = x and f⁻¹(f(x)) = x (they undo each other).</li><li>Example: f(x) = x³ → f⁻¹(x) = ∛x = x^(1/3).</li><li>Graphically: f⁻¹ is the reflection of f across the line y = x.</li></ul>",
+            problems: [
+              { q: "If f(x) = 2x + 3, what is f⁻¹(x)?", a: "(x−3)/2" },
+              { q: "If f(x) = x³, what is f⁻¹(x)?", a: "∛x" },
+              { q: "If f(x) = x + 5, what is f⁻¹(7)?", a: 2 },
+              { q: "If f(x) = 3x − 1, what is f⁻¹(x)?", a: "(x+1)/3" },
+              { q: "If f(x) = x/4, what is f⁻¹(x)?", a: "4x" },
+              { q: "If f(x) = 2x+1 and g(x) = f⁻¹(x), what is g(5)?", a: 2 },
+              { q: "If f(x) = √x, what is f⁻¹(x)?", a: "x²" },
+              { q: "If f(x) = 5x, what is f⁻¹(10)?", a: 2 },
+              { q: "If f(x) = x² (x≥0), what is f⁻¹(x)?", a: "√x" },
+              { q: "If f(x) = 2x−7, what is f⁻¹(3)?", a: 5 },
+              { q: "The graph of f⁻¹ is a reflection of f across what line?", a: "y = x" },
+              { q: "If f(3) = 7, what is f⁻¹(7)?", a: 3 }
+            ]
+          },
+          {
+            id: "7.1.4",
             name: "Systems of Equations",
             trick: "<strong>Trick: Use substitution or elimination. Look for easy cancellations.</strong><ul><li>Elimination: add or subtract equations to eliminate one variable.</li><li>Substitution: solve one equation for one variable, substitute into the other.</li><li>Example: x+y=10, x-y=4 → add: 2x=14 → x=7, y=3.</li><li>Example: 2x+3y=12, x+y=5 → from 2nd: x=5-y → sub: 2(5-y)+3y=12 → y=2, x=3.</li><li>Always check your answer by substituting back.</li></ul>",
             problems: [
@@ -1407,6 +1691,69 @@ const TOPICS = [
               { q: "Find the infinite sum: 10 + 5 + 2.5 + ...", a: 20 },
               { q: "What is the sum of the first 10 terms of 2 + 6 + 18 + ...?", a: 59048 },
               { q: "Find the sum of 4 + 8 + 12 + ... + 40.", a: 220 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "7.3",
+        name: "Quadratic Functions and Polynomials",
+        categories: [
+          {
+            id: "7.3.1",
+            name: "Discriminant and Number of Roots",
+            trick: "<strong>Trick: For ax²+bx+c=0, discriminant D = b²−4ac. D>0: two real roots; D=0: one root; D<0: no real roots.</strong><ul><li>Discriminant tells you the nature of solutions without solving.</li><li>D > 0: two distinct real roots.</li><li>D = 0: exactly one real root (double root, parabola tangent to x-axis).</li><li>D < 0: no real roots (two complex roots).</li><li>Example: x²−5x+6=0 → D=25−24=1>0 → <strong>two real roots</strong></li><li>Example: x²−6x+9=0 → D=36−36=0 → <strong>one real root</strong> (x=3)</li><li>Example: x²+x+1=0 → D=1−4<0 → <strong>no real roots</strong></li></ul>",
+            problems: [
+              { q: "For x²−5x+6=0, what is the discriminant?", a: 1 },
+              { q: "For x²−6x+9=0, how many real roots?", a: 1 },
+              { q: "For x²+x+1=0, how many real roots?", a: 0 },
+              { q: "For 2x²−3x+1=0, what is the discriminant?", a: 1 },
+              { q: "For x²+4x+4=0, how many real roots?", a: 1 },
+              { q: "For x²−4=0, what is the discriminant?", a: 16 },
+              { q: "For x²+2x+5=0, how many real roots?", a: 0 },
+              { q: "For 3x²−6x+3=0, what is the discriminant?", a: 0 },
+              { q: "What value of k makes x²+kx+9=0 have exactly one root?", a: 6 },
+              { q: "For x²−7x+10=0, what is the discriminant?", a: 9 },
+              { q: "For 2x²+5x+3=0, what is the discriminant?", a: 1 },
+              { q: "For x²+3x+4=0, how many real roots?", a: 0 }
+            ]
+          },
+          {
+            id: "7.3.2",
+            name: "Sum and Product of Roots (Vieta's Formulas)",
+            trick: "<strong>Trick: For ax²+bx+c=0 with roots r₁,r₂: sum = −b/a and product = c/a.</strong><ul><li>You don't need to find the actual roots — just use the coefficients.</li><li>Sum of roots: r₁+r₂ = −b/a.</li><li>Product of roots: r₁×r₂ = c/a.</li><li>Example: x²−5x+6=0 → sum = 5, product = 6 → roots are 2 and 3.</li><li>Example: 2x²+3x−5=0 → sum = −3/2, product = −5/2.</li><li>Reverse: if roots are 3 and −4, equation is x²+(4−3)x+(3×(−4))=0 → x²+x−12=0.</li></ul>",
+            problems: [
+              { q: "For x²−5x+6=0, what is the sum of the roots?", a: 5 },
+              { q: "For x²−5x+6=0, what is the product of the roots?", a: 6 },
+              { q: "For x²+7x+12=0, what is the sum of the roots?", a: -7 },
+              { q: "For 2x²−8x+6=0, what is the sum of the roots?", a: 4 },
+              { q: "For x²−3x−10=0, what is the product of the roots?", a: -10 },
+              { q: "Write a quadratic with roots 3 and −4.", a: "x²+x−12=0" },
+              { q: "For 3x²+6x−9=0, what is the product of the roots?", a: -3 },
+              { q: "The roots of a quadratic sum to 7 and multiply to 12. What is the quadratic?", a: "x²−7x+12=0" },
+              { q: "For x²−10x+24=0, what are the roots?", a: "4 and 6" },
+              { q: "For 2x²−7x+3=0, what is the sum of the roots?", a: "7/2" },
+              { q: "For x²+x−6=0, what is the product of the roots?", a: -6 },
+              { q: "Two roots multiply to 10 and sum to 7. Find the roots.", a: "2 and 5" }
+            ]
+          },
+          {
+            id: "7.3.3",
+            name: "Vertex of a Parabola",
+            trick: "<strong>Trick: For y = ax²+bx+c, vertex is at x = −b/(2a) and y = c − b²/(4a).</strong><ul><li>The vertex x-coordinate: x = −b/(2a).</li><li>Plug back into equation for y, or use y = c − b²/(4a).</li><li>Example: y = x²−4x+7 → x = 4/2 = 2 → y = 4−8+7 = 3 → vertex <strong>(2, 3)</strong>.</li><li>Vertex form: y = a(x−h)² + k, vertex = (h, k).</li><li>Example: y = 2(x−3)²+5 → vertex = <strong>(3, 5)</strong>.</li><li>Axis of symmetry: x = −b/(2a) (same as vertex x-coordinate).</li></ul>",
+            problems: [
+              { q: "y = x²−4x+7. What is the x-coordinate of the vertex?", a: 2 },
+              { q: "y = x²−4x+7. What is the vertex?", a: "(2, 3)" },
+              { q: "y = x²+6x+8. What is the x-coordinate of the vertex?", a: -3 },
+              { q: "y = 2(x−3)²+5. What is the vertex?", a: "(3, 5)" },
+              { q: "y = x²−8x+10. What is the minimum value of y?", a: -6 },
+              { q: "y = −x²+4x−1. What is the maximum value?", a: 3 },
+              { q: "y = x²+2x+5. What is the vertex?", a: "(-1, 4)" },
+              { q: "y = 3x²−12x+7. What is the axis of symmetry?", a: "x = 2" },
+              { q: "y = x²+10x+25. What is the vertex?", a: "(-5, 0)" },
+              { q: "y = −2(x+1)²+8. What is the vertex?", a: "(-1, 8)" },
+              { q: "y = x²−6x+9. What is the vertex?", a: "(3, 0)" },
+              { q: "y = 4x²−8x+5. What is the minimum value?", a: 1 }
             ]
           }
         ]
@@ -1524,6 +1871,25 @@ const TOPICS = [
           },
           {
             id: "8.2.3",
+            name: "Approximating Square Roots",
+            trick: "<strong>Trick: √N ≈ √a + (N−a)/(2√a), where a is the nearest perfect square below N.</strong><ul><li>Find the nearest perfect square a below N. Then √N ≈ √a + (N−a)/(2√a).</li><li>Example: √50 → nearest square below is 49, √49=7 → √50 ≈ 7 + 1/14 ≈ <strong>7.07</strong>.</li><li>Example: √20 → nearest square below is 16, √16=4 → √20 ≈ 4 + 4/8 = 4.5 (actual ≈ 4.47).</li><li>Better: average method: guess g, improve: better = (g + N/g)/2.</li><li>Example: √200 → √196=14 → √200 ≈ 14 + 4/28 ≈ <strong>14.14</strong>.</li><li>Key values: √2≈1.414, √3≈1.732, √5≈2.236, √6≈2.449, √7≈2.646, √10≈3.162.</li></ul>",
+            problems: [
+              { q: "Approximate √2 to 3 decimal places.", a: "1.414" },
+              { q: "Approximate √3 to 3 decimal places.", a: "1.732" },
+              { q: "Approximate √5 to 3 decimal places.", a: "2.236" },
+              { q: "Approximate √10 to 3 decimal places.", a: "3.162" },
+              { q: "Between which two integers does √50 lie?", a: "7 and 8" },
+              { q: "Between which two integers does √200 lie?", a: "14 and 15" },
+              { q: "Approximate √7 to 3 decimal places.", a: "2.646" },
+              { q: "Between which two integers does √30 lie?", a: "5 and 6" },
+              { q: "√6 ≈ ___  (3 decimal places)", a: "2.449" },
+              { q: "Between which two integers does √150 lie?", a: "12 and 13" },
+              { q: "Approximate √8 to 3 decimal places.", a: "2.828" },
+              { q: "What is √(2/3) approximately? (3 decimals)", a: "0.816" }
+            ]
+          },
+          {
+            id: "8.2.4",
             name: "Simplifying Radicals",
             trick: "<strong>Trick: Factor out perfect squares (or cubes) from under the radical.</strong><ul><li>√(a×b) = √a × √b. Pull out any perfect square factors.</li><li>Example: √72 = √(36×2) = 6√2.</li><li>Example: √180 = √(36×5) = 6√5.</li><li>Example: √108 = √(36×3) = 6√3.</li><li>For cube roots: √[3]{24} = √[3]{8×3} = 2∛3.</li><li>To add radicals: they must have the same radicand. 3√2 + 5√2 = 8√2.</li></ul>",
             problems: [
@@ -1539,6 +1905,50 @@ const TOPICS = [
               { q: "Simplify √32.", a: "4√2" },
               { q: "Simplify √45.", a: "3√5" },
               { q: "Simplify √125.", a: "5√5" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "8.3",
+        name: "Logarithms",
+        categories: [
+          {
+            id: "8.3.1",
+            name: "Log Rules",
+            trick: "<strong>Trick: Use the four key log rules: product, quotient, power, and change of base.</strong><ul><li>log(xy) = log(x) + log(y)</li><li>log(x/y) = log(x) − log(y)</li><li>log(xⁿ) = n·log(x)</li><li>log_b(x) = log(x)/log(b) (change of base)</li><li>log_b(b) = 1; log_b(1) = 0; log_b(b^n) = n</li><li>Example: log₂(32) = log₂(2⁵) = <strong>5</strong></li><li>Example: log₃(81) = log₃(3⁴) = <strong>4</strong></li></ul>",
+            problems: [
+              { q: "log₂(32) = ___", a: 5 },
+              { q: "log₃(81) = ___", a: 4 },
+              { q: "log₅(125) = ___", a: 3 },
+              { q: "log₁₀(1000) = ___", a: 3 },
+              { q: "log₂(64) = ___", a: 6 },
+              { q: "log₄(64) = ___", a: 3 },
+              { q: "log₂(1/8) = ___", a: -3 },
+              { q: "log₁₀(0.01) = ___", a: -2 },
+              { q: "log₃(1) = ___", a: 0 },
+              { q: "If log₂(x) = 5, what is x?", a: 32 },
+              { q: "log₆(36) = ___", a: 2 },
+              { q: "log₁₀(10⁷) = ___", a: 7 }
+            ]
+          },
+          {
+            id: "8.3.2",
+            name: "Logarithm Expressions and Properties",
+            trick: "<strong>Trick: Simplify using log rules before evaluating. Combine logs with same base.</strong><ul><li>log(a) + log(b) = log(ab); log(a) − log(b) = log(a/b).</li><li>Example: log₂(4) + log₂(8) = log₂(32) = <strong>5</strong></li><li>Example: log₃(54) − log₃(2) = log₃(27) = <strong>3</strong></li><li>Example: 2·log₅(5) + log₅(25) = 2·1 + 2 = <strong>4</strong></li><li>Natural log: ln(e) = 1; ln(e²) = 2; ln(1) = 0.</li><li>log₁₀(2) ≈ 0.301; log₁₀(3) ≈ 0.477; log₁₀(5) ≈ 0.699.</li></ul>",
+            problems: [
+              { q: "log₂(4) + log₂(8) = ___", a: 5 },
+              { q: "log₃(54) − log₃(2) = ___", a: 3 },
+              { q: "2·log₁₀(10) + log₁₀(100) = ___", a: 4 },
+              { q: "log₂(16) − log₂(2) = ___", a: 3 },
+              { q: "ln(e³) = ___", a: 3 },
+              { q: "log₅(5⁴) = ___", a: 4 },
+              { q: "log₂(32) − log₂(4) = ___", a: 3 },
+              { q: "3·log₂(2) = ___", a: 3 },
+              { q: "log₁₀(100) + log₁₀(10) = ___", a: 3 },
+              { q: "ln(e) + ln(e²) = ___", a: 3 },
+              { q: "log₃(9) + log₃(27) = ___", a: 5 },
+              { q: "log₂(8) × log₈(2) = ___", a: 1 }
             ]
           }
         ]
@@ -1655,6 +2065,31 @@ const TOPICS = [
             ]
           }
         ]
+      },
+      {
+        id: "9.3",
+        name: "Sets",
+        categories: [
+          {
+            id: "9.3.1",
+            name: "Set Operations (Union, Intersection, Complement)",
+            trick: "<strong>Trick: |A∪B| = |A| + |B| − |A∩B|. Draw a Venn diagram to organize information.</strong><ul><li>Union (A∪B): all elements in A or B (or both).</li><li>Intersection (A∩B): only elements in both A and B.</li><li>Complement (Aᶜ or A'): elements NOT in A.</li><li>|A∪B| = |A| + |B| − |A∩B| (Inclusion-Exclusion).</li><li>Example: |A|=10, |B|=8, |A∩B|=3 → |A∪B| = 10+8−3 = <strong>15</strong>.</li><li>Example: 30 students: 18 take math, 15 take science, 8 take both → math or science = 18+15−8 = <strong>25</strong>.</li></ul>",
+            problems: [
+              { q: "|A|=10, |B|=8, |A∩B|=3. What is |A∪B|?", a: 15 },
+              { q: "30 students: 18 take math, 15 take science, 8 take both. How many take at least one?", a: 25 },
+              { q: "|A|=7, |B|=5, |A∪B|=10. What is |A∩B|?", a: 2 },
+              { q: "A={1,2,3,4}, B={3,4,5,6}. What is |A∩B|?", a: 2 },
+              { q: "A={1,2,3,4}, B={3,4,5,6}. What is |A∪B|?", a: 6 },
+              { q: "50 people: 30 like cats, 25 like dogs, 10 like both. How many like neither?", a: 5 },
+              { q: "If |A|=15, |B|=12, |A∩B|=5, what is |A∪B|?", a: 22 },
+              { q: "A universal set has 20 elements. |A|=12. What is |Aᶜ|?", a: 8 },
+              { q: "100 students: 60 study French, 45 study Spanish, 20 study both. How many study neither?", a: 15 },
+              { q: "If A⊂B and |A|=5, |B|=9, what is |A∩B|?", a: 5 },
+              { q: "If A and B are disjoint sets with |A|=7, |B|=4, what is |A∪B|?", a: 11 },
+              { q: "In a Venn diagram: only A=5, only B=7, both=3. How many total?", a: 15 }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1747,6 +2182,25 @@ const TOPICS = [
               { q: "What is the remainder when 2¹⁰ is divided by 3?", a: 1 },
               { q: "What is the units digit of 11²⁰²⁵?", a: 1 }
             ]
+          },
+          {
+            id: "10.2.3",
+            name: "Remainders of Expressions and Wilson's Theorem",
+            trick: "<strong>Trick: Use modular arithmetic rules to find remainders of complex expressions. Wilson: (p−1)! ≡ −1 (mod p) for prime p.</strong><ul><li>For remainders of products/sums: reduce each piece mod m first.</li><li>Fermat's Little Theorem: if p is prime and gcd(a,p)=1, then aᵖ⁻¹ ≡ 1 (mod p).</li><li>Example: 7¹⁰⁰ mod 5 → 7≡2 mod 5 → 2¹⁰⁰ mod 5 → cycle: 2,4,3,1 (period 4) → 100 mod 4=0 → 1 → <strong>1</strong></li><li>Wilson: (6)! mod 7 = 720 mod 7 = 6 ≡ −1 mod 7. <strong>6! mod 7 = 6.</strong></li><li>Example: What is 14! mod 13? 13 is prime → 12! ≡ −1 (mod 13) → 14! = 14×13×12! ≡ 1×0×(−1) = 0 (mod 13) → <strong>0</strong>.</li></ul>",
+            problems: [
+              { q: "What is 7¹⁰⁰ mod 5?", a: 1 },
+              { q: "What is 6! mod 7?", a: 6 },
+              { q: "What is 10¹⁰ mod 9?", a: 1 },
+              { q: "What is 3¹⁰⁰ mod 4?", a: 1 },
+              { q: "What is (12)! mod 13?", a: 12 },
+              { q: "What is 2⁵⁰ mod 7?", a: 2 },
+              { q: "What is 5! mod 11?", a: 10 },
+              { q: "What is 4⁵⁰ mod 3?", a: 1 },
+              { q: "What is 6⁷ mod 7?", a: 6 },
+              { q: "What is 11¹⁰ mod 10?", a: 1 },
+              { q: "What is (p−1)! mod p for prime p? (general answer)", a: "p−1" },
+              { q: "What is 3²⁰ mod 8?", a: 1 }
+            ]
           }
         ]
       },
@@ -1790,6 +2244,282 @@ const TOPICS = [
               { q: "Going 40 mph and returning at 60 mph over the same route. What is the average speed for the round trip?", a: 48 },
               { q: "A hiker walks 3 mph for 4 hours, then 4 mph for 3 hours. Total distance?", a: 24 },
               { q: "A boat travels 20 miles upstream in 2 hours and returns in 1 hour. What is the boat's speed in still water?", a: 15 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "11",
+    name: "Trigonometry",
+    subtopics: [
+      {
+        id: "11.1",
+        name: "Trigonometric Values",
+        categories: [
+          {
+            id: "11.1.1",
+            name: "Special Angle Values (0°, 30°, 45°, 60°, 90°)",
+            trick: "<strong>Trick: Use the 1-2-√3 (30-60-90) and 1-1-√2 (45-45-90) triangles to derive exact values.</strong><ul><li>sin(0°)=0, cos(0°)=1, tan(0°)=0</li><li>sin(30°)=1/2, cos(30°)=√3/2, tan(30°)=1/√3=√3/3</li><li>sin(45°)=√2/2, cos(45°)=√2/2, tan(45°)=1</li><li>sin(60°)=√3/2, cos(60°)=1/2, tan(60°)=√3</li><li>sin(90°)=1, cos(90°)=0, tan(90°)=undefined</li><li>Memory trick: sin increases 0→1 as angle 0°→90°: 0, 1/2, √2/2, √3/2, 1. Cos is reversed.</li></ul>",
+            problems: [
+              { q: "sin(30°) = ___", a: "1/2" },
+              { q: "cos(60°) = ___", a: "1/2" },
+              { q: "tan(45°) = ___", a: 1 },
+              { q: "sin(60°) = ___", a: "√3/2" },
+              { q: "cos(30°) = ___", a: "√3/2" },
+              { q: "tan(30°) = ___", a: "√3/3" },
+              { q: "sin(45°) = ___", a: "√2/2" },
+              { q: "tan(60°) = ___", a: "√3" },
+              { q: "cos(45°) = ___", a: "√2/2" },
+              { q: "sin(90°) = ___", a: 1 },
+              { q: "cos(0°) = ___", a: 1 },
+              { q: "cos(90°) = ___", a: 0 }
+            ]
+          },
+          {
+            id: "11.1.2",
+            name: "Pythagorean Identities and Basic Trig",
+            trick: "<strong>Trick: Memorize sin²θ + cos²θ = 1 and derive the others from it.</strong><ul><li>sin²θ + cos²θ = 1 (always!)</li><li>Divide by cos²θ: tan²θ + 1 = sec²θ</li><li>Divide by sin²θ: 1 + cot²θ = csc²θ</li><li>Reciprocals: csc = 1/sin, sec = 1/cos, cot = 1/tan = cos/sin.</li><li>Example: If sin θ = 3/5 and θ is in Q1, cos θ = 4/5 (3-4-5 triangle).</li><li>Example: If cos θ = 5/13, sin θ = 12/13 (5-12-13 triple).</li></ul>",
+            problems: [
+              { q: "sin²θ + cos²θ = ___", a: 1 },
+              { q: "If sinθ = 3/5 (Q1), what is cosθ?", a: "4/5" },
+              { q: "If cosθ = 5/13 (Q1), what is sinθ?", a: "12/13" },
+              { q: "tan²θ + 1 = ___", a: "sec²θ" },
+              { q: "If sinθ = 4/5 (Q1), what is tanθ?", a: "4/3" },
+              { q: "csc(30°) = ___", a: 2 },
+              { q: "sec(60°) = ___", a: 2 },
+              { q: "cot(45°) = ___", a: 1 },
+              { q: "If sinθ = 1/2 and θ is acute, what is cosθ?", a: "√3/2" },
+              { q: "If tanθ = 1 and θ is acute, what is sinθ?", a: "√2/2" },
+              { q: "sec(30°) = ___", a: "2√3/3" },
+              { q: "csc(45°) = ___", a: "√2" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "11.2",
+        name: "Trigonometric Formulas",
+        categories: [
+          {
+            id: "11.2.1",
+            name: "Sum, Difference, and Double Angle Formulas",
+            trick: "<strong>Trick: Memorize sin(A±B) and cos(A±B) — they appear on UIL Number Sense tests.</strong><ul><li>sin(A+B) = sinA cosB + cosA sinB</li><li>sin(A−B) = sinA cosB − cosA sinB</li><li>cos(A+B) = cosA cosB − sinA sinB</li><li>cos(A−B) = cosA cosB + sinA sinB</li><li>Double angle: sin(2A) = 2 sinA cosA; cos(2A) = cos²A − sin²A = 1−2sin²A = 2cos²A−1</li><li>Example: sin(75°) = sin(45°+30°) = (√2/2)(√3/2)+(√2/2)(1/2) = (√6+√2)/4</li></ul>",
+            problems: [
+              { q: "sin(2A) = ___ (in terms of sinA and cosA)", a: "2sinAcosA" },
+              { q: "cos(2A) = ___ (in terms of cosA)", a: "2cos²A−1" },
+              { q: "cos(A+B) = ___ (expand)", a: "cosAcosB−sinAsinB" },
+              { q: "sin(A+B) = ___ (expand)", a: "sinAcosB+cosAsinB" },
+              { q: "cos(2×30°) = ___", a: "1/2" },
+              { q: "sin(2×30°) = ___", a: "√3/2" },
+              { q: "cos(A−B) = ___ (expand)", a: "cosAcosB+sinAsinB" },
+              { q: "sin(A−B) = ___ (expand)", a: "sinAcosB−cosAsinB" },
+              { q: "cos(2A) = ___ (in terms of sinA)", a: "1−2sin²A" },
+              { q: "cos(2×45°) = ___", a: 0 },
+              { q: "sin(2×45°) = ___", a: 1 },
+              { q: "sin(60°+45°) − this equals (√6+√2)/4. True or False?", a: "True" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "12",
+    name: "Special Topics",
+    subtopics: [
+      {
+        id: "12.1",
+        name: "Special Numbers",
+        categories: [
+          {
+            id: "12.1.1",
+            name: "Perfect, Abundant, and Deficient Numbers",
+            trick: "<strong>Trick: Sum the proper divisors (all divisors except the number itself) and compare to the number.</strong><ul><li>Perfect: sum of proper divisors = n. Examples: 6 (1+2+3=6), 28 (1+2+4+7+14=28), 496, 8128.</li><li>Abundant: sum of proper divisors > n. Example: 12 → 1+2+3+4+6=16 > 12.</li><li>Deficient: sum of proper divisors < n. Example: 10 → 1+2+5=8 < 10.</li><li>All prime numbers are deficient (proper divisors sum to 1).</li><li>Example: Is 18 perfect, abundant, or deficient? → 1+2+3+6+9=21 > 18 → <strong>abundant</strong>.</li></ul>",
+            problems: [
+              { q: "Is 6 a perfect number? (Yes/No)", a: "Yes" },
+              { q: "Is 28 a perfect number? (Yes/No)", a: "Yes" },
+              { q: "Is 12 abundant or deficient?", a: "abundant" },
+              { q: "Is 10 abundant or deficient?", a: "deficient" },
+              { q: "Is 18 perfect, abundant, or deficient?", a: "abundant" },
+              { q: "Is 15 perfect, abundant, or deficient?", a: "deficient" },
+              { q: "Sum of proper divisors of 6 = ___", a: 6 },
+              { q: "Sum of proper divisors of 12 = ___", a: 16 },
+              { q: "Is every prime number deficient? (Yes/No)", a: "Yes" },
+              { q: "Sum of proper divisors of 28 = ___", a: 28 },
+              { q: "Is 24 abundant or deficient?", a: "abundant" },
+              { q: "What is the smallest perfect number?", a: 6 }
+            ]
+          },
+          {
+            id: "12.1.2",
+            name: "Platonic Solids and Euler's Formula",
+            trick: "<strong>Trick: Euler's Formula: V − E + F = 2 for any convex polyhedron.</strong><ul><li>5 Platonic solids: Tetrahedron (4F,4V,6E), Cube (6F,8V,12E), Octahedron (8F,6V,12E), Dodecahedron (12F,20V,30E), Icosahedron (20F,12V,30E).</li><li>Euler's: Vertices − Edges + Faces = 2. Always!</li><li>Example: Cube → 8−12+6 = 2 ✓</li><li>Example: Octahedron → 6−12+8 = 2 ✓</li><li>Tetra faces are triangles; Cube faces are squares; Octa faces are triangles; Dodeca faces are pentagons; Icosa faces are triangles.</li></ul>",
+            problems: [
+              { q: "How many faces does a tetrahedron have?", a: 4 },
+              { q: "How many edges does a cube have?", a: 12 },
+              { q: "How many vertices does an octahedron have?", a: 6 },
+              { q: "How many faces does a dodecahedron have?", a: 12 },
+              { q: "How many edges does an icosahedron have?", a: 30 },
+              { q: "Euler's formula: V − E + F = ___", a: 2 },
+              { q: "A polyhedron has 6 faces and 8 vertices. How many edges?", a: 12 },
+              { q: "A polyhedron has 4 faces and 4 vertices. How many edges?", a: 6 },
+              { q: "How many vertices does a dodecahedron have?", a: 20 },
+              { q: "How many faces does an icosahedron have?", a: 20 },
+              { q: "What shape are the faces of an icosahedron?", a: "triangles" },
+              { q: "What shape are the faces of a dodecahedron?", a: "pentagons" }
+            ]
+          },
+          {
+            id: "12.1.3",
+            name: "Pentagonal and Other Figurate Numbers",
+            trick: "<strong>Trick: Pentagonal numbers: P(n) = n(3n−1)/2. Hexagonal: H(n) = n(2n−1).</strong><ul><li>Triangular: T(n) = n(n+1)/2 → 1,3,6,10,15,21,28,...</li><li>Square: n² → 1,4,9,16,25,...</li><li>Pentagonal: P(n) = n(3n−1)/2 → 1,5,12,22,35,51,70,...</li><li>Hexagonal: H(n) = n(2n−1) → 1,6,15,28,45,66,...</li><li>Note: Every hexagonal number is also triangular.</li><li>Example: 5th pentagonal number = 5(14)/2 = 35.</li></ul>",
+            problems: [
+              { q: "What is the 4th pentagonal number?", a: 22 },
+              { q: "What is the 5th pentagonal number?", a: 35 },
+              { q: "What is the 3rd pentagonal number?", a: 12 },
+              { q: "What is the 4th hexagonal number?", a: 28 },
+              { q: "What is the 5th hexagonal number?", a: 45 },
+              { q: "What is the 2nd pentagonal number?", a: 5 },
+              { q: "What is the 6th pentagonal number?", a: 51 },
+              { q: "What is the 3rd hexagonal number?", a: 15 },
+              { q: "Is every hexagonal number also triangular? (Yes/No)", a: "Yes" },
+              { q: "What is the 7th pentagonal number?", a: 70 },
+              { q: "What is the 6th hexagonal number?", a: 66 },
+              { q: "What is the 8th pentagonal number?", a: 92 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "12.2",
+        name: "Binomial Expansion and Complex Numbers",
+        categories: [
+          {
+            id: "12.2.1",
+            name: "Binomial Theorem and Coefficients",
+            trick: "<strong>Trick: Sum of coefficients of (x+y)ⁿ = 2ⁿ. Number of terms = n+1. Use Pascal's triangle for small n.</strong><ul><li>Sum of all coefficients: substitute x=1, y=1 → 2ⁿ.</li><li>Sum of coefficients of (x+1)ⁿ with x=1: also 2ⁿ.</li><li>Alternating sum of coefficients (x=1, y=−1): (1−1)ⁿ = 0 for n≥1.</li><li>Middle term of (x+y)ⁿ for even n: C(n, n/2)·xⁿ/²·yⁿ/².</li><li>Example: Sum of coefficients of (x+y)⁵ = 2⁵ = <strong>32</strong>.</li><li>Example: 4th term of (x+2)⁶ = C(6,3)·x³·2³ = 20·8·x³ = 160x³.</li></ul>",
+            problems: [
+              { q: "What is the sum of the coefficients of (x+y)⁵?", a: 32 },
+              { q: "What is the sum of the coefficients of (x+y)⁸?", a: 256 },
+              { q: "How many terms are in the expansion of (x+y)⁷?", a: 8 },
+              { q: "What is the sum of the coefficients of (2x+3)⁴ (set x=1)?", a: 625 },
+              { q: "What is the 3rd row of Pascal's triangle?", a: "1 3 3 1" },
+              { q: "What is C(5,2)?", a: 10 },
+              { q: "What is the coefficient of x³ in (x+1)⁵?", a: 10 },
+              { q: "What is the sum of all binomial coefficients C(6,0)+C(6,1)+...+C(6,6)?", a: 64 },
+              { q: "What is the coefficient of x²y³ in (x+y)⁵?", a: 10 },
+              { q: "In (x+y)⁶, what is the coefficient of x³y³?", a: 20 },
+              { q: "What is C(7,3)?", a: 35 },
+              { q: "The alternating sum C(n,0)−C(n,1)+C(n,2)−... for n≥1 equals ___", a: 0 }
+            ]
+          },
+          {
+            id: "12.2.2",
+            name: "Complex Numbers",
+            trick: "<strong>Trick: i = √(−1), i²=−1, i³=−i, i⁴=1. Cycle repeats every 4.</strong><ul><li>Powers of i: iⁿ depends on n mod 4: 0→1, 1→i, 2→−1, 3→−i.</li><li>Example: i⁵⁷ → 57 mod 4 = 1 → i⁵⁷ = <strong>i</strong>.</li><li>(a+bi)(c+di) = (ac−bd) + (ad+bc)i.</li><li>|a+bi| = √(a²+b²). Conjugate: a+bi → a−bi. Product with conjugate = a²+b².</li><li>Example: (3+2i)(1−i) = (3+2)+(−3+2)i = 5−i.</li><li>Example: (2+3i)² = 4+12i−9 = −5+12i.</li></ul>",
+            problems: [
+              { q: "i² = ___", a: -1 },
+              { q: "i³ = ___", a: "-i" },
+              { q: "i⁴ = ___", a: 1 },
+              { q: "i⁵⁷ = ___", a: "i" },
+              { q: "i¹⁰⁰ = ___", a: 1 },
+              { q: "(3+2i)(1−i) = ___", a: "5−i" },
+              { q: "|3+4i| = ___", a: 5 },
+              { q: "(2+3i)² = ___", a: "−5+12i" },
+              { q: "i²⁰²⁵ = ___", a: "i" },
+              { q: "What is the conjugate of 5−3i?", a: "5+3i" },
+              { q: "(2+i)(2−i) = ___", a: 5 },
+              { q: "i⁴² = ___", a: -1 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "12.3",
+        name: "Unit Conversions",
+        categories: [
+          {
+            id: "12.3.1",
+            name: "Length, Area, and Volume Conversions",
+            trick: "<strong>Trick: Memorize key conversion factors: 1 ft=12 in, 1 yd=3 ft, 1 mi=5280 ft=1760 yd.</strong><ul><li>Length: 1 foot = 12 inches; 1 yard = 3 feet = 36 inches; 1 mile = 5280 feet = 1760 yards.</li><li>Area: 1 sq ft = 144 sq in; 1 sq yd = 9 sq ft; 1 acre = 43,560 sq ft.</li><li>Volume: 1 cu ft = 1728 cu in; 1 cu yd = 27 cu ft.</li><li>Metric: 1 km = 1000 m; 1 m = 100 cm; 1 cm = 10 mm.</li><li>1 mile ≈ 1.609 km; 1 inch = 2.54 cm.</li></ul>",
+            problems: [
+              { q: "How many inches are in 3 feet?", a: 36 },
+              { q: "How many feet are in 1 mile?", a: 5280 },
+              { q: "How many feet are in 2 yards?", a: 6 },
+              { q: "How many square inches are in 1 square foot?", a: 144 },
+              { q: "How many cubic inches are in 1 cubic foot?", a: 1728 },
+              { q: "How many yards are in 1 mile?", a: 1760 },
+              { q: "How many square feet are in 1 square yard?", a: 9 },
+              { q: "How many cm are in 1 inch?", a: 2.54 },
+              { q: "How many meters are in 1 km?", a: 1000 },
+              { q: "How many feet are in 5280 yards?", a: 15840 },
+              { q: "How many square feet are in 1 acre?", a: 43560 },
+              { q: "How many cubic feet are in 1 cubic yard?", a: 27 }
+            ]
+          },
+          {
+            id: "12.3.2",
+            name: "Weight, Fluid, and Temperature Conversions",
+            trick: "<strong>Trick: F = (9/5)C + 32. C = (5/9)(F−32). Fluid: 1 gallon = 4 quarts = 8 pints = 16 cups. Weight: 1 lb = 16 oz; 1 ton = 2000 lbs.</strong><ul><li>Temperature: to convert C→F: multiply by 9/5 then add 32. F→C: subtract 32 then multiply by 5/9.</li><li>Key temps: 0°C=32°F (freezing); 100°C=212°F (boiling); 37°C≈98.6°F (body).</li><li>Fluid: 1 gal = 4 qt = 8 pt = 16 cups = 128 fl oz.</li><li>Weight: 1 lb = 16 oz; 1 stone = 14 lbs; 1 short ton = 2000 lbs; 1 metric ton = 1000 kg.</li><li>Speed: 60 mph = 88 ft/s.</li></ul>",
+            problems: [
+              { q: "Convert 100°C to Fahrenheit.", a: 212 },
+              { q: "Convert 32°F to Celsius.", a: 0 },
+              { q: "Convert 37°C to Fahrenheit.", a: 98.6 },
+              { q: "How many quarts are in 3 gallons?", a: 12 },
+              { q: "How many pints are in 1 gallon?", a: 8 },
+              { q: "How many ounces are in 2 pounds?", a: 32 },
+              { q: "How many cups are in 1 gallon?", a: 16 },
+              { q: "Convert 212°F to Celsius.", a: 100 },
+              { q: "How many pounds are in 1 short ton?", a: 2000 },
+              { q: "Convert 20°C to Fahrenheit.", a: 68 },
+              { q: "How many fluid ounces are in 1 gallon?", a: 128 },
+              { q: "60 mph is equal to how many feet per second?", a: 88 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "12.4",
+        name: "π, e, and Special Means",
+        categories: [
+          {
+            id: "12.4.1",
+            name: "π and e Approximations",
+            trick: "<strong>Trick: Memorize key approximations: π ≈ 3.14159 ≈ 22/7. e ≈ 2.71828.</strong><ul><li>π ≈ 3.14159265... The fraction 22/7 ≈ 3.1429 is slightly larger than π.</li><li>Better: 355/113 ≈ 3.14159292 (very close!).</li><li>e ≈ 2.71828. e is the base of natural logarithm.</li><li>e = 1 + 1/1! + 1/2! + 1/3! + ... = 2.71828...</li><li>Common: e² ≈ 7.389; e³ ≈ 20.09; ln(2) ≈ 0.693; ln(10) ≈ 2.303.</li><li>π² ≈ 9.87; √π ≈ 1.772.</li></ul>",
+            problems: [
+              { q: "What fraction approximates π? (simplest common approximation)", a: "22/7" },
+              { q: "π ≈ ___ (5 decimal places)", a: "3.14159" },
+              { q: "e ≈ ___ (5 decimal places)", a: "2.71828" },
+              { q: "What is π² to the nearest tenth?", a: "9.9" },
+              { q: "Is 22/7 greater than or less than π?", a: "greater" },
+              { q: "ln(e) = ___", a: 1 },
+              { q: "e⁰ = ___", a: 1 },
+              { q: "Which is larger: e or π?", a: "π" },
+              { q: "What is 355/113 an approximation of?", a: "π" },
+              { q: "ln(1) = ___", a: 0 },
+              { q: "What is π to the nearest hundredth?", a: "3.14" },
+              { q: "e² ≈ ___ (nearest whole number)", a: 7 }
+            ]
+          },
+          {
+            id: "12.4.2",
+            name: "Geometric and Harmonic Means",
+            trick: "<strong>Trick: Geometric mean of a and b = √(ab). Harmonic mean = 2ab/(a+b).</strong><ul><li>Arithmetic Mean (AM) = (a+b)/2.</li><li>Geometric Mean (GM) = √(ab). For n numbers: (a₁·a₂·...·aₙ)^(1/n).</li><li>Harmonic Mean (HM) = 2ab/(a+b) for two numbers. Always: HM ≤ GM ≤ AM.</li><li>Example: GM of 4 and 9 = √36 = <strong>6</strong>.</li><li>Example: HM of 4 and 12 = 2(4)(12)/(4+12) = 96/16 = <strong>6</strong>.</li><li>HM is used for average rates (e.g., same distance at two speeds).</li></ul>",
+            problems: [
+              { q: "What is the geometric mean of 4 and 9?", a: 6 },
+              { q: "What is the geometric mean of 2 and 8?", a: 4 },
+              { q: "What is the harmonic mean of 4 and 12?", a: 6 },
+              { q: "What is the geometric mean of 3 and 27?", a: 9 },
+              { q: "What is the harmonic mean of 3 and 6?", a: 4 },
+              { q: "What is the geometric mean of 5 and 20?", a: 10 },
+              { q: "What is the harmonic mean of 2 and 3?", a: "12/5" },
+              { q: "What is the geometric mean of 1 and 100?", a: 10 },
+              { q: "Geometric mean of 16 and 25 = ___", a: 20 },
+              { q: "Harmonic mean of 4 and 4 = ___", a: 4 },
+              { q: "A car travels 60 mph one way and 40 mph back. What is the average speed?", a: 48 },
+              { q: "For any two positive numbers, which is always smallest: AM, GM, or HM?", a: "HM" }
             ]
           }
         ]
