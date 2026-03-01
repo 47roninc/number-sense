@@ -1,0 +1,1515 @@
+// Number Sense UIL Practice — Problem Database
+// Based on Heath Number Sense Tricks Manual (RevA)
+// Topics follow 1 → 1.1 → 1.1.1 hierarchy
+
+const TOPICS = [
+  {
+    id: "1",
+    name: "Multiplication Tricks",
+    subtopics: [
+      {
+        id: "1.1",
+        name: "Basic Multiplication Methods",
+        categories: [
+          {
+            id: "1.1.1",
+            name: "Multiplying by 11",
+            trick: "<strong>Trick: Insert the digit sum between the outer digits.</strong><ul><li>For a 2-digit number AB: the answer is A, (A+B), B — if A+B ≥ 10, carry the 1 left.</li><li>Example: 11 × 43 → 4, (4+3), 3 → <strong>473</strong></li><li>Example: 11 × 78 → 7, (7+8=15), 8 → carry: 8, 5, 8 → <strong>858</strong></li><li>For 3-digit numbers ABC: answer is A, (A+B), (B+C), C (with carries).</li><li>Example: 11 × 253 → 2, (2+5), (5+3), 3 → <strong>2783</strong></li></ul>",
+            problems: [
+              { q: "11 × 23 = ___", a: 253 },
+              { q: "11 × 45 = ___", a: 495 },
+              { q: "11 × 67 = ___", a: 737 },
+              { q: "11 × 82 = ___", a: 902 },
+              { q: "11 × 99 = ___", a: 1089 },
+              { q: "11 × 54 = ___", a: 594 },
+              { q: "11 × 76 = ___", a: 836 },
+              { q: "11 × 38 = ___", a: 418 },
+              { q: "11 × 47 = ___", a: 517 },
+              { q: "11 × 63 = ___", a: 693 },
+              { q: "11 × 253 = ___", a: 2783 },
+              { q: "11 × 142 = ___", a: 1562 }
+            ]
+          },
+          {
+            id: "1.1.2",
+            name: "Multiplying by 12",
+            trick: "<strong>Trick: Double each digit and add its right neighbor.</strong><ul><li>For a 2-digit number AB: answer is A×2 + carry, (A×2 + B) ones part, B×2.</li><li>Easier method: 12 × N = 10N + 2N. Split and add.</li><li>Example: 12 × 34 = 340 + 68 = <strong>408</strong></li><li>Example: 12 × 75 = 750 + 150 = <strong>900</strong></li><li>Example: 12 × 48 = 480 + 96 = <strong>576</strong></li><li>Remember: multiply by 10 then add double the number.</li></ul>",
+            problems: [
+              { q: "12 × 34 = ___", a: 408 },
+              { q: "12 × 25 = ___", a: 300 },
+              { q: "12 × 43 = ___", a: 516 },
+              { q: "12 × 75 = ___", a: 900 },
+              { q: "12 × 62 = ___", a: 744 },
+              { q: "12 × 88 = ___", a: 1056 },
+              { q: "12 × 54 = ___", a: 648 },
+              { q: "12 × 37 = ___", a: 444 },
+              { q: "12 × 91 = ___", a: 1092 },
+              { q: "12 × 46 = ___", a: 552 },
+              { q: "12 × 125 = ___", a: 1500 },
+              { q: "12 × 250 = ___", a: 3000 }
+            ]
+          },
+          {
+            id: "1.1.3",
+            name: "Multiplying by 15",
+            trick: "<strong>Trick: Multiply by 10, then add half of that result.</strong><ul><li>15 × N = 10N + 5N = 10N + (10N ÷ 2)</li><li>Example: 15 × 24 → 240 + 120 = <strong>360</strong></li><li>Example: 15 × 36 → 360 + 180 = <strong>540</strong></li><li>Alternate: 15 × N = (N × 3) / 2 × 10. If N is even: (N/2) × 30.</li><li>Example: 15 × 44 → 22 × 30 = <strong>660</strong></li><li>For odd N: 15 × 33 → 10×33 + 5×33 = 330 + 165 = <strong>495</strong></li></ul>",
+            problems: [
+              { q: "15 × 12 = ___", a: 180 },
+              { q: "15 × 24 = ___", a: 360 },
+              { q: "15 × 36 = ___", a: 540 },
+              { q: "15 × 44 = ___", a: 660 },
+              { q: "15 × 33 = ___", a: 495 },
+              { q: "15 × 52 = ___", a: 780 },
+              { q: "15 × 68 = ___", a: 1020 },
+              { q: "15 × 84 = ___", a: 1260 },
+              { q: "15 × 76 = ___", a: 1140 },
+              { q: "15 × 17 = ___", a: 255 },
+              { q: "15 × 22 = ___", a: 330 },
+              { q: "15 × 48 = ___", a: 720 }
+            ]
+          },
+          {
+            id: "1.1.4",
+            name: "Multiplying by 25",
+            trick: "<strong>Trick: Divide by 4, then multiply by 100 (since 25 = 100/4).</strong><ul><li>25 × N = (N × 100) ÷ 4 = N ÷ 4 × 100</li><li>If N is divisible by 4: 25 × 36 → 36/4 = 9 → 9 × 100 = <strong>900</strong></li><li>If remainder 1: add 25. If remainder 2: add 50. If remainder 3: add 75.</li><li>Example: 25 × 37 → 37/4 = 9 R1 → 900 + 25 = <strong>925</strong></li><li>Example: 25 × 46 → 46/4 = 11 R2 → 1100 + 50 = <strong>1150</strong></li><li>Example: 25 × 47 → 47/4 = 11 R3 → 1100 + 75 = <strong>1175</strong></li></ul>",
+            problems: [
+              { q: "25 × 36 = ___", a: 900 },
+              { q: "25 × 44 = ___", a: 1100 },
+              { q: "25 × 52 = ___", a: 1300 },
+              { q: "25 × 37 = ___", a: 925 },
+              { q: "25 × 46 = ___", a: 1150 },
+              { q: "25 × 63 = ___", a: 1575 },
+              { q: "25 × 84 = ___", a: 2100 },
+              { q: "25 × 99 = ___", a: 2475 },
+              { q: "25 × 72 = ___", a: 1800 },
+              { q: "25 × 48 = ___", a: 1200 },
+              { q: "25 × 17 = ___", a: 425 },
+              { q: "25 × 124 = ___", a: 3100 }
+            ]
+          },
+          {
+            id: "1.1.5",
+            name: "Multiplying by 101",
+            trick: "<strong>Trick: Write the number twice, side by side (for 2-digit numbers).</strong><ul><li>101 × AB = AB00 + AB = ABAB</li><li>Example: 101 × 34 = 3434</li><li>Example: 101 × 72 = 7272</li><li>For 3-digit numbers: 101 × 234 = 23400 + 234 = <strong>23634</strong></li><li>Think of it as: N × 101 = N × 100 + N × 1 = 100N + N</li><li>Example: 101 × 56 = 5600 + 56 = <strong>5656</strong></li></ul>",
+            problems: [
+              { q: "101 × 34 = ___", a: 3434 },
+              { q: "101 × 72 = ___", a: 7272 },
+              { q: "101 × 56 = ___", a: 5656 },
+              { q: "101 × 23 = ___", a: 2323 },
+              { q: "101 × 88 = ___", a: 8888 },
+              { q: "101 × 47 = ___", a: 4747 },
+              { q: "101 × 99 = ___", a: 9999 },
+              { q: "101 × 65 = ___", a: 6565 },
+              { q: "101 × 11 = ___", a: 1111 },
+              { q: "101 × 78 = ___", a: 7878 },
+              { q: "101 × 234 = ___", a: 23634 },
+              { q: "101 × 152 = ___", a: 15352 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "1.2",
+        name: "Numbers Near 100",
+        categories: [
+          {
+            id: "1.2.1",
+            name: "Both Numbers Less Than 100 (near 100)",
+            trick: "<strong>Trick: Use the complement from 100.</strong><ul><li>For two numbers both slightly less than 100, write their deficits from 100.</li><li>Formula: (100 - a)(100 - b) where a,b are small. Result = 10000 - 100a - 100b + ab</li><li>Simpler: answer = (first - deficit of second) × 100 + (deficit1 × deficit2)</li><li>Example: 97 × 96 → deficits are 3 and 4 → (97-4) × 100 + 3×4 = 9300 + 12 = <strong>9312</strong></li><li>Example: 94 × 98 → deficits 6, 2 → (94-2) × 100 + 12 = 9200 + 12 = <strong>9212</strong></li><li>The left part: subtract one deficit from the other number. Right part: multiply the two deficits.</li></ul>",
+            problems: [
+              { q: "97 × 96 = ___", a: 9312 },
+              { q: "98 × 94 = ___", a: 9212 },
+              { q: "99 × 95 = ___", a: 9405 },
+              { q: "96 × 93 = ___", a: 8928 },
+              { q: "97 × 92 = ___", a: 8924 },
+              { q: "95 × 91 = ___", a: 8645 },
+              { q: "98 × 97 = ___", a: 9506 },
+              { q: "93 × 91 = ___", a: 8463 },
+              { q: "99 × 98 = ___", a: 9702 },
+              { q: "96 × 94 = ___", a: 9024 },
+              { q: "88 × 97 = ___", a: 8536 },
+              { q: "92 × 95 = ___", a: 8740 }
+            ]
+          },
+          {
+            id: "1.2.2",
+            name: "Both Numbers Greater Than 100 (near 100)",
+            trick: "<strong>Trick: Use the surplus above 100.</strong><ul><li>For two numbers both slightly above 100, write their surpluses.</li><li>Formula: answer = (first + surplus of second) × 100 + (surplus1 × surplus2)</li><li>Example: 103 × 104 → surpluses 3, 4 → (103+4) × 100 + 3×4 = 10700 + 12 = <strong>10712</strong></li><li>Example: 106 × 108 → surpluses 6, 8 → (106+8) × 100 + 48 = 11400 + 48 = <strong>11448</strong></li><li>The right two digits are the product of the surpluses (pad to 2 digits). The left part is one number plus the other\'s surplus.</li></ul>",
+            problems: [
+              { q: "103 × 104 = ___", a: 10712 },
+              { q: "102 × 105 = ___", a: 10710 },
+              { q: "106 × 108 = ___", a: 11448 },
+              { q: "107 × 103 = ___", a: 11021 },
+              { q: "112 × 104 = ___", a: 11648 },
+              { q: "105 × 106 = ___", a: 11130 },
+              { q: "108 × 109 = ___", a: 11772 },
+              { q: "101 × 109 = ___", a: 11009 },
+              { q: "103 × 107 = ___", a: 11021 },
+              { q: "111 × 102 = ___", a: 11322 },
+              { q: "115 × 104 = ___", a: 11960 },
+              { q: "106 × 109 = ___", a: 11554 }
+            ]
+          },
+          {
+            id: "1.2.3",
+            name: "One Above, One Below 100",
+            trick: "<strong>Trick: Subtract the product of surpluses from 100 × (sum approach).</strong><ul><li>If one number is 100+a and the other is 100-b, the product is: 10000 + 100a - 100b - ab</li><li>Rewritten: (100+a)(100-b) = 10000 + 100(a-b) - ab</li><li>Example: 103 × 97 → a=3, b=3 → 10000 + 0 - 9 = <strong>9991</strong></li><li>Example: 106 × 94 → a=6, b=6 → 10000 + 0 - 36 = <strong>9964</strong></li><li>Example: 105 × 96 → a=5, b=4 → 10000 + 100 - 20 = <strong>10080</strong></li><li>This is also the Difference of Squares: (100+a)(100-a) = 10000 - a² when the distance is equal.</li></ul>",
+            problems: [
+              { q: "103 × 97 = ___", a: 9991 },
+              { q: "105 × 95 = ___", a: 9975 },
+              { q: "106 × 94 = ___", a: 9964 },
+              { q: "104 × 96 = ___", a: 9984 },
+              { q: "108 × 92 = ___", a: 9936 },
+              { q: "102 × 98 = ___", a: 9996 },
+              { q: "110 × 90 = ___", a: 9900 },
+              { q: "105 × 96 = ___", a: 10080 },
+              { q: "107 × 93 = ___", a: 9951 },
+              { q: "103 × 95 = ___", a: 9785 },
+              { q: "108 × 97 = ___", a: 10476 },
+              { q: "112 × 96 = ___", a: 10752 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "1.3",
+        name: "Squares and Related",
+        categories: [
+          {
+            id: "1.3.1",
+            name: "Squaring Numbers Ending in 5",
+            trick: "<strong>Trick: Multiply the tens digit by (tens digit + 1), then append 25.</strong><ul><li>For a number N5 (tens digit N): answer = N × (N+1) followed by 25.</li><li>Example: 35² → 3 × 4 = 12 → append 25 → <strong>1225</strong></li><li>Example: 65² → 6 × 7 = 42 → append 25 → <strong>4225</strong></li><li>Example: 75² → 7 × 8 = 56 → append 25 → <strong>5625</strong></li><li>Example: 105² → 10 × 11 = 110 → append 25 → <strong>11025</strong></li><li>Works for any number ending in 5, including 3-digit numbers.</li></ul>",
+            problems: [
+              { q: "35² = ___", a: 1225 },
+              { q: "45² = ___", a: 2025 },
+              { q: "55² = ___", a: 3025 },
+              { q: "65² = ___", a: 4225 },
+              { q: "75² = ___", a: 5625 },
+              { q: "85² = ___", a: 7225 },
+              { q: "95² = ___", a: 9025 },
+              { q: "25² = ___", a: 625 },
+              { q: "15² = ___", a: 225 },
+              { q: "105² = ___", a: 11025 },
+              { q: "115² = ___", a: 13225 },
+              { q: "125² = ___", a: 15625 }
+            ]
+          },
+          {
+            id: "1.3.2",
+            name: "Squaring Numbers Ending in 1 or 9",
+            trick: "<strong>Trick: Square the nearest round number, then adjust.</strong><ul><li>For N ending in 1: N = M+1 where M ends in 0. N² = M² + 2M + 1.</li><li>Example: 41² = 40² + 2(40) + 1 = 1600 + 80 + 1 = <strong>1681</strong></li><li>For N ending in 9: N = M-1 where M ends in 0. N² = M² - 2M + 1.</li><li>Example: 49² = 50² - 2(50) + 1 = 2500 - 100 + 1 = <strong>2401</strong></li><li>Faster: (N-1)(N+1) = N²-1 so N² = (N-1)(N+1)+1. For 41²: 40×42+1 = 1680+1 = <strong>1681</strong>.</li></ul>",
+            problems: [
+              { q: "31² = ___", a: 961 },
+              { q: "41² = ___", a: 1681 },
+              { q: "51² = ___", a: 2601 },
+              { q: "61² = ___", a: 3721 },
+              { q: "71² = ___", a: 5041 },
+              { q: "29² = ___", a: 841 },
+              { q: "39² = ___", a: 1521 },
+              { q: "49² = ___", a: 2401 },
+              { q: "59² = ___", a: 3481 },
+              { q: "69² = ___", a: 4761 },
+              { q: "81² = ___", a: 6561 },
+              { q: "79² = ___", a: 6241 }
+            ]
+          },
+          {
+            id: "1.3.3",
+            name: "Squaring Numbers in the 40s and 60s (near 50)",
+            trick: "<strong>Trick: Use 50 as the base and apply the formula (50 ± d)² = 2500 ± 100d + d².</strong><ul><li>For numbers near 50: let d = distance from 50.</li><li>47² → d=3 below 50 → 2500 - 100(3) + 9 = 2500 - 300 + 9 = <strong>2209</strong></li><li>53² → d=3 above 50 → 2500 + 300 + 9 = <strong>2809</strong></li><li>44² → d=6 below 50 → 2500 - 600 + 36 = <strong>1936</strong></li><li>58² → d=8 above 50 → 2500 + 800 + 64 = <strong>3364</strong></li><li>The trick: left part is 25 ± d (in hundreds), right two digits are d².</li></ul>",
+            problems: [
+              { q: "47² = ___", a: 2209 },
+              { q: "53² = ___", a: 2809 },
+              { q: "44² = ___", a: 1936 },
+              { q: "56² = ___", a: 3136 },
+              { q: "42² = ___", a: 1764 },
+              { q: "58² = ___", a: 3364 },
+              { q: "46² = ___", a: 2116 },
+              { q: "54² = ___", a: 2916 },
+              { q: "48² = ___", a: 2304 },
+              { q: "52² = ___", a: 2704 },
+              { q: "43² = ___", a: 1849 },
+              { q: "57² = ___", a: 3249 }
+            ]
+          },
+          {
+            id: "1.3.4",
+            name: "Difference of Squares",
+            trick: "<strong>Trick: a² - b² = (a+b)(a-b). Factor before computing.</strong><ul><li>Always check if the expression fits a² - b² and factor it.</li><li>Example: 53² - 47² = (53+47)(53-47) = 100 × 6 = <strong>600</strong></li><li>Example: 81² - 19² = (81+19)(81-19) = 100 × 62 = <strong>6200</strong></li><li>Example: 75² - 25² = (75+25)(75-25) = 100 × 50 = <strong>5000</strong></li><li>Also useful in reverse: recognize products like 63×57 = (60+3)(60-3) = 60² - 9 = 3600 - 9 = <strong>3591</strong>.</li></ul>",
+            problems: [
+              { q: "53² - 47² = ___", a: 600 },
+              { q: "75² - 25² = ___", a: 5000 },
+              { q: "81² - 19² = ___", a: 6200 },
+              { q: "63 × 57 = ___", a: 3591 },
+              { q: "72 × 68 = ___", a: 4896 },
+              { q: "55 × 45 = ___", a: 2475 },
+              { q: "34² - 26² = ___", a: 480 },
+              { q: "99² - 1² = ___", a: 9800 },
+              { q: "84 × 76 = ___", a: 6384 },
+              { q: "91² - 9² = ___", a: 8200 },
+              { q: "65 × 35 = ___", a: 2275 },
+              { q: "47² - 43² = ___", a: 360 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "1.4",
+        name: "Special Multiplication Patterns",
+        categories: [
+          {
+            id: "1.4.1",
+            name: "Same Tens Digit, Units Sum to 10",
+            trick: "<strong>Trick: Multiply tens digit by (tens digit + 1), then append the product of units digits.</strong><ul><li>When two numbers have the same tens digit and their units digits sum to 10:</li><li>Left part: T × (T+1) where T is the tens digit.</li><li>Right part: units digit product (pad to 2 digits if needed).</li><li>Example: 63 × 67 → tens=6, units 3×7=21 → 6×7=42 → <strong>4221</strong></li><li>Example: 84 × 86 → tens=8, units 4×6=24 → 8×9=72 → <strong>7224</strong></li><li>Example: 91 × 99 → tens=9, units 1×9=09 → 9×10=90 → <strong>9009</strong></li></ul>",
+            problems: [
+              { q: "63 × 67 = ___", a: 4221 },
+              { q: "84 × 86 = ___", a: 7224 },
+              { q: "72 × 78 = ___", a: 5616 },
+              { q: "31 × 39 = ___", a: 1209 },
+              { q: "53 × 57 = ___", a: 3021 },
+              { q: "44 × 46 = ___", a: 2024 },
+              { q: "91 × 99 = ___", a: 9009 },
+              { q: "25 × 25 = ___", a: 625 },
+              { q: "62 × 68 = ___", a: 4216 },
+              { q: "81 × 89 = ___", a: 7209 },
+              { q: "74 × 76 = ___", a: 5624 },
+              { q: "43 × 47 = ___", a: 2021 }
+            ]
+          },
+          {
+            id: "1.4.2",
+            name: "Multiplying Reverses",
+            trick: "<strong>Trick: For 2-digit reverses AB × BA, use the pattern.</strong><ul><li>AB × BA = (10A+B)(10B+A) = 10A²+AB+10B²+AB... simplify:</li><li>= 100AB + 10(A²+B²) + AB — not so clean. Better to just compute.</li><li>Faster: recognize that AB × BA = 11 × A × B × 10 + ... actually: notice AB × BA is always divisible by 11.</li><li>Key insight: (10a+b)(10b+a) = 10(a²+b²) + 101ab</li><li>Example: 13 × 31 → 10(1+9) + 101(3) = 100 + 303 = <strong>403</strong></li><li>Example: 24 × 42 → 10(4+16) + 101(8) = 200 + 808 = <strong>1008</strong></li><li>Alternatively: 24 × 42 = 24 × 40 + 24 × 2 = 960 + 48 = <strong>1008</strong>.</li></ul>",
+            problems: [
+              { q: "13 × 31 = ___", a: 403 },
+              { q: "24 × 42 = ___", a: 1008 },
+              { q: "12 × 21 = ___", a: 252 },
+              { q: "23 × 32 = ___", a: 736 },
+              { q: "14 × 41 = ___", a: 574 },
+              { q: "36 × 63 = ___", a: 2268 },
+              { q: "25 × 52 = ___", a: 1300 },
+              { q: "34 × 43 = ___", a: 1462 },
+              { q: "47 × 74 = ___", a: 3478 },
+              { q: "18 × 81 = ___", a: 1458 },
+              { q: "27 × 72 = ___", a: 1944 },
+              { q: "16 × 61 = ___", a: 976 }
+            ]
+          },
+          {
+            id: "1.4.3",
+            name: "Multiplying Mixed Numbers (whole + half)",
+            trick: "<strong>Trick: For N½ × M½, use: (N + ½)(M + ½) = NM + (N+M)/2 + ¼.</strong><ul><li>When both numbers end in ½: multiply whole parts, add half their sum, add ¼.</li><li>Example: 3½ × 5½ = 15 + (3+5)/2 + 1/4 = 15 + 4 + 0.25 = <strong>19.25 or 77/4</strong></li><li>Example: 7½ × 9½ = 63 + 8 + 0.25 = <strong>71.25 or 285/4</strong></li><li>Special case: N½ × N½ = N² + N + ¼. Example: 5½² = 25 + 5 + 0.25 = <strong>30.25</strong>.</li><li>For N½ × N: just N × N + N/2. Example: 4½ × 4 = 16 + 2 = <strong>18</strong>.</li></ul>",
+            problems: [
+              { q: "3½ × 5½ = ___", a: "19.25" },
+              { q: "7½ × 9½ = ___", a: "71.25" },
+              { q: "5½ × 5½ = ___", a: "30.25" },
+              { q: "2½ × 4½ = ___", a: "11.25" },
+              { q: "6½ × 8½ = ___", a: "55.25" },
+              { q: "1½ × 3½ = ___", a: "5.25" },
+              { q: "4½ × 6½ = ___", a: "29.25" },
+              { q: "10½ × 12½ = ___", a: "131.25" },
+              { q: "8½ × 10½ = ___", a: "89.25" },
+              { q: "3½ × 7½ = ___", a: "26.25" },
+              { q: "9½ × 9½ = ___", a: "90.25" },
+              { q: "5½ × 7½ = ___", a: "41.25" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "2",
+    name: "Addition and Subtraction Tricks",
+    subtopics: [
+      {
+        id: "2.1",
+        name: "Addition Shortcuts",
+        categories: [
+          {
+            id: "2.1.1",
+            name: "Sum of First N Natural Numbers",
+            trick: "<strong>Trick: Use the formula S = N(N+1)/2.</strong><ul><li>The sum 1 + 2 + 3 + ... + N = N × (N+1) ÷ 2.</li><li>Example: 1 + 2 + ... + 20 → 20 × 21 ÷ 2 = <strong>210</strong></li><li>Example: 1 + 2 + ... + 50 → 50 × 51 ÷ 2 = <strong>1275</strong></li><li>Example: 1 + 2 + ... + 100 → 100 × 101 ÷ 2 = <strong>5050</strong></li><li>Tip: always multiply first, then halve. If N is even, halve N first: (N/2)(N+1). If N is odd, halve (N+1) first: N × ((N+1)/2).</li></ul>",
+            problems: [
+              { q: "1 + 2 + 3 + ... + 10 = ___", a: 55 },
+              { q: "1 + 2 + 3 + ... + 20 = ___", a: 210 },
+              { q: "1 + 2 + 3 + ... + 50 = ___", a: 1275 },
+              { q: "1 + 2 + 3 + ... + 100 = ___", a: 5050 },
+              { q: "1 + 2 + 3 + ... + 25 = ___", a: 325 },
+              { q: "1 + 2 + 3 + ... + 30 = ___", a: 465 },
+              { q: "1 + 2 + 3 + ... + 40 = ___", a: 820 },
+              { q: "1 + 2 + 3 + ... + 15 = ___", a: 120 },
+              { q: "What is the sum of the first 12 natural numbers?", a: 78 },
+              { q: "What is the sum of the first 99 natural numbers?", a: 4950 },
+              { q: "What is the sum of the integers from 1 to 60?", a: 1830 },
+              { q: "What is the sum of the integers from 1 to 45?", a: 1035 }
+            ]
+          },
+          {
+            id: "2.1.2",
+            name: "Sum of First N Odd Numbers",
+            trick: "<strong>Trick: The sum of the first N odd numbers is always N².</strong><ul><li>1 = 1²; 1+3 = 4 = 2²; 1+3+5 = 9 = 3²; and so on.</li><li>Example: 1+3+5+7+9+11 = 6² = <strong>36</strong> (6 terms)</li><li>Example: sum of first 15 odd numbers = 15² = <strong>225</strong></li><li>To find how many odd numbers: the Nth odd number is (2N-1). So find N, then answer is N².</li><li>Example: 1+3+5+...+19 → last term 19 = 2N-1 → N=10 → 10² = <strong>100</strong></li></ul>",
+            problems: [
+              { q: "1 + 3 + 5 + 7 + 9 = ___", a: 25 },
+              { q: "1 + 3 + 5 + ... + 19 = ___", a: 100 },
+              { q: "1 + 3 + 5 + ... + 29 = ___", a: 225 },
+              { q: "What is the sum of the first 8 odd numbers?", a: 64 },
+              { q: "What is the sum of the first 15 odd numbers?", a: 225 },
+              { q: "What is the sum of the first 20 odd numbers?", a: 400 },
+              { q: "1 + 3 + 5 + ... + 39 = ___", a: 400 },
+              { q: "What is the sum of the first 7 odd numbers?", a: 49 },
+              { q: "1 + 3 + 5 + ... + 49 = ___", a: 625 },
+              { q: "What is the sum of the first 12 odd numbers?", a: 144 },
+              { q: "1 + 3 + 5 + ... + 99 = ___", a: 2500 },
+              { q: "What is the sum of the first 25 odd numbers?", a: 625 }
+            ]
+          },
+          {
+            id: "2.1.3",
+            name: "Sum of First N Even Numbers",
+            trick: "<strong>Trick: The sum of the first N even numbers is N(N+1).</strong><ul><li>2 = 1×2; 2+4 = 6 = 2×3; 2+4+6 = 12 = 3×4; and so on.</li><li>Formula: 2+4+6+...+2N = N(N+1)</li><li>Example: sum of first 10 even numbers = 10 × 11 = <strong>110</strong></li><li>Example: 2+4+6+...+20 → N=10 → 10×11 = <strong>110</strong></li><li>Example: 2+4+6+...+40 → N=20 → 20×21 = <strong>420</strong></li><li>Alternatively: sum of first N evens = 2(1+2+...+N) = 2 × N(N+1)/2 = N(N+1).</li></ul>",
+            problems: [
+              { q: "2 + 4 + 6 + 8 + 10 = ___", a: 30 },
+              { q: "2 + 4 + 6 + ... + 20 = ___", a: 110 },
+              { q: "2 + 4 + 6 + ... + 40 = ___", a: 420 },
+              { q: "What is the sum of the first 5 even numbers?", a: 30 },
+              { q: "What is the sum of the first 10 even numbers?", a: 110 },
+              { q: "What is the sum of the first 15 even numbers?", a: 240 },
+              { q: "2 + 4 + 6 + ... + 30 = ___", a: 240 },
+              { q: "What is the sum of the first 12 even numbers?", a: 156 },
+              { q: "2 + 4 + 6 + ... + 50 = ___", a: 650 },
+              { q: "What is the sum of the first 20 even numbers?", a: 420 },
+              { q: "2 + 4 + 6 + ... + 100 = ___", a: 2550 },
+              { q: "What is the sum of the first 7 even numbers?", a: 56 }
+            ]
+          },
+          {
+            id: "2.1.4",
+            name: "Arithmetic Series Sum",
+            trick: "<strong>Trick: Sum = (number of terms) × (first + last) ÷ 2.</strong><ul><li>An arithmetic series has equally spaced terms. The sum formula is: S = n(a₁ + aₙ)/2, where n is the count of terms.</li><li>Number of terms: n = (last - first)/difference + 1</li><li>Example: 3+6+9+...+30 → n=(30-3)/3+1=10 → S=10(3+30)/2=165. <strong>165</strong></li><li>Example: 5+10+15+...+100 → n=20 → S=20(5+100)/2=1050. <strong>1050</strong></li><li>Example: 2+5+8+...+29 → diff=3, n=10 → S=10(2+29)/2=155. <strong>155</strong></li></ul>",
+            problems: [
+              { q: "3 + 6 + 9 + ... + 30 = ___", a: 165 },
+              { q: "5 + 10 + 15 + ... + 100 = ___", a: 1050 },
+              { q: "2 + 5 + 8 + ... + 29 = ___", a: 155 },
+              { q: "4 + 8 + 12 + ... + 40 = ___", a: 220 },
+              { q: "10 + 20 + 30 + ... + 200 = ___", a: 2100 },
+              { q: "1 + 4 + 7 + ... + 28 = ___", a: 145 },
+              { q: "7 + 14 + 21 + ... + 70 = ___", a: 385 },
+              { q: "3 + 7 + 11 + ... + 39 = ___", a: 210 },
+              { q: "6 + 11 + 16 + ... + 51 = ___", a: 285 },
+              { q: "2 + 4 + 6 + ... + 24 = ___", a: 156 },
+              { q: "5 + 8 + 11 + ... + 35 = ___", a: 200 },
+              { q: "100 + 95 + 90 + ... + 5 = ___", a: 1050 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "2.2",
+        name: "Subtraction Tricks",
+        categories: [
+          {
+            id: "2.2.1",
+            name: "Subtracting Reverses (3-digit)",
+            trick: "<strong>Trick: The difference of a 3-digit number and its reverse is always divisible by 99, and the middle digit of the result is always 9.</strong><ul><li>For ABC - CBA (assuming A > C): result = (A-C) × 100 + 9 × 10 + (C-A+10)... actually: = (A-C) × 99.</li><li>More precisely: ABC - CBA = (100A+10B+C) - (100C+10B+A) = 99(A-C).</li><li>Example: 752 - 257 = 99 × (7-2) = 99 × 5 = <strong>495</strong></li><li>Example: 831 - 138 = 99 × (8-1) = 99 × 7 = <strong>693</strong></li><li>The answer always has a 9 in the tens place! Outer digits: (A-C) and (10+C-A) which sum to 9.</li></ul>",
+            problems: [
+              { q: "752 - 257 = ___", a: 495 },
+              { q: "831 - 138 = ___", a: 693 },
+              { q: "964 - 469 = ___", a: 495 },
+              { q: "873 - 378 = ___", a: 495 },
+              { q: "651 - 156 = ___", a: 495 },
+              { q: "942 - 249 = ___", a: 693 },
+              { q: "743 - 347 = ___", a: 396 },
+              { q: "821 - 128 = ___", a: 693 },
+              { q: "530 - 035 = ___", a: 495 },
+              { q: "761 - 167 = ___", a: 594 },
+              { q: "850 - 058 = ___", a: 792 },
+              { q: "962 - 269 = ___", a: 693 }
+            ]
+          },
+          {
+            id: "2.2.2",
+            name: "Subtracting from Powers of 10",
+            trick: "<strong>Trick: Subtract each digit from 9 except the last, which you subtract from 10.</strong><ul><li>For 10ⁿ - N: all digits of N except the units digit are subtracted from 9; units digit is subtracted from 10.</li><li>Example: 1000 - 374 → (9-3),(9-7),(10-4) = 626. <strong>626</strong></li><li>Example: 10000 - 2583 → (9-2),(9-5),(9-8),(10-3) = 7417. <strong>7417</strong></li><li>Example: 100 - 63 → (9-6),(10-3) = 37. <strong>37</strong></li><li>Watch out for trailing zeros in N: 1000 - 300 → think of it as 1000-300 = 700 directly.</li></ul>",
+            problems: [
+              { q: "1000 - 374 = ___", a: 626 },
+              { q: "1000 - 583 = ___", a: 417 },
+              { q: "10000 - 2583 = ___", a: 7417 },
+              { q: "100 - 63 = ___", a: 37 },
+              { q: "1000 - 742 = ___", a: 258 },
+              { q: "10000 - 3746 = ___", a: 6254 },
+              { q: "1000 - 198 = ___", a: 802 },
+              { q: "100000 - 34567 = ___", a: 65433 },
+              { q: "1000 - 829 = ___", a: 171 },
+              { q: "10000 - 1111 = ___", a: 8889 },
+              { q: "100 - 47 = ___", a: 53 },
+              { q: "1000 - 456 = ___", a: 544 }
+            ]
+          },
+          {
+            id: "2.2.3",
+            name: "Complement Method",
+            trick: "<strong>Trick: Add the complement to simplify subtraction.</strong><ul><li>The 10-complement of a digit d is (10-d). Use it to avoid borrowing.</li><li>To compute A - B: round B up to nearest easy number, subtract, then add back the difference.</li><li>Example: 325 - 198 → 325 - 200 + 2 = 125 + 2 = <strong>127</strong></li><li>Example: 500 - 273 → 500 - 273: digits method (9-2),(9-7),(10-3) = <strong>227</strong></li><li>Example: 834 - 597 → 834 - 600 + 3 = 234 + 3 = <strong>237</strong></li><li>Great for problems where the subtrahend is close to a round number.</li></ul>",
+            problems: [
+              { q: "325 - 198 = ___", a: 127 },
+              { q: "500 - 273 = ___", a: 227 },
+              { q: "834 - 597 = ___", a: 237 },
+              { q: "1000 - 437 = ___", a: 563 },
+              { q: "752 - 399 = ___", a: 353 },
+              { q: "600 - 248 = ___", a: 352 },
+              { q: "2000 - 683 = ___", a: 1317 },
+              { q: "450 - 297 = ___", a: 153 },
+              { q: "1200 - 498 = ___", a: 702 },
+              { q: "700 - 356 = ___", a: 344 },
+              { q: "3000 - 1247 = ___", a: 1753 },
+              { q: "900 - 463 = ___", a: 437 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "3",
+    name: "Division and Remainders",
+    subtopics: [
+      {
+        id: "3.1",
+        name: "Divisibility Rules",
+        categories: [
+          {
+            id: "3.1.1",
+            name: "Divisibility by 3 and 9",
+            trick: "<strong>Trick: A number is divisible by 3 (or 9) if the sum of its digits is divisible by 3 (or 9).</strong><ul><li>Divisible by 3: digit sum divisible by 3. Example: 372 → 3+7+2=12, 12÷3=4. Yes.</li><li>Divisible by 9: digit sum divisible by 9. Example: 729 → 7+2+9=18, 18÷9=2. Yes.</li><li>Example: Is 4527 divisible by 9? → 4+5+2+7=18 → Yes, 18÷9=2. <strong>Yes</strong></li><li>The digit sum also gives the remainder when dividing by 9 (if not exactly divisible).</li><li>Example: 247 ÷ 9 → 2+4+7=13 → 13÷9 remainder 4 → remainder is <strong>4</strong></li></ul>",
+            problems: [
+              { q: "Is 372 divisible by 3? (Yes/No)", a: "Yes" },
+              { q: "Is 729 divisible by 9? (Yes/No)", a: "Yes" },
+              { q: "Is 4527 divisible by 9? (Yes/No)", a: "Yes" },
+              { q: "Is 5831 divisible by 3? (Yes/No)", a: "No" },
+              { q: "What is the digit sum of 6372?", a: 18 },
+              { q: "Is 1234 divisible by 3? (Yes/No)", a: "No" },
+              { q: "Is 2088 divisible by 9? (Yes/No)", a: "Yes" },
+              { q: "What is the smallest digit that makes 47_2 divisible by 9?", a: 8 },
+              { q: "Is 54321 divisible by 3? (Yes/No)", a: "Yes" },
+              { q: "What digit sum guarantees divisibility by 9 (between 10 and 20)?", a: 18 },
+              { q: "Is 9999 divisible by 9? (Yes/No)", a: "Yes" },
+              { q: "Is 10002 divisible by 3? (Yes/No)", a: "Yes" }
+            ]
+          },
+          {
+            id: "3.1.2",
+            name: "Divisibility by 4, 8, and Powers of 2",
+            trick: "<strong>Trick: Check the last 1, 2, or 3 digits for divisibility by 2, 4, or 8.</strong><ul><li>Divisible by 2: last digit is even (0,2,4,6,8).</li><li>Divisible by 4: last TWO digits form a number divisible by 4.</li><li>Divisible by 8: last THREE digits form a number divisible by 8.</li><li>Example: 3724 ÷ 4 → last two digits 24, 24÷4=6. <strong>Divisible by 4.</strong></li><li>Example: 5832 ÷ 8 → last three digits 832, 832÷8=104. <strong>Divisible by 8.</strong></li><li>Example: Is 2356 divisible by 4? → 56÷4=14. Yes.</li></ul>",
+            problems: [
+              { q: "Is 3724 divisible by 4? (Yes/No)", a: "Yes" },
+              { q: "Is 5832 divisible by 8? (Yes/No)", a: "Yes" },
+              { q: "Is 2356 divisible by 4? (Yes/No)", a: "Yes" },
+              { q: "Is 7146 divisible by 4? (Yes/No)", a: "No" },
+              { q: "Is 9104 divisible by 8? (Yes/No)", a: "Yes" },
+              { q: "Is 3518 divisible by 4? (Yes/No)", a: "No" },
+              { q: "Is 1248 divisible by 8? (Yes/No)", a: "Yes" },
+              { q: "Is 6732 divisible by 4? (Yes/No)", a: "Yes" },
+              { q: "Is 4680 divisible by 8? (Yes/No)", a: "Yes" },
+              { q: "Is 2234 divisible by 4? (Yes/No)", a: "No" },
+              { q: "Is 5000 divisible by 8? (Yes/No)", a: "Yes" },
+              { q: "Is 1364 divisible by 4? (Yes/No)", a: "Yes" }
+            ]
+          },
+          {
+            id: "3.1.3",
+            name: "Divisibility by 7 and 11",
+            trick: "<strong>Trick for 11: Alternating digit sum. Trick for 7: Remove last digit × 2 from rest.</strong><ul><li><em>Divisibility by 11:</em> Alternating digit sum (subtract and add from right) must be divisible by 11 (including 0).</li><li>Example: 2728 → 8-2+7-2=11 → divisible by 11. <strong>Yes</strong></li><li>Example: 1364 → 4-6+3-1=0 → divisible by 11. <strong>Yes</strong></li><li><em>Divisibility by 7:</em> Double the last digit, subtract from the rest; repeat.</li><li>Example: 343 → 34 - 2×3 = 34-6 = 28 → 28÷7=4. <strong>Yes</strong></li><li>Example: 259 → 25 - 18 = 7 → Yes. <strong>Yes</strong></li></ul>",
+            problems: [
+              { q: "Is 2728 divisible by 11? (Yes/No)", a: "Yes" },
+              { q: "Is 1364 divisible by 11? (Yes/No)", a: "Yes" },
+              { q: "Is 343 divisible by 7? (Yes/No)", a: "Yes" },
+              { q: "Is 259 divisible by 7? (Yes/No)", a: "Yes" },
+              { q: "Is 3652 divisible by 11? (Yes/No)", a: "Yes" },
+              { q: "Is 4851 divisible by 11? (Yes/No)", a: "Yes" },
+              { q: "Is 1001 divisible by 7? (Yes/No)", a: "Yes" },
+              { q: "Is 2310 divisible by 7? (Yes/No)", a: "Yes" },
+              { q: "Is 9867 divisible by 11? (Yes/No)", a: "No" },
+              { q: "Is 5236 divisible by 11? (Yes/No)", a: "No" },
+              { q: "Is 896 divisible by 7? (Yes/No)", a: "Yes" },
+              { q: "Is 5082 divisible by 11? (Yes/No)", a: "Yes" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "3.2",
+        name: "Remainder Problems",
+        categories: [
+          {
+            id: "3.2.1",
+            name: "Remainder when Dividing by 9",
+            trick: "<strong>Trick: The remainder when N is divided by 9 equals the digit sum of N (mod 9).</strong><ul><li>Add the digits. If sum ≥ 9, add digits again (or subtract 9).</li><li>Example: 247 → 2+4+7=13 → 1+3=4 → remainder is <strong>4</strong></li><li>Example: 1234 → 1+2+3+4=10 → 1+0=1 → remainder is <strong>1</strong></li><li>Example: 9999 → 9+9+9+9=36 → 3+6=9 → 9 mod 9 = 0 → remainder is <strong>0</strong></li><li>Shortcut: just sum all digits, then subtract 9 as many times as needed, or compute mod 9 of the sum.</li></ul>",
+            problems: [
+              { q: "What is the remainder when 247 is divided by 9?", a: 4 },
+              { q: "What is the remainder when 1234 is divided by 9?", a: 1 },
+              { q: "What is the remainder when 5678 is divided by 9?", a: 8 },
+              { q: "What is the remainder when 999 is divided by 9?", a: 0 },
+              { q: "What is the remainder when 3456 is divided by 9?", a: 0 },
+              { q: "What is the remainder when 1000 is divided by 9?", a: 1 },
+              { q: "What is the remainder when 7654 is divided by 9?", a: 4 },
+              { q: "What is the remainder when 2345 is divided by 9?", a: 5 },
+              { q: "What is the remainder when 8888 is divided by 9?", a: 5 },
+              { q: "What is the remainder when 12345 is divided by 9?", a: 6 },
+              { q: "What is the remainder when 100 is divided by 9?", a: 1 },
+              { q: "What is the remainder when 999999 is divided by 9?", a: 0 }
+            ]
+          },
+          {
+            id: "3.2.2",
+            name: "Remainder when Dividing by 4 and 8",
+            trick: "<strong>Trick: Remainder when dividing by 4 is found from the last two digits; by 8 from the last three digits.</strong><ul><li>For mod 4: take the last two digits and find their remainder when divided by 4.</li><li>Example: 3726 mod 4 → 26 mod 4 = 2 → remainder <strong>2</strong></li><li>For mod 8: take the last three digits.</li><li>Example: 47384 mod 8 → 384 mod 8 = 0 → remainder <strong>0</strong></li><li>Example: 2347 mod 4 → 47 mod 4 = 3 → remainder <strong>3</strong></li><li>Example: 1234 mod 8 → 234 mod 8 = 2 → remainder <strong>2</strong></li></ul>",
+            problems: [
+              { q: "What is the remainder when 3726 is divided by 4?", a: 2 },
+              { q: "What is the remainder when 2347 is divided by 4?", a: 3 },
+              { q: "What is the remainder when 5831 is divided by 4?", a: 3 },
+              { q: "What is the remainder when 6412 is divided by 4?", a: 0 },
+              { q: "What is the remainder when 47384 is divided by 8?", a: 0 },
+              { q: "What is the remainder when 1234 is divided by 8?", a: 2 },
+              { q: "What is the remainder when 5673 is divided by 8?", a: 1 },
+              { q: "What is the remainder when 9100 is divided by 8?", a: 4 },
+              { q: "What is the remainder when 7342 is divided by 4?", a: 2 },
+              { q: "What is the remainder when 3000 is divided by 8?", a: 0 },
+              { q: "What is the remainder when 4523 is divided by 4?", a: 3 },
+              { q: "What is the remainder when 2856 is divided by 8?", a: 0 }
+            ]
+          },
+          {
+            id: "3.2.3",
+            name: "Remainder when Dividing by 11",
+            trick: "<strong>Trick: Compute the alternating digit sum (right to left) modulo 11.</strong><ul><li>Assign alternating + and - to digits from right: ...−d₄+d₃−d₂+d₁. The result mod 11 is the remainder.</li><li>Example: 3475 mod 11 → 5 - 7 + 4 - 3 = -1 ≡ 10 mod 11 → remainder <strong>10</strong></li><li>Example: 1364 mod 11 → 4 - 6 + 3 - 1 = 0 → remainder <strong>0</strong></li><li>If the alternating sum is negative, add 11 to get the positive remainder.</li><li>Example: 2345 mod 11 → 5 - 4 + 3 - 2 = 2 → remainder <strong>2</strong></li></ul>",
+            problems: [
+              { q: "What is the remainder when 1364 is divided by 11?", a: 0 },
+              { q: "What is the remainder when 2345 is divided by 11?", a: 2 },
+              { q: "What is the remainder when 100 is divided by 11?", a: 1 },
+              { q: "What is the remainder when 1000 is divided by 11?", a: 10 },
+              { q: "What is the remainder when 3476 is divided by 11?", a: 0 },
+              { q: "What is the remainder when 5678 is divided by 11?", a: 2 },
+              { q: "What is the remainder when 121 is divided by 11?", a: 0 },
+              { q: "What is the remainder when 987 is divided by 11?", a: 9 },
+              { q: "What is the remainder when 2728 is divided by 11?", a: 0 },
+              { q: "What is the remainder when 4329 is divided by 11?", a: 9 },
+              { q: "What is the remainder when 10000 is divided by 11?", a: 1 },
+              { q: "What is the remainder when 8547 is divided by 11?", a: 3 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "3.3",
+        name: "Fraction and Decimal Division",
+        categories: [
+          {
+            id: "3.3.1",
+            name: "Dividing by 5, 25, 125",
+            trick: "<strong>Trick: Multiply by 2 and divide by 10 (for ÷5); multiply by 4 and divide by 100 (for ÷25); multiply by 8 and divide by 1000 (for ÷125).</strong><ul><li>Dividing by 5: double and move decimal left one place. Example: 360 ÷ 5 = 720 ÷ 10 = <strong>72</strong></li><li>Dividing by 25: multiply by 4 and divide by 100. Example: 1350 ÷ 25 = 5400 ÷ 100 = <strong>54</strong></li><li>Dividing by 125: multiply by 8 and divide by 1000. Example: 3000 ÷ 125 = 24000 ÷ 1000 = <strong>24</strong></li><li>These work because 5 = 10/2, 25 = 100/4, 125 = 1000/8.</li></ul>",
+            problems: [
+              { q: "360 ÷ 5 = ___", a: 72 },
+              { q: "485 ÷ 5 = ___", a: 97 },
+              { q: "1350 ÷ 25 = ___", a: 54 },
+              { q: "2275 ÷ 25 = ___", a: 91 },
+              { q: "3000 ÷ 125 = ___", a: 24 },
+              { q: "875 ÷ 125 = ___", a: 7 },
+              { q: "4500 ÷ 5 = ___", a: 900 },
+              { q: "6750 ÷ 25 = ___", a: 270 },
+              { q: "5000 ÷ 125 = ___", a: 40 },
+              { q: "2345 ÷ 5 = ___", a: 469 },
+              { q: "7800 ÷ 25 = ___", a: 312 },
+              { q: "1250 ÷ 125 = ___", a: 10 }
+            ]
+          },
+          {
+            id: "3.3.2",
+            name: "Repeating Decimals",
+            trick: "<strong>Trick: Memorize key fractions and their repeating decimal equivalents.</strong><ul><li>1/3 = 0.333... = 0.<span style='text-decoration:overline'>3</span></li><li>1/6 = 0.1666... = 0.1<span style='text-decoration:overline'>6</span></li><li>1/7 = 0.<span style='text-decoration:overline'>142857</span> (cycle of 6 digits)</li><li>1/9 = 0.<span style='text-decoration:overline'>1</span></li><li>1/11 = 0.<span style='text-decoration:overline'>09</span></li><li>For 1/N where N divides 10^k - 1, the repeating block has k digits.</li><li>Example: What is 5/9 as a decimal? → 0.<span style='text-decoration:overline'>5</span> = <strong>0.555...</strong></li><li>Example: 2/11 = 2 × 0.090909... = <strong>0.1818...</strong></li></ul>",
+            problems: [
+              { q: "What is 1/3 as a repeating decimal?", a: "0.333..." },
+              { q: "What is 1/9 as a repeating decimal?", a: "0.111..." },
+              { q: "What is 1/6 as a repeating decimal?", a: "0.1666..." },
+              { q: "What is 1/11 as a repeating decimal?", a: "0.0909..." },
+              { q: "What is 2/3 as a repeating decimal?", a: "0.666..." },
+              { q: "What is 5/9 as a repeating decimal?", a: "0.555..." },
+              { q: "What is 4/9 as a repeating decimal?", a: "0.444..." },
+              { q: "What is 1/7 as a repeating decimal (6-digit block)?", a: "0.142857..." },
+              { q: "What is 2/11 as a repeating decimal?", a: "0.1818..." },
+              { q: "What is 3/11 as a repeating decimal?", a: "0.2727..." },
+              { q: "What is 7/9 as a repeating decimal?", a: "0.777..." },
+              { q: "What fraction equals 0.363636...?", a: "4/11" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "4",
+    name: "Fractions, Decimals, and Percents",
+    subtopics: [
+      {
+        id: "4.1",
+        name: "Fraction Operations",
+        categories: [
+          {
+            id: "4.1.1",
+            name: "Adding and Subtracting Fractions",
+            trick: "<strong>Trick: Find the LCM of denominators quickly, then adjust numerators.</strong><ul><li>For fractions with small denominators, find the LCM mentally.</li><li>Example: 1/4 + 1/6 → LCM(4,6)=12 → 3/12 + 2/12 = <strong>5/12</strong></li><li>Cross-multiply shortcut for two fractions: a/b + c/d = (ad+bc)/(bd), then simplify.</li><li>Example: 2/3 + 3/5 → (10+9)/15 = 19/15 = <strong>1 4/15</strong></li><li>Subtracting: 3/4 - 1/3 → (9-4)/12 = <strong>5/12</strong></li><li>Always simplify the final answer to lowest terms.</li></ul>",
+            problems: [
+              { q: "1/4 + 1/6 = ___", a: "5/12" },
+              { q: "2/3 + 3/5 = ___", a: "19/15" },
+              { q: "3/4 - 1/3 = ___", a: "5/12" },
+              { q: "1/2 + 1/3 + 1/6 = ___", a: 1 },
+              { q: "5/6 - 1/4 = ___", a: "7/12" },
+              { q: "2/5 + 3/10 = ___", a: "7/10" },
+              { q: "7/8 - 1/4 = ___", a: "5/8" },
+              { q: "1/3 + 1/4 + 1/6 = ___", a: "3/4" },
+              { q: "5/12 + 1/4 = ___", a: "2/3" },
+              { q: "3/7 + 2/7 = ___", a: "5/7" },
+              { q: "11/12 - 2/3 = ___", a: "3/12" },
+              { q: "5/9 + 1/3 = ___", a: "8/9" }
+            ]
+          },
+          {
+            id: "4.1.2",
+            name: "Multiplying Fractions",
+            trick: "<strong>Trick: Cross-cancel before multiplying to keep numbers small.</strong><ul><li>Cross-cancel: reduce any numerator with any denominator diagonally before multiplying.</li><li>Example: (4/9) × (3/8) → cancel 4 and 8 by 4, cancel 3 and 9 by 3 → (1/3) × (1/2) = <strong>1/6</strong></li><li>Example: (5/6) × (12/25) → cancel 5 and 25 by 5, cancel 6 and 12 by 6 → (1/1) × (2/5) = <strong>2/5</strong></li><li>Whole numbers: treat as N/1. Example: 6 × (5/12) → cancel 6 and 12 by 6 → 1 × (5/2) = <strong>5/2</strong></li></ul>",
+            problems: [
+              { q: "(4/9) × (3/8) = ___", a: "1/6" },
+              { q: "(5/6) × (12/25) = ___", a: "2/5" },
+              { q: "(2/3) × (9/4) = ___", a: "3/2" },
+              { q: "(7/8) × (16/21) = ___", a: "2/3" },
+              { q: "(3/5) × (10/9) = ___", a: "2/3" },
+              { q: "(1/4) × (8/3) = ___", a: "2/3" },
+              { q: "(5/12) × (4/15) = ___", a: "1/9" },
+              { q: "(6/7) × (14/9) = ___", a: "4/3" },
+              { q: "6 × (5/12) = ___", a: "5/2" },
+              { q: "(3/8) × (16/9) = ___", a: "2/3" },
+              { q: "(2/5) × (25/6) = ___", a: "5/3" },
+              { q: "(4/11) × (33/8) = ___", a: "3/2" }
+            ]
+          },
+          {
+            id: "4.1.3",
+            name: "Fraction-Decimal-Percent Conversions",
+            trick: "<strong>Trick: Memorize the key fraction-decimal-percent equivalents.</strong><ul><li>1/2 = 0.5 = 50%; 1/4 = 0.25 = 25%; 3/4 = 0.75 = 75%</li><li>1/3 ≈ 0.333 = 33.3%; 2/3 ≈ 0.666 = 66.7%</li><li>1/5 = 0.2 = 20%; 2/5 = 0.4 = 40%; 3/5 = 0.6 = 60%; 4/5 = 0.8 = 80%</li><li>1/8 = 0.125 = 12.5%; 3/8 = 0.375 = 37.5%; 5/8 = 0.625 = 62.5%; 7/8 = 0.875 = 87.5%</li><li>To convert a fraction to percent: divide numerator by denominator and multiply by 100.</li></ul>",
+            problems: [
+              { q: "What is 3/4 as a percent?", a: "75%" },
+              { q: "What is 1/8 as a decimal?", a: 0.125 },
+              { q: "What is 40% as a fraction in lowest terms?", a: "2/5" },
+              { q: "What is 5/8 as a percent?", a: "62.5%" },
+              { q: "What is 0.375 as a fraction?", a: "3/8" },
+              { q: "What is 1/6 as a percent (to nearest tenth)?", a: "16.7%" },
+              { q: "What is 66.7% as a fraction (nearest common fraction)?", a: "2/3" },
+              { q: "What is 7/8 as a decimal?", a: 0.875 },
+              { q: "What is 0.625 as a fraction in lowest terms?", a: "5/8" },
+              { q: "What is 1/3 as a percent (to nearest tenth)?", a: "33.3%" },
+              { q: "What is 3/5 as a decimal?", a: 0.6 },
+              { q: "What is 12.5% as a fraction?", a: "1/8" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "4.2",
+        name: "Percent Problems",
+        categories: [
+          {
+            id: "4.2.1",
+            name: "Finding a Percent of a Number",
+            trick: "<strong>Trick: Break percents into easy parts (10%, 1%, 5%, 50%).</strong><ul><li>10% of N = N/10. 1% of N = N/100. 5% = half of 10%.</li><li>Example: 35% of 80 → 30%+5% → 24+4 = <strong>28</strong></li><li>Example: 15% of 60 → 10%+5% → 6+3 = <strong>9</strong></li><li>Example: 125% of 48 → 100%+25% → 48+12 = <strong>60</strong></li><li>Multiply method: x% of N = (x × N) ÷ 100. Choose whichever is simpler.</li><li>Example: 7% of 300 → 7 × 3 = <strong>21</strong></li></ul>",
+            problems: [
+              { q: "15% of 60 = ___", a: 9 },
+              { q: "35% of 80 = ___", a: 28 },
+              { q: "7% of 300 = ___", a: 21 },
+              { q: "25% of 148 = ___", a: 37 },
+              { q: "12% of 250 = ___", a: 30 },
+              { q: "40% of 75 = ___", a: 30 },
+              { q: "125% of 48 = ___", a: 60 },
+              { q: "18% of 200 = ___", a: 36 },
+              { q: "6% of 450 = ___", a: 27 },
+              { q: "75% of 84 = ___", a: 63 },
+              { q: "30% of 130 = ___", a: 39 },
+              { q: "8% of 375 = ___", a: 30 }
+            ]
+          },
+          {
+            id: "4.2.2",
+            name: "Percent Increase and Decrease",
+            trick: "<strong>Trick: Multiply by (1 + rate) for increase or (1 - rate) for decrease.</strong><ul><li>Increase by r%: multiply by (100+r)/100 or (1 + r/100).</li><li>Decrease by r%: multiply by (100-r)/100 or (1 - r/100).</li><li>Example: $80 increased by 25% → 80 × 1.25 = <strong>$100</strong></li><li>Example: $120 decreased by 15% → 120 × 0.85 = <strong>$102</strong></li><li>Percent change = (new - old)/old × 100%</li><li>Example: from 40 to 50 → change = 10, 10/40 = 0.25 = <strong>25% increase</strong></li></ul>",
+            problems: [
+              { q: "What is $80 increased by 25%?", a: 100 },
+              { q: "What is $120 decreased by 15%?", a: 102 },
+              { q: "A price goes from 40 to 50. What is the percent increase?", a: "25%" },
+              { q: "What is 200 increased by 30%?", a: 260 },
+              { q: "What is 150 decreased by 20%?", a: 120 },
+              { q: "A price drops from 80 to 60. What is the percent decrease?", a: "25%" },
+              { q: "What is 500 increased by 8%?", a: 540 },
+              { q: "What is 400 decreased by 35%?", a: 260 },
+              { q: "A quantity goes from 50 to 75. What is the percent increase?", a: "50%" },
+              { q: "What is 90 increased by 10%?", a: 99 },
+              { q: "What is 600 decreased by 12%?", a: 528 },
+              { q: "A value drops from 200 to 150. What is the percent decrease?", a: "25%" }
+            ]
+          },
+          {
+            id: "4.2.3",
+            name: "Reverse Percent Problems",
+            trick: "<strong>Trick: If N is X% of some unknown, the unknown = N ÷ (X/100) = N × 100/X.</strong><ul><li>Set up: part = percent × whole → whole = part ÷ percent (as decimal).</li><li>Example: 15 is 25% of what number? → 15 ÷ 0.25 = 15 × 4 = <strong>60</strong></li><li>Example: 36 is 40% of what number? → 36 ÷ 0.4 = 36 × 2.5 = <strong>90</strong></li><li>Example: What percent of 80 is 20? → 20/80 = 0.25 = <strong>25%</strong></li><li>Example: 42 is 60% of what? → 42/0.6 = 420/6 = <strong>70</strong></li></ul>",
+            problems: [
+              { q: "15 is 25% of what number?", a: 60 },
+              { q: "36 is 40% of what number?", a: 90 },
+              { q: "What percent of 80 is 20?", a: "25%" },
+              { q: "42 is 60% of what number?", a: 70 },
+              { q: "What percent of 50 is 35?", a: "70%" },
+              { q: "18 is 30% of what number?", a: 60 },
+              { q: "56 is 70% of what number?", a: 80 },
+              { q: "What percent of 120 is 30?", a: "25%" },
+              { q: "24 is 75% of what number?", a: 32 },
+              { q: "What percent of 200 is 45?", a: "22.5%" },
+              { q: "33 is 55% of what number?", a: 60 },
+              { q: "What percent of 64 is 16?", a: "25%" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "5",
+    name: "Number Theory",
+    subtopics: [
+      {
+        id: "5.1",
+        name: "Primes and Factors",
+        categories: [
+          {
+            id: "5.1.1",
+            name: "Prime Numbers and Primality",
+            trick: "<strong>Trick: To test primality, check divisibility by all primes up to the square root of the number.</strong><ul><li>Primes up to 50: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.</li><li>To test if N is prime: check if any prime ≤ √N divides N.</li><li>Example: Is 97 prime? √97 ≈ 9.8 → check 2,3,5,7 → none divide 97 → <strong>Yes, prime</strong></li><li>Example: Is 91 prime? → 91 = 7 × 13 → <strong>No, composite</strong></li><li>Memorize: 2, 3, 5, 7, 11, 13 are prime. 49=7², 51=3×17, 57=3×19, 91=7×13 are composite.</li></ul>",
+            problems: [
+              { q: "Is 97 a prime number? (Yes/No)", a: "Yes" },
+              { q: "Is 91 a prime number? (Yes/No)", a: "No" },
+              { q: "Is 101 a prime number? (Yes/No)", a: "Yes" },
+              { q: "Is 51 a prime number? (Yes/No)", a: "No" },
+              { q: "What is the 10th prime number?", a: 29 },
+              { q: "How many prime numbers are less than 20?", a: 8 },
+              { q: "Is 143 a prime number? (Yes/No)", a: "No" },
+              { q: "What are the prime factors of 60?", a: "2, 3, 5" },
+              { q: "Is 127 a prime number? (Yes/No)", a: "Yes" },
+              { q: "What is the largest prime less than 50?", a: 47 },
+              { q: "Is 221 a prime number? (Yes/No)", a: "No" },
+              { q: "How many prime numbers are between 10 and 30?", a: 6 }
+            ]
+          },
+          {
+            id: "5.1.2",
+            name: "GCD (Greatest Common Divisor)",
+            trick: "<strong>Trick: Use the Euclidean Algorithm — repeatedly apply: GCD(a,b) = GCD(b, a mod b).</strong><ul><li>Step 1: Divide the larger by the smaller; take the remainder.</li><li>Step 2: Replace (a,b) with (b, remainder). Repeat until remainder = 0.</li><li>Example: GCD(48, 18) → 48=2×18+12 → GCD(18,12) → 18=1×12+6 → GCD(12,6) → 12=2×6+0 → <strong>GCD=6</strong></li><li>Shortcut: for two numbers, factor them if small and find common factors.</li><li>Example: GCD(72, 60) → 72=8×9, 60=4×15 → common: 4×3=12 → <strong>GCD=12</strong></li></ul>",
+            problems: [
+              { q: "GCD(48, 18) = ___", a: 6 },
+              { q: "GCD(72, 60) = ___", a: 12 },
+              { q: "GCD(100, 75) = ___", a: 25 },
+              { q: "GCD(56, 42) = ___", a: 14 },
+              { q: "GCD(90, 36) = ___", a: 18 },
+              { q: "GCD(84, 35) = ___", a: 7 },
+              { q: "GCD(120, 80) = ___", a: 40 },
+              { q: "GCD(45, 30) = ___", a: 15 },
+              { q: "GCD(66, 44) = ___", a: 22 },
+              { q: "GCD(108, 72) = ___", a: 36 },
+              { q: "GCD(52, 39) = ___", a: 13 },
+              { q: "GCD(96, 64) = ___", a: 32 }
+            ]
+          },
+          {
+            id: "5.1.3",
+            name: "LCM (Least Common Multiple)",
+            trick: "<strong>Trick: LCM(a,b) = (a × b) ÷ GCD(a,b).</strong><ul><li>First find the GCD, then divide the product by it.</li><li>Example: LCM(12, 8) → GCD=4 → 12×8÷4 = 96÷4 = <strong>24</strong></li><li>Example: LCM(15, 25) → GCD=5 → 15×25÷5 = 375÷5 = <strong>75</strong></li><li>Alternative: LCM from prime factorizations — take highest power of each prime.</li><li>Example: LCM(12, 18) → 12=2²×3, 18=2×3² → LCM=2²×3²=4×9=<strong>36</strong></li></ul>",
+            problems: [
+              { q: "LCM(12, 8) = ___", a: 24 },
+              { q: "LCM(15, 25) = ___", a: 75 },
+              { q: "LCM(12, 18) = ___", a: 36 },
+              { q: "LCM(6, 10) = ___", a: 30 },
+              { q: "LCM(4, 6, 8) = ___", a: 24 },
+              { q: "LCM(9, 12) = ___", a: 36 },
+              { q: "LCM(7, 11) = ___", a: 77 },
+              { q: "LCM(14, 21) = ___", a: 42 },
+              { q: "LCM(10, 15, 20) = ___", a: 60 },
+              { q: "LCM(8, 12) = ___", a: 24 },
+              { q: "LCM(20, 30) = ___", a: 60 },
+              { q: "LCM(16, 24) = ___", a: 48 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "5.2",
+        name: "Special Number Properties",
+        categories: [
+          {
+            id: "5.2.1",
+            name: "Perfect Squares and Cubes",
+            trick: "<strong>Trick: Memorize perfect squares to 20² and perfect cubes to 10³.</strong><ul><li>Squares: 1,4,9,16,25,36,49,64,81,100,121,144,169,196,225,256,289,324,361,400.</li><li>Cubes: 1,8,27,64,125,216,343,512,729,1000.</li><li>A perfect square ends in 0,1,4,5,6,9 (never 2,3,7,8).</li><li>A perfect cube can end in any digit; notice cubing preserves the units digit (1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9, 0→0).</li><li>Example: Is 784 a perfect square? √784 = 28. 28²=784. <strong>Yes</strong>.</li></ul>",
+            problems: [
+              { q: "What is 13²?", a: 169 },
+              { q: "What is 17²?", a: 289 },
+              { q: "What is 7³?", a: 343 },
+              { q: "What is 9³?", a: 729 },
+              { q: "Is 225 a perfect square? (Yes/No)", a: "Yes" },
+              { q: "Is 196 a perfect square? (Yes/No)", a: "Yes" },
+              { q: "What is √441?", a: 21 },
+              { q: "What is the cube root of 512?", a: 8 },
+              { q: "Is 1024 a perfect square? (Yes/No)", a: "Yes" },
+              { q: "What is 14²?", a: 196 },
+              { q: "What is 6³?", a: 216 },
+              { q: "Is 343 a perfect cube? (Yes/No)", a: "Yes" }
+            ]
+          },
+          {
+            id: "5.2.2",
+            name: "Fibonacci Numbers and Properties",
+            trick: "<strong>Trick: Memorize the Fibonacci sequence and key identities.</strong><ul><li>Fibonacci: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, ...</li><li>Each term = sum of the two preceding terms.</li><li>Every 3rd Fibonacci number is even; every 4th is divisible by 3; every 5th is divisible by 5.</li><li>The sum of first N Fibonacci numbers = F(N+2) - 1.</li><li>Example: 1+1+2+3+5+8 = F(8)-1 = 21-1 = <strong>20</strong></li><li>F(n)² - F(n-1)×F(n+1) = (-1)^(n+1) (Cassini\'s identity).</li></ul>",
+            problems: [
+              { q: "What is the 8th Fibonacci number?", a: 21 },
+              { q: "What is the 10th Fibonacci number?", a: 55 },
+              { q: "What is the 12th Fibonacci number?", a: 144 },
+              { q: "1 + 1 + 2 + 3 + 5 + 8 = ___", a: 20 },
+              { q: "What is the 7th Fibonacci number?", a: 13 },
+              { q: "What is the sum of the first 8 Fibonacci numbers?", a: 54 },
+              { q: "Which Fibonacci number comes after 89?", a: 144 },
+              { q: "Is every 3rd Fibonacci number even? (Yes/No)", a: "Yes" },
+              { q: "What is the 15th Fibonacci number?", a: 610 },
+              { q: "What is the 6th Fibonacci number?", a: 8 },
+              { q: "What is F(9) in the Fibonacci sequence?", a: 34 },
+              { q: "What is F(11) in the Fibonacci sequence?", a: 89 }
+            ]
+          },
+          {
+            id: "5.2.3",
+            name: "Pythagorean Triples",
+            trick: "<strong>Trick: Memorize common triples and how to generate new ones.</strong><ul><li>Primitive triples: (3,4,5), (5,12,13), (8,15,17), (7,24,25), (20,21,29).</li><li>Multiples work too: (6,8,10), (9,12,15), (5,12,13)×2=(10,24,26).</li><li>Generator: for m > n > 0, a = m²-n², b = 2mn, c = m²+n². Example: m=2,n=1 → 3,4,5.</li><li>Quick check: a²+b² = c²? For (8,15,17): 64+225=289=17². <strong>Yes</strong>.</li><li>If you know two sides, the third is fixed. Example: legs 5 and 12 → hypotenuse = <strong>13</strong>.</li></ul>",
+            problems: [
+              { q: "A right triangle has legs 3 and 4. What is the hypotenuse?", a: 5 },
+              { q: "A right triangle has legs 5 and 12. What is the hypotenuse?", a: 13 },
+              { q: "A right triangle has legs 8 and 15. What is the hypotenuse?", a: 17 },
+              { q: "A right triangle has legs 7 and 24. What is the hypotenuse?", a: 25 },
+              { q: "A right triangle has legs 9 and 12. What is the hypotenuse?", a: 15 },
+              { q: "A right triangle has legs 6 and 8. What is the hypotenuse?", a: 10 },
+              { q: "A right triangle has hypotenuse 13 and one leg 5. What is the other leg?", a: 12 },
+              { q: "A right triangle has legs 20 and 21. What is the hypotenuse?", a: 29 },
+              { q: "A right triangle has hypotenuse 25 and one leg 7. What is the other leg?", a: 24 },
+              { q: "A right triangle has legs 10 and 24. What is the hypotenuse?", a: 26 },
+              { q: "A right triangle has legs 15 and 20. What is the hypotenuse?", a: 25 },
+              { q: "A right triangle has legs 9 and 40. What is the hypotenuse?", a: 41 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "6",
+    name: "Geometry",
+    subtopics: [
+      {
+        id: "6.1",
+        name: "Area and Perimeter",
+        categories: [
+          {
+            id: "6.1.1",
+            name: "Triangles (Area and Perimeter)",
+            trick: "<strong>Trick: Area of triangle = (1/2) × base × height. For right triangles, the legs are base and height.</strong><ul><li>Area = ½bh. Always identify the base and the corresponding height.</li><li>For equilateral triangle with side s: Area = (s²√3)/4 ≈ 0.433s².</li><li>Example: Triangle with base 14 and height 9 → Area = ½ × 14 × 9 = <strong>63</strong></li><li>Perimeter = sum of all three sides.</li><li>Heron\'s formula for scalene: if a,b,c are sides and s=(a+b+c)/2, Area=√(s(s-a)(s-b)(s-c)).</li></ul>",
+            problems: [
+              { q: "A triangle has base 14 and height 9. What is its area?", a: 63 },
+              { q: "A triangle has base 20 and height 15. What is its area?", a: 150 },
+              { q: "A right triangle has legs 6 and 8. What is its area?", a: 24 },
+              { q: "A triangle has base 12 and height 7. What is its area?", a: 42 },
+              { q: "An equilateral triangle has perimeter 36. What is its side length?", a: 12 },
+              { q: "A triangle has sides 5, 12, 13. What is its area?", a: 30 },
+              { q: "A triangle has base 30 and height 10. What is its area?", a: 150 },
+              { q: "A triangle has sides 3, 4, 5. What is its perimeter?", a: 12 },
+              { q: "A right triangle has legs 5 and 12. What is its area?", a: 30 },
+              { q: "A triangle has base 18 and height 10. What is its area?", a: 90 },
+              { q: "An isosceles triangle has two sides of length 10 and base 12. What is its perimeter?", a: 32 },
+              { q: "A triangle has base 24 and height 13. What is its area?", a: 156 }
+            ]
+          },
+          {
+            id: "6.1.2",
+            name: "Quadrilaterals",
+            trick: "<strong>Trick: Different formulas for different quads — know them all.</strong><ul><li>Rectangle: Area = l × w; Perimeter = 2(l+w).</li><li>Square: Area = s²; Perimeter = 4s.</li><li>Parallelogram: Area = base × height (NOT side).</li><li>Trapezoid: Area = ½ × (b₁ + b₂) × h.</li><li>Rhombus: Area = ½ × d₁ × d₂ (product of diagonals divided by 2).</li><li>Example: Trapezoid with bases 8 and 14, height 6 → Area = ½(8+14)(6) = ½(22)(6) = <strong>66</strong></li></ul>",
+            problems: [
+              { q: "A rectangle has length 13 and width 7. What is its area?", a: 91 },
+              { q: "A square has side 11. What is its area?", a: 121 },
+              { q: "A trapezoid has bases 8 and 14, height 6. What is its area?", a: 66 },
+              { q: "A parallelogram has base 15 and height 8. What is its area?", a: 120 },
+              { q: "A rectangle has perimeter 48. If its width is 10, what is its length?", a: 14 },
+              { q: "A rhombus has diagonals 10 and 24. What is its area?", a: 120 },
+              { q: "A trapezoid has bases 5 and 11, height 8. What is its area?", a: 64 },
+              { q: "A square has perimeter 52. What is its area?", a: 169 },
+              { q: "A parallelogram has base 20 and height 9. What is its area?", a: 180 },
+              { q: "A rectangle has length 25 and width 16. What is its area?", a: 400 },
+              { q: "A rhombus has diagonals 6 and 8. What is its area?", a: 24 },
+              { q: "A trapezoid has parallel sides 7 and 13 and height 10. What is its area?", a: 100 }
+            ]
+          },
+          {
+            id: "6.1.3",
+            name: "Circles",
+            trick: "<strong>Trick: Use π ≈ 22/7 or π ≈ 3.14159. Leave answers in terms of π for exactness.</strong><ul><li>Area = πr²; Circumference = 2πr = πd.</li><li>Example: Circle with radius 7 → Area = 49π; Circumference = 14π.</li><li>Example: Circle with diameter 10 → radius=5 → Area = 25π ≈ 78.54.</li><li>Arc length = (θ/360°) × 2πr for a sector with central angle θ.</li><li>Sector area = (θ/360°) × πr².</li><li>Annulus (ring) area = π(R²-r²) = π(R+r)(R-r).</li></ul>",
+            problems: [
+              { q: "A circle has radius 7. What is its area in terms of π?", a: "49π" },
+              { q: "A circle has radius 7. What is its circumference in terms of π?", a: "14π" },
+              { q: "A circle has diameter 10. What is its area in terms of π?", a: "25π" },
+              { q: "A circle has circumference 12π. What is its radius?", a: 6 },
+              { q: "A circle has area 36π. What is its radius?", a: 6 },
+              { q: "A circle has radius 3. What is its area in terms of π?", a: "9π" },
+              { q: "A circle has radius 10. What is its circumference in terms of π?", a: "20π" },
+              { q: "A semicircle has radius 6. What is its area in terms of π?", a: "18π" },
+              { q: "A circle has area 100π. What is its diameter?", a: 20 },
+              { q: "A circle has radius 5. What is its circumference using π ≈ 3.14?", a: "31.4" },
+              { q: "A quarter circle has radius 8. What is its area in terms of π?", a: "16π" },
+              { q: "Two concentric circles have radii 5 and 3. What is the area of the ring in terms of π?", a: "16π" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "6.2",
+        name: "Volume and Surface Area",
+        categories: [
+          {
+            id: "6.2.1",
+            name: "Rectangular Prisms",
+            trick: "<strong>Trick: Volume = l × w × h; Surface Area = 2(lw + lh + wh).</strong><ul><li>Volume: multiply all three dimensions.</li><li>Surface Area: there are 3 pairs of congruent faces.</li><li>Example: Box 4×5×6 → Volume = 120; SA = 2(20+24+30) = 2(74) = <strong>148</strong></li><li>Cube: V = s³; SA = 6s².</li><li>Example: Cube with side 4 → V = 64; SA = 6×16 = <strong>96</strong></li><li>Diagonal of box: d = √(l²+w²+h²) by 3D Pythagorean theorem.</li></ul>",
+            problems: [
+              { q: "A box is 4×5×6. What is its volume?", a: 120 },
+              { q: "A box is 4×5×6. What is its surface area?", a: 148 },
+              { q: "A cube has side 4. What is its volume?", a: 64 },
+              { q: "A cube has side 4. What is its surface area?", a: 96 },
+              { q: "A box is 3×7×10. What is its volume?", a: 210 },
+              { q: "A box is 2×4×8. What is its surface area?", a: 112 },
+              { q: "A cube has volume 27. What is its side length?", a: 3 },
+              { q: "A box is 5×5×5. What is its surface area?", a: 150 },
+              { q: "A box is 6×8×10. What is its volume?", a: 480 },
+              { q: "A box has dimensions 3×4×5. What is its surface area?", a: 94 },
+              { q: "A cube has surface area 54. What is its side length?", a: 3 },
+              { q: "A box is 2×3×12. What is its volume?", a: 72 }
+            ]
+          },
+          {
+            id: "6.2.2",
+            name: "Cylinders",
+            trick: "<strong>Trick: Volume = πr²h; Lateral Surface Area = 2πrh; Total SA = 2πrh + 2πr².</strong><ul><li>Volume: find the base area (circle = πr²) then multiply by height.</li><li>Lateral SA: think of unrolling the cylinder → a rectangle with width 2πr and height h.</li><li>Total SA: add two circular bases to lateral SA.</li><li>Example: Cylinder r=3, h=10 → V = π(9)(10) = <strong>90π</strong>; LSA = 2π(3)(10) = <strong>60π</strong>; Total SA = 60π+18π = <strong>78π</strong>.</li></ul>",
+            problems: [
+              { q: "A cylinder has radius 3 and height 10. What is its volume in terms of π?", a: "90π" },
+              { q: "A cylinder has radius 3 and height 10. What is its lateral surface area in terms of π?", a: "60π" },
+              { q: "A cylinder has radius 5 and height 4. What is its volume in terms of π?", a: "100π" },
+              { q: "A cylinder has radius 2 and height 7. What is its total surface area in terms of π?", a: "36π" },
+              { q: "A cylinder has radius 6 and height 5. What is its volume in terms of π?", a: "180π" },
+              { q: "A cylinder has radius 4 and height 4. What is its total surface area in terms of π?", a: "64π" },
+              { q: "A cylinder has diameter 10 and height 6. What is its volume in terms of π?", a: "150π" },
+              { q: "A cylinder has radius 1 and height 10. What is its volume in terms of π?", a: "10π" },
+              { q: "A cylinder has radius 3 and height 3. What is its total surface area in terms of π?", a: "18π" },
+              { q: "A cylinder has volume 64π and height 4. What is its radius?", a: 4 },
+              { q: "A cylinder has radius 7 and height 2. What is its volume in terms of π?", a: "98π" },
+              { q: "A cylinder has radius 5 and height 5. What is its lateral surface area in terms of π?", a: "50π" }
+            ]
+          },
+          {
+            id: "6.2.3",
+            name: "Cones and Spheres",
+            trick: "<strong>Trick: Cone Volume = (1/3)πr²h; Sphere Volume = (4/3)πr³; Sphere SA = 4πr².</strong><ul><li>Cone volume is 1/3 of the cylinder with same base and height.</li><li>Slant height of cone: l = √(r²+h²) (Pythagorean theorem).</li><li>Cone lateral SA = πrl where l is slant height.</li><li>Example: Cone r=3, h=4 → l=5 → V = (1/3)π(9)(4) = <strong>12π</strong>; LSA = π(3)(5) = <strong>15π</strong>.</li><li>Example: Sphere r=3 → V = (4/3)π(27) = <strong>36π</strong>; SA = 4π(9) = <strong>36π</strong>.</li></ul>",
+            problems: [
+              { q: "A cone has radius 3 and height 4. What is its volume in terms of π?", a: "12π" },
+              { q: "A sphere has radius 3. What is its volume in terms of π?", a: "36π" },
+              { q: "A sphere has radius 3. What is its surface area in terms of π?", a: "36π" },
+              { q: "A cone has radius 6 and height 8. What is its volume in terms of π?", a: "96π" },
+              { q: "A sphere has radius 6. What is its surface area in terms of π?", a: "144π" },
+              { q: "A cone has radius 5 and height 12. What is its slant height?", a: 13 },
+              { q: "A sphere has diameter 6. What is its volume in terms of π?", a: "36π" },
+              { q: "A cone has radius 3 and height 4. What is its lateral surface area in terms of π?", a: "15π" },
+              { q: "A sphere has radius 1. What is its volume in terms of π?", a: "4/3 π" },
+              { q: "A cone has radius 9 and height 12. What is its volume in terms of π?", a: "324π" },
+              { q: "A sphere has surface area 64π. What is its radius?", a: 4 },
+              { q: "A hemisphere has radius 6. What is its volume in terms of π?", a: "144π" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "7",
+    name: "Algebra",
+    subtopics: [
+      {
+        id: "7.1",
+        name: "Linear Equations and Expressions",
+        categories: [
+          {
+            id: "7.1.1",
+            name: "Evaluating Expressions",
+            trick: "<strong>Trick: Substitute the given value carefully, following order of operations (PEMDAS).</strong><ul><li>Order: Parentheses → Exponents → Multiplication/Division → Addition/Subtraction.</li><li>Always substitute with parentheses to avoid sign errors: replace x with (value).</li><li>Example: If x=3, evaluate 4x² - 2x + 5 → 4(9) - 6 + 5 = 36 - 6 + 5 = <strong>35</strong></li><li>Example: If a=2, b=3, evaluate a²+b² → 4+9 = <strong>13</strong></li><li>Example: If x=4, evaluate (x+2)(x-2) → 6×2 = <strong>12</strong> (or 16-4=12).</li></ul>",
+            problems: [
+              { q: "If x = 3, what is 4x² - 2x + 5?", a: 35 },
+              { q: "If a = 2 and b = 3, what is a² + b²?", a: 13 },
+              { q: "If x = 4, what is (x+2)(x-2)?", a: 12 },
+              { q: "If x = 5, what is 3x - 7?", a: 8 },
+              { q: "If x = 2 and y = 4, what is 3x + 2y?", a: 14 },
+              { q: "If x = -2, what is x³?", a: -8 },
+              { q: "If a = 3 and b = 4, what is 2a² - b?", a: 14 },
+              { q: "If x = 10, what is x² - 5x + 6?", a: 56 },
+              { q: "If t = 3, what is 2t² + t - 1?", a: 20 },
+              { q: "If x = 0, what is x³ + x² + x + 1?", a: 1 },
+              { q: "If x = 6, what is (x/2)² + 1?", a: 10 },
+              { q: "If a = 5 and b = -2, what is a + b²?", a: 9 }
+            ]
+          },
+          {
+            id: "7.1.2",
+            name: "Solving Linear Equations",
+            trick: "<strong>Trick: Isolate the variable using inverse operations. One step at a time.</strong><ul><li>If adding: subtract both sides. If multiplying: divide both sides.</li><li>Example: 3x + 7 = 22 → 3x = 15 → x = <strong>5</strong></li><li>Example: 2(x-3) = 14 → x-3 = 7 → x = <strong>10</strong></li><li>Cross multiply for proportions: a/b = c/d → ad = bc.</li><li>Example: x/5 = 12/15 → 15x = 60 → x = <strong>4</strong></li></ul>",
+            problems: [
+              { q: "3x + 7 = 22. Solve for x.", a: 5 },
+              { q: "2(x - 3) = 14. Solve for x.", a: 10 },
+              { q: "5x - 3 = 2x + 9. Solve for x.", a: 4 },
+              { q: "4x = 36. Solve for x.", a: 9 },
+              { q: "x/5 = 12/15. Solve for x.", a: 4 },
+              { q: "7x - 4 = 3x + 16. Solve for x.", a: 5 },
+              { q: "2x + 3 = 15. Solve for x.", a: 6 },
+              { q: "3(2x + 1) = 21. Solve for x.", a: 3 },
+              { q: "(x + 4)/3 = 8. Solve for x.", a: 20 },
+              { q: "6x - 10 = 4x + 14. Solve for x.", a: 12 },
+              { q: "9 - 2x = 3. Solve for x.", a: 3 },
+              { q: "5(x - 2) = 3(x + 4). Solve for x.", a: 11 }
+            ]
+          },
+          {
+            id: "7.1.3",
+            name: "Systems of Equations",
+            trick: "<strong>Trick: Use substitution or elimination. Look for easy cancellations.</strong><ul><li>Elimination: add or subtract equations to eliminate one variable.</li><li>Substitution: solve one equation for one variable, substitute into the other.</li><li>Example: x+y=10, x-y=4 → add: 2x=14 → x=7, y=3.</li><li>Example: 2x+3y=12, x+y=5 → from 2nd: x=5-y → sub: 2(5-y)+3y=12 → y=2, x=3.</li><li>Always check your answer by substituting back.</li></ul>",
+            problems: [
+              { q: "x + y = 10 and x - y = 4. What is x?", a: 7 },
+              { q: "x + y = 10 and x - y = 4. What is y?", a: 3 },
+              { q: "2x + y = 7 and x + y = 5. What is x?", a: 2 },
+              { q: "3x + 2y = 16 and x + y = 6. What is y?", a: 2 },
+              { q: "x + 2y = 11 and x - y = 2. What is y?", a: 3 },
+              { q: "2x + 3y = 18 and x = y. What is x?", a: "18/5" },
+              { q: "4x - y = 10 and 2x + y = 8. What is x?", a: 3 },
+              { q: "5x + 2y = 24 and x + y = 7. What is x?", a: "10/3" },
+              { q: "3x - 2y = 4 and x + y = 7. What is x?", a: "18/5" },
+              { q: "x + y = 20 and 2x - y = 4. What is x?", a: 8 },
+              { q: "x - y = 1 and x + y = 9. What is x?", a: 5 },
+              { q: "3x + y = 13 and y = x + 1. What is x?", a: 3 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "7.2",
+        name: "Sequences and Series",
+        categories: [
+          {
+            id: "7.2.1",
+            name: "Arithmetic Sequences",
+            trick: "<strong>Trick: Nth term = a + (n-1)d, where a is the first term and d is the common difference.</strong><ul><li>Find d (common difference) by subtracting consecutive terms.</li><li>Nth term formula: aₙ = a₁ + (n-1)d.</li><li>Example: 3, 7, 11, 15, ... → d=4 → 10th term = 3+(9)(4) = 3+36 = <strong>39</strong></li><li>Example: Find the 20th term of 5, 8, 11, ... → d=3 → 5+19(3) = 5+57 = <strong>62</strong></li><li>To find which term equals a value: solve a₁+(n-1)d = value for n.</li></ul>",
+            problems: [
+              { q: "In the sequence 3, 7, 11, 15, ..., what is the 10th term?", a: 39 },
+              { q: "In the sequence 5, 8, 11, 14, ..., what is the 20th term?", a: 62 },
+              { q: "In the sequence 2, 5, 8, ..., what is the 15th term?", a: 44 },
+              { q: "What is the common difference of 4, 11, 18, 25, ...?", a: 7 },
+              { q: "In the sequence 100, 93, 86, ..., what is the 8th term?", a: 51 },
+              { q: "What is the 25th term of 1, 3, 5, 7, ...?", a: 49 },
+              { q: "In the sequence 6, 10, 14, ..., which term equals 50?", a: 12 },
+              { q: "What is the first term of an arithmetic sequence if the 5th term is 23 and d = 4?", a: 7 },
+              { q: "In the sequence 3, 3.5, 4, 4.5, ..., what is the 12th term?", a: "8.5" },
+              { q: "An arithmetic sequence has first term 10 and d = -3. What is the 7th term?", a: -8 },
+              { q: "In the sequence 2, 9, 16, ..., what is the 10th term?", a: 65 },
+              { q: "What term of 5, 9, 13, ... is equal to 101?", a: 25 }
+            ]
+          },
+          {
+            id: "7.2.2",
+            name: "Geometric Sequences",
+            trick: "<strong>Trick: Nth term = a × r^(n-1), where r is the common ratio.</strong><ul><li>Find r by dividing any term by the preceding term.</li><li>Example: 3, 6, 12, 24, ... → r=2 → 8th term = 3×2⁷ = 3×128 = <strong>384</strong></li><li>Example: 81, 27, 9, 3, ... → r=1/3 → 5th term = 81×(1/3)⁴ = 81/81 = <strong>1</strong></li><li>If you know the Nth and the (N+k)th terms: rᵏ = (Nth term)/(later term).</li></ul>",
+            problems: [
+              { q: "In the sequence 3, 6, 12, 24, ..., what is the 8th term?", a: 384 },
+              { q: "In the sequence 81, 27, 9, 3, ..., what is the 5th term?", a: 1 },
+              { q: "What is the common ratio of 5, 10, 20, 40, ...?", a: 2 },
+              { q: "In the sequence 2, 6, 18, 54, ..., what is the 6th term?", a: 486 },
+              { q: "In the sequence 1, -2, 4, -8, ..., what is the 7th term?", a: 64 },
+              { q: "A geometric sequence has first term 4 and common ratio 3. What is the 5th term?", a: 324 },
+              { q: "In the sequence 256, 128, 64, ..., what is the 7th term?", a: 4 },
+              { q: "A geometric sequence has first term 5 and 4th term 40. What is the common ratio?", a: 2 },
+              { q: "In the sequence 7, 7, 7, 7, ..., what is the 100th term?", a: 7 },
+              { q: "A geometric sequence starts 2, 2√2, 4, ... What is the 7th term?", a: 16 },
+              { q: "In the sequence 1000, 100, 10, ..., what is the 5th term?", a: "0.1" },
+              { q: "A geometric sequence has first term 3 and ratio 4. What is the 4th term?", a: 192 }
+            ]
+          },
+          {
+            id: "7.2.3",
+            name: "Sum Formulas",
+            trick: "<strong>Trick: Arithmetic sum = n(a₁+aₙ)/2. Geometric sum = a(1-rⁿ)/(1-r) for r≠1.</strong><ul><li>Arithmetic: average the first and last term, multiply by count. S = n(first+last)/2.</li><li>Geometric finite: S = a(rⁿ-1)/(r-1) for r>1, or a(1-rⁿ)/(1-r).</li><li>Geometric infinite (|r|&lt;1): S = a/(1-r).</li><li>Example: Sum of 5+10+20+40+80 (5 terms, r=2): S = 5(2⁵-1)/(2-1) = 5×31 = <strong>155</strong></li><li>Infinite: 1+1/2+1/4+... = 1/(1-1/2) = <strong>2</strong></li></ul>",
+            problems: [
+              { q: "Find the sum of 5 + 10 + 20 + 40 + 80.", a: 155 },
+              { q: "Find the infinite sum: 1 + 1/2 + 1/4 + 1/8 + ...", a: 2 },
+              { q: "Find the sum of the first 6 terms of 3 + 6 + 12 + 24 + ...", a: 189 },
+              { q: "Find the infinite sum: 3 + 1 + 1/3 + 1/9 + ...", a: "9/2" },
+              { q: "Find the sum of 2 + 4 + 6 + ... + 50.", a: 650 },
+              { q: "Find the sum of the first 5 terms of 1 + 3 + 9 + ...", a: 121 },
+              { q: "Find the infinite sum: 8 + 4 + 2 + 1 + ...", a: 16 },
+              { q: "What is the sum of the arithmetic series with first term 3, last term 57, and 10 terms?", a: 300 },
+              { q: "Find the sum of 1 + 2 + 4 + 8 + 16 + 32.", a: 63 },
+              { q: "Find the infinite sum: 10 + 5 + 2.5 + ...", a: 20 },
+              { q: "What is the sum of the first 10 terms of 2 + 6 + 18 + ...?", a: 59048 },
+              { q: "Find the sum of 4 + 8 + 12 + ... + 40.", a: 220 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "8",
+    name: "Powers, Roots, and Logarithms",
+    subtopics: [
+      {
+        id: "8.1",
+        name: "Exponents",
+        categories: [
+          {
+            id: "8.1.1",
+            name: "Powers of 2",
+            trick: "<strong>Trick: Memorize powers of 2 up to 2¹⁵ = 32768.</strong><ul><li>2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128, 2⁸=256, 2⁹=512, 2¹⁰=1024</li><li>2¹¹=2048, 2¹²=4096, 2¹³=8192, 2¹⁴=16384, 2¹⁵=32768</li><li>Each term is double the previous. To get 2ⁿ quickly, start from a known power and double.</li><li>Example: 2¹² = 2¹⁰ × 2² = 1024 × 4 = <strong>4096</strong></li><li>Note: 2¹⁰ ≈ 10³ = 1000 (useful for computer science and binary problems).</li></ul>",
+            problems: [
+              { q: "2⁸ = ___", a: 256 },
+              { q: "2¹⁰ = ___", a: 1024 },
+              { q: "2¹² = ___", a: 4096 },
+              { q: "2⁷ = ___", a: 128 },
+              { q: "2⁵ = ___", a: 32 },
+              { q: "2¹⁴ = ___", a: 16384 },
+              { q: "2⁹ = ___", a: 512 },
+              { q: "2¹¹ = ___", a: 2048 },
+              { q: "2¹³ = ___", a: 8192 },
+              { q: "2⁶ = ___", a: 64 },
+              { q: "What is 2⁸ × 2³?", a: 2048 },
+              { q: "What is 2¹⁰ ÷ 2⁴?", a: 64 }
+            ]
+          },
+          {
+            id: "8.1.2",
+            name: "Powers of 3 and Other Bases",
+            trick: "<strong>Trick: Memorize small powers of 3, 4, 5 and use properties to extend.</strong><ul><li>Powers of 3: 3¹=3, 3²=9, 3³=27, 3⁴=81, 3⁵=243, 3⁶=729, 3⁷=2187, 3⁸=6561</li><li>Powers of 5: 5¹=5, 5²=25, 5³=125, 5⁴=625, 5⁵=3125</li><li>Powers of 4: note 4ⁿ = (2²)ⁿ = 2²ⁿ. So 4³ = 2⁶ = 64.</li><li>Products of bases: 6ⁿ = 2ⁿ × 3ⁿ. Example: 6⁴ = 16 × 81 = <strong>1296</strong>.</li><li>Example: 3⁵ = 243; 3⁶ = 729.</li></ul>",
+            problems: [
+              { q: "3⁵ = ___", a: 243 },
+              { q: "3⁶ = ___", a: 729 },
+              { q: "4⁴ = ___", a: 256 },
+              { q: "5⁴ = ___", a: 625 },
+              { q: "6³ = ___", a: 216 },
+              { q: "7³ = ___", a: 343 },
+              { q: "3⁴ = ___", a: 81 },
+              { q: "9³ = ___", a: 729 },
+              { q: "5³ = ___", a: 125 },
+              { q: "What is 3⁷?", a: 2187 },
+              { q: "What is 4⁵?", a: 1024 },
+              { q: "What is 6⁴?", a: 1296 }
+            ]
+          },
+          {
+            id: "8.1.3",
+            name: "Negative and Fractional Exponents",
+            trick: "<strong>Trick: Negative exponent = reciprocal. Fractional exponent = root.</strong><ul><li>a⁻ⁿ = 1/aⁿ. Example: 2⁻³ = 1/8.</li><li>a^(1/n) = the nth root of a. Example: 27^(1/3) = ∛27 = 3.</li><li>a^(m/n) = (nth root of a)^m = nth root of aᵐ. Example: 8^(2/3) = (∛8)² = 2² = <strong>4</strong>.</li><li>Example: 16^(3/4) = (⁴√16)³ = 2³ = <strong>8</strong>.</li><li>Negative fractional: 9^(-1/2) = 1/√9 = <strong>1/3</strong>.</li></ul>",
+            problems: [
+              { q: "2⁻³ = ___", a: "1/8" },
+              { q: "27^(1/3) = ___", a: 3 },
+              { q: "8^(2/3) = ___", a: 4 },
+              { q: "16^(3/4) = ___", a: 8 },
+              { q: "9^(-1/2) = ___", a: "1/3" },
+              { q: "4^(5/2) = ___", a: 32 },
+              { q: "32^(3/5) = ___", a: 8 },
+              { q: "125^(2/3) = ___", a: 25 },
+              { q: "10⁻² = ___", a: 0.01 },
+              { q: "64^(1/6) = ___", a: 2 },
+              { q: "81^(3/4) = ___", a: 27 },
+              { q: "100^(-1/2) = ___", a: 0.1 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "8.2",
+        name: "Roots",
+        categories: [
+          {
+            id: "8.2.1",
+            name: "Perfect Square Roots",
+            trick: "<strong>Trick: Memorize squares 1²–25² and use estimation + refinement for others.</strong><ul><li>Know: √1=1, √4=2, √9=3, √16=4, √25=5, √36=6, √49=7, √64=8, √81=9, √100=10</li><li>√121=11, √144=12, √169=13, √196=14, √225=15, √256=16, √289=17, √324=18, √361=19, √400=20</li><li>For non-perfect squares: bracket between two known squares, estimate.</li><li>Example: √529 → 23²=529 → <strong>23</strong>. To verify: 23×23=529.</li></ul>",
+            problems: [
+              { q: "√169 = ___", a: 13 },
+              { q: "√289 = ___", a: 17 },
+              { q: "√441 = ___", a: 21 },
+              { q: "√529 = ___", a: 23 },
+              { q: "√625 = ___", a: 25 },
+              { q: "√784 = ___", a: 28 },
+              { q: "√961 = ___", a: 31 },
+              { q: "√1024 = ___", a: 32 },
+              { q: "√1225 = ___", a: 35 },
+              { q: "√1444 = ___", a: 38 },
+              { q: "√1764 = ___", a: 42 },
+              { q: "√2025 = ___", a: 45 }
+            ]
+          },
+          {
+            id: "8.2.2",
+            name: "Cube Roots of Perfect Cubes",
+            trick: "<strong>Trick: The units digit of a perfect cube uniquely determines the units digit of its cube root.</strong><ul><li>0³→0, 1³→1, 2³→8, 3³→7, 4³→4, 5³→5, 6³→6, 7³→3, 8³→2, 9³→9.</li><li>For 2- or 3-digit cube roots: estimate by knowing 10³=1000, 20³=8000, etc.</li><li>Example: ∛17576 → ends in 6 → cube root ends in 6; 26³=17576 → <strong>26</strong>.</li><li>Memorize: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000, 1331, 1728, 2197, 2744, 3375, 4096, 4913, 5832, 6859, 8000, 9261, 10648.</li></ul>",
+            problems: [
+              { q: "∛8 = ___", a: 2 },
+              { q: "∛27 = ___", a: 3 },
+              { q: "∛125 = ___", a: 5 },
+              { q: "∛512 = ___", a: 8 },
+              { q: "∛1000 = ___", a: 10 },
+              { q: "∛1728 = ___", a: 12 },
+              { q: "∛3375 = ___", a: 15 },
+              { q: "∛4096 = ___", a: 16 },
+              { q: "∛6859 = ___", a: 19 },
+              { q: "∛8000 = ___", a: 20 },
+              { q: "∛2197 = ___", a: 13 },
+              { q: "∛10648 = ___", a: 22 }
+            ]
+          },
+          {
+            id: "8.2.3",
+            name: "Simplifying Radicals",
+            trick: "<strong>Trick: Factor out perfect squares (or cubes) from under the radical.</strong><ul><li>√(a×b) = √a × √b. Pull out any perfect square factors.</li><li>Example: √72 = √(36×2) = 6√2.</li><li>Example: √180 = √(36×5) = 6√5.</li><li>Example: √108 = √(36×3) = 6√3.</li><li>For cube roots: √[3]{24} = √[3]{8×3} = 2∛3.</li><li>To add radicals: they must have the same radicand. 3√2 + 5√2 = 8√2.</li></ul>",
+            problems: [
+              { q: "Simplify √72.", a: "6√2" },
+              { q: "Simplify √180.", a: "6√5" },
+              { q: "Simplify √50.", a: "5√2" },
+              { q: "Simplify √48.", a: "4√3" },
+              { q: "Simplify √200.", a: "10√2" },
+              { q: "Simplify √75.", a: "5√3" },
+              { q: "Simplify √98.", a: "7√2" },
+              { q: "Simplify √300.", a: "10√3" },
+              { q: "Simplify √108.", a: "6√3" },
+              { q: "Simplify √32.", a: "4√2" },
+              { q: "Simplify √45.", a: "3√5" },
+              { q: "Simplify √125.", a: "5√5" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "9",
+    name: "Probability and Combinatorics",
+    subtopics: [
+      {
+        id: "9.1",
+        name: "Counting",
+        categories: [
+          {
+            id: "9.1.1",
+            name: "Factorials",
+            trick: "<strong>Trick: n! = n × (n-1) × (n-2) × ... × 2 × 1. Know values up to 10!.</strong><ul><li>0!=1, 1!=1, 2!=2, 3!=6, 4!=24, 5!=120, 6!=720, 7!=5040, 8!=40320, 9!=362880, 10!=3628800.</li><li>Cancel before computing: 8!/6! = 8×7 = <strong>56</strong>.</li><li>Example: 10!/8! = 10×9 = <strong>90</strong>.</li><li>n!/n = (n-1)!; n! = n × (n-1)!</li><li>Example: What is 7!/5!? → 7×6 = <strong>42</strong>.</li></ul>",
+            problems: [
+              { q: "5! = ___", a: 120 },
+              { q: "7! = ___", a: 5040 },
+              { q: "8!/6! = ___", a: 56 },
+              { q: "10!/8! = ___", a: 90 },
+              { q: "6! = ___", a: 720 },
+              { q: "9!/7! = ___", a: 72 },
+              { q: "What is 4! + 3!?", a: 30 },
+              { q: "What is 5! ÷ 4!?", a: 5 },
+              { q: "What is 6! / (3! × 3!)?", a: 20 },
+              { q: "What is 10! / 7!?", a: 720 },
+              { q: "What is 8! / (4! × 4!)?", a: 70 },
+              { q: "What is 4! × 3! / 2!?", a: 72 }
+            ]
+          },
+          {
+            id: "9.1.2",
+            name: "Permutations",
+            trick: "<strong>Trick: P(n,r) = n!/(n-r)! = n × (n-1) × ... × (n-r+1).</strong><ul><li>A permutation is an ordered arrangement. Order matters.</li><li>P(n,r): the number of ways to choose and arrange r items from n distinct items.</li><li>Example: P(5,3) = 5×4×3 = <strong>60</strong></li><li>Example: How many 3-digit PINs from digits 1-7 with no repeats? P(7,3) = 7×6×5 = <strong>210</strong>.</li><li>P(n,n) = n! (all items arranged).</li></ul>",
+            problems: [
+              { q: "P(5, 3) = ___", a: 60 },
+              { q: "P(7, 2) = ___", a: 42 },
+              { q: "P(6, 4) = ___", a: 360 },
+              { q: "P(8, 3) = ___", a: 336 },
+              { q: "How many ways can 4 people be arranged in a row?", a: 24 },
+              { q: "P(10, 2) = ___", a: 90 },
+              { q: "How many 3-digit numbers can be formed from 1,2,3,4,5 with no repeats?", a: 60 },
+              { q: "P(9, 3) = ___", a: 504 },
+              { q: "How many ways can first, second, and third place be awarded among 8 runners?", a: 336 },
+              { q: "P(6, 6) = ___", a: 720 },
+              { q: "P(4, 2) = ___", a: 12 },
+              { q: "How many ways can 5 books be arranged on a shelf?", a: 120 }
+            ]
+          },
+          {
+            id: "9.1.3",
+            name: "Combinations",
+            trick: "<strong>Trick: C(n,r) = n! / (r!(n-r)!) = P(n,r) / r!. Order does NOT matter.</strong><ul><li>Use C when the selection is unordered (e.g., choosing a committee, a hand of cards).</li><li>C(n,r) = C(n, n-r). Use whichever is easier to compute.</li><li>Example: C(6,2) = 6×5/2 = 15. C(10,3) = 10×9×8/(3×2×1) = 120.</li><li>Pascal\'s Triangle: C(n,r) is the (r+1)th element of row n.</li><li>Tip: C(n,2) = n(n-1)/2 is especially common — same as the triangular number formula.</li></ul>",
+            problems: [
+              { q: "C(6, 2) = ___", a: 15 },
+              { q: "C(10, 3) = ___", a: 120 },
+              { q: "C(8, 4) = ___", a: 70 },
+              { q: "C(5, 2) = ___", a: 10 },
+              { q: "How many ways can a committee of 3 be chosen from 7 people?", a: 35 },
+              { q: "C(9, 2) = ___", a: 36 },
+              { q: "How many ways can 4 cards be chosen from a deck of 10?", a: 210 },
+              { q: "C(7, 3) = ___", a: 35 },
+              { q: "C(12, 2) = ___", a: 66 },
+              { q: "How many ways can 5 students be selected from a class of 12?", a: 792 },
+              { q: "C(6, 4) = ___", a: 15 },
+              { q: "C(10, 5) = ___", a: 252 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "9.2",
+        name: "Probability",
+        categories: [
+          {
+            id: "9.2.1",
+            name: "Basic Probability",
+            trick: "<strong>Trick: P(event) = (favorable outcomes) / (total outcomes). Always between 0 and 1.</strong><ul><li>List or count favorable and total outcomes carefully.</li><li>P(not A) = 1 - P(A) (complement rule).</li><li>Example: Rolling a die, P(even) = 3/6 = <strong>1/2</strong>.</li><li>Example: Drawing a heart from a standard deck: P = 13/52 = <strong>1/4</strong>.</li><li>Express as fraction, decimal, or percent as directed.</li></ul>",
+            problems: [
+              { q: "A fair die is rolled. What is the probability of rolling a 4?", a: "1/6" },
+              { q: "A fair die is rolled. What is the probability of rolling an even number?", a: "1/2" },
+              { q: "A card is drawn from a standard 52-card deck. What is P(heart)?", a: "1/4" },
+              { q: "A bag has 3 red and 7 blue marbles. What is P(red)?", a: "3/10" },
+              { q: "A fair coin is flipped. What is P(heads)?", a: "1/2" },
+              { q: "A die is rolled. What is P(number > 4)?", a: "1/3" },
+              { q: "A die is rolled. What is P(not 6)?", a: "5/6" },
+              { q: "A bag has 5 red, 3 blue, 2 green. What is P(green)?", a: "1/5" },
+              { q: "A deck of cards: what is P(face card)?", a: "3/13" },
+              { q: "A die is rolled. What is P(prime)?", a: "1/2" },
+              { q: "A bag has 4 red and 6 blue. P(not red) = ___", a: "3/5" },
+              { q: "One card from a 52-card deck: P(ace) = ___", a: "1/13" }
+            ]
+          },
+          {
+            id: "9.2.2",
+            name: "Compound Events",
+            trick: "<strong>Trick: AND (independent) = multiply. OR (mutually exclusive) = add.</strong><ul><li>P(A and B) = P(A) × P(B) if A and B are independent.</li><li>P(A or B) = P(A) + P(B) - P(A and B).</li><li>P(A or B) = P(A) + P(B) if mutually exclusive (can\'t happen at same time).</li><li>Example: Two coins: P(both heads) = 1/2 × 1/2 = <strong>1/4</strong>.</li><li>Example: Two dice: P(sum = 7) → count favorable pairs: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6 out of 36 = <strong>1/6</strong>.</li></ul>",
+            problems: [
+              { q: "Two fair coins are flipped. What is P(both heads)?", a: "1/4" },
+              { q: "Two dice are rolled. What is P(sum = 7)?", a: "1/6" },
+              { q: "Two dice are rolled. What is P(sum = 12)?", a: "1/36" },
+              { q: "A coin is flipped and a die is rolled. What is P(heads and 6)?", a: "1/12" },
+              { q: "Two dice: What is P(sum = 2)?", a: "1/36" },
+              { q: "Two dice: What is P(sum = 11)?", a: "1/18" },
+              { q: "One card drawn: P(red or ace) = ___", a: "7/13" },
+              { q: "Two dice: What is P(both show the same number)?", a: "1/6" },
+              { q: "P(A) = 1/3, P(B) = 1/4, A and B independent. P(A and B) = ___", a: "1/12" },
+              { q: "A bag has 3 red and 7 blue. Two draws with replacement. P(both red) = ___", a: "9/100" },
+              { q: "Two coins: P(at least one head) = ___", a: "3/4" },
+              { q: "P(A) = 0.4, P(not A) = ___", a: 0.6 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "10",
+    name: "Miscellaneous / Advanced",
+    subtopics: [
+      {
+        id: "10.1",
+        name: "Base Conversions",
+        categories: [
+          {
+            id: "10.1.1",
+            name: "Binary (Base 2)",
+            trick: "<strong>Trick: Each binary digit (bit) represents a power of 2. Convert by summing powers.</strong><ul><li>Binary to decimal: read bits right to left as 2⁰, 2¹, 2², ... Sum the powers where bit = 1.</li><li>Example: 1011₂ = 1(8)+0(4)+1(2)+1(1) = <strong>11</strong>.</li><li>Decimal to binary: repeatedly divide by 2 and read remainders from bottom up.</li><li>Example: 13 → 13÷2=6R1, 6÷2=3R0, 3÷2=1R1, 1÷2=0R1 → read up: <strong>1101₂</strong>.</li><li>Powers: 1,2,4,8,16,32,64,128,256,512,1024.</li></ul>",
+            problems: [
+              { q: "Convert 1011₂ to decimal.", a: 11 },
+              { q: "Convert 1101₂ to decimal.", a: 13 },
+              { q: "Convert 10110₂ to decimal.", a: 22 },
+              { q: "Convert 11111₂ to decimal.", a: 31 },
+              { q: "Convert 13 to binary.", a: "1101" },
+              { q: "Convert 25 to binary.", a: "11001" },
+              { q: "Convert 100000₂ to decimal.", a: 32 },
+              { q: "Convert 1010101₂ to decimal.", a: 85 },
+              { q: "Convert 47 to binary.", a: "101111" },
+              { q: "What is 1100₂ + 0011₂ in decimal?", a: 15 },
+              { q: "Convert 111111₂ to decimal.", a: 63 },
+              { q: "Convert 64 to binary.", a: "1000000" }
+            ]
+          },
+          {
+            id: "10.1.2",
+            name: "Other Bases",
+            trick: "<strong>Trick: For base b, each digit is multiplied by the appropriate power of b.</strong><ul><li>Base 8 (octal): digits 0-7. Powers of 8: 1, 8, 64, 512.</li><li>Example: 147₈ = 1(64)+4(8)+7(1) = 64+32+7 = <strong>103</strong>.</li><li>Base 16 (hex): digits 0-9 then A=10, B=11, C=12, D=13, E=14, F=15.</li><li>Example: 1F₁₆ = 1(16)+15(1) = <strong>31</strong>.</li><li>Base 3: digits 0,1,2. Example: 210₃ = 2(9)+1(3)+0(1) = 18+3 = <strong>21</strong>.</li><li>General: move left = multiply by base. Move right = divide by base.</li></ul>",
+            problems: [
+              { q: "Convert 147₈ to base 10.", a: 103 },
+              { q: "Convert 1F₁₆ to base 10.", a: 31 },
+              { q: "Convert 210₃ to base 10.", a: 21 },
+              { q: "Convert 34₅ to base 10.", a: 19 },
+              { q: "Convert 255 to base 16 (hexadecimal).", a: "FF" },
+              { q: "Convert 100₈ to base 10.", a: 64 },
+              { q: "Convert 101₃ to base 10.", a: 10 },
+              { q: "Convert 32 to base 5.", a: "112" },
+              { q: "What is 2A₁₆ in base 10?", a: 42 },
+              { q: "Convert 1000₂ to base 10.", a: 8 },
+              { q: "Convert 111₅ to base 10.", a: 31 },
+              { q: "What is FF₁₆ in base 10?", a: 255 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "10.2",
+        name: "Modular Arithmetic",
+        categories: [
+          {
+            id: "10.2.1",
+            name: "Basic Modular Arithmetic",
+            trick: "<strong>Trick: a mod m = remainder when a is divided by m. Reduce early and often.</strong><ul><li>Work with residues: replace each number with its remainder before multiplying or adding.</li><li>(a + b) mod m = ((a mod m) + (b mod m)) mod m.</li><li>(a × b) mod m = ((a mod m) × (b mod m)) mod m.</li><li>Example: 47 mod 5 = 2 (since 47 = 9×5 + 2).</li><li>Example: (23 × 17) mod 7 → 23 mod 7 = 2, 17 mod 7 = 3 → 2×3 = 6 → <strong>6</strong>.</li></ul>",
+            problems: [
+              { q: "47 mod 5 = ___", a: 2 },
+              { q: "(23 × 17) mod 7 = ___", a: 6 },
+              { q: "100 mod 7 = ___", a: 2 },
+              { q: "(15 + 28) mod 6 = ___", a: 1 },
+              { q: "2¹⁰ mod 7 = ___", a: 2 },
+              { q: "3⁴ mod 5 = ___", a: 1 },
+              { q: "99 mod 9 = ___", a: 0 },
+              { q: "(17 × 23) mod 10 = ___", a: 1 },
+              { q: "365 mod 7 = ___", a: 1 },
+              { q: "2⁸ mod 3 = ___", a: 1 },
+              { q: "50 mod 13 = ___", a: 11 },
+              { q: "(34 + 67) mod 11 = ___", a: 2 }
+            ]
+          },
+          {
+            id: "10.2.2",
+            name: "Applications (Remainders, Last Digits)",
+            trick: "<strong>Trick: Last digit of a power depends only on the units digit and the cycle length.</strong><ul><li>Units digit of powers of 2 cycle: 2,4,8,6 (period 4).</li><li>Units digit of powers of 3 cycle: 3,9,7,1 (period 4).</li><li>Units digit of powers of 7 cycle: 7,9,3,1 (period 4).</li><li>Units digit of powers of any number ending in 1: always 1.</li><li>Example: Units digit of 7⁵³ → 53 mod 4 = 1 → same as 7¹ → last digit <strong>7</strong>.</li><li>Example: Units digit of 3⁴⁰ → 40 mod 4 = 0 → same as 3⁴ → last digit <strong>1</strong>.</li></ul>",
+            problems: [
+              { q: "What is the units digit of 7⁵³?", a: 7 },
+              { q: "What is the units digit of 3⁴⁰?", a: 1 },
+              { q: "What is the units digit of 2¹⁰⁰?", a: 6 },
+              { q: "What is the units digit of 4⁵¹?", a: 4 },
+              { q: "What is the units digit of 9⁹⁹?", a: 9 },
+              { q: "What is the units digit of 8⁷³?", a: 2 },
+              { q: "What is the remainder when 10¹⁰ is divided by 7?", a: 2 },
+              { q: "What is the units digit of 6¹⁰⁰?", a: 6 },
+              { q: "What is the units digit of 3¹⁰⁰?", a: 1 },
+              { q: "What is the units digit of 7¹⁰⁰?", a: 1 },
+              { q: "What is the remainder when 2¹⁰ is divided by 3?", a: 1 },
+              { q: "What is the units digit of 11²⁰²⁵?", a: 1 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+];

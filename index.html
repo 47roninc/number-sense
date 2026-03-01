@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Sense UIL Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Home / Topic Browser -->
+    <div id="home-screen" class="screen active">
+      <header>
+        <h1>Number Sense UIL Practice</h1>
+        <p class="subtitle">Based on Heath Number Sense Tricks Manual</p>
+      </header>
+      <div id="topic-tree"></div>
+    </div>
+
+    <!-- Practice Screen -->
+    <div id="practice-screen" class="screen">
+      <header class="practice-header">
+        <button id="back-btn">&#8592; Back</button>
+        <div id="category-title"></div>
+        <div id="score-display">Score: <span id="score">0</span>/<span id="total">0</span></div>
+      </header>
+      <div id="timer-ring">
+        <svg id="timer-svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" class="timer-track"/>
+          <circle cx="60" cy="60" r="52" class="timer-fill" id="timer-arc"/>
+        </svg>
+        <div id="timer-num">20</div>
+      </div>
+      <div id="problem-card">
+        <div id="problem-text"></div>
+        <input type="text" id="answer-input" placeholder="Answer..." autocomplete="off" inputmode="decimal" />
+        <div class="btn-row">
+          <button id="submit-btn">Submit</button>
+          <button id="skip-btn">Skip / Show Trick</button>
+        </div>
+      </div>
+      <div id="feedback-card" class="hidden">
+        <div id="feedback-icon"></div>
+        <div id="feedback-msg"></div>
+        <div id="trick-box">
+          <h3>Trick</h3>
+          <div id="trick-text"></div>
+        </div>
+        <button id="next-btn">Next Problem &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
