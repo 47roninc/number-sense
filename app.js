@@ -6,35 +6,69 @@
   'use strict';
 
   // ── DOM refs ──
-  const homeScreen    = document.getElementById('home-screen');
-  const practiceScreen= document.getElementById('practice-screen');
-  const topicTree     = document.getElementById('topic-tree');
-  const categoryTitle = document.getElementById('category-title');
-  const scoreEl       = document.getElementById('score');
-  const totalEl       = document.getElementById('total');
-  const timerNum      = document.getElementById('timer-num');
-  const timerArc      = document.getElementById('timer-arc');
-  const timerRing     = document.getElementById('timer-ring');
-  const problemText   = document.getElementById('problem-text');
-  const answerInput   = document.getElementById('answer-input');
-  const submitBtn     = document.getElementById('submit-btn');
-  const skipBtn       = document.getElementById('skip-btn');
-  const feedbackCard  = document.getElementById('feedback-card');
-  const feedbackMsg   = document.getElementById('feedback-msg');
-  const trickText     = document.getElementById('trick-text');
-  const nextBtn       = document.getElementById('next-btn');
-  const backBtn       = document.getElementById('back-btn');
+  const tabBar         = document.getElementById('tab-bar');
+  const mixedScreen    = document.getElementById('mixed-screen');
+  const homeScreen     = document.getElementById('home-screen');
+  const practiceScreen = document.getElementById('practice-screen');
+  const topicTree      = document.getElementById('topic-tree');
+  const categoryTitle  = document.getElementById('category-title');
+  const scoreEl        = document.getElementById('score');
+  const totalEl        = document.getElementById('total');
+  const timerNum       = document.getElementById('timer-num');
+  const timerArc       = document.getElementById('timer-arc');
+  const timerRing      = document.getElementById('timer-ring');
+  const problemText    = document.getElementById('problem-text');
+  const answerInput    = document.getElementById('answer-input');
+  const submitBtn      = document.getElementById('submit-btn');
+  const skipBtn        = document.getElementById('skip-btn');
+  const feedbackCard   = document.getElementById('feedback-card');
+  const feedbackMsg    = document.getElementById('feedback-msg');
+  const trickText      = document.getElementById('trick-text');
+  const nextBtn        = document.getElementById('next-btn');
+  const backBtn        = document.getElementById('back-btn');
+  const startMixedBtn  = document.getElementById('start-mixed-btn');
+  const tabBtns        = document.querySelectorAll('.tab-btn');
 
   // ── State ──
-  let activeCategory = null;   // { id, name, trick, problems }
+  let activeCategory   = null;
   let shuffledProblems = [];
-  let problemIndex = 0;
-  let score = 0;
-  let total = 0;
-  let timerInterval = null;
-  let timeLeft = 20;
+  let problemIndex     = 0;
+  let score            = 0;
+  let total            = 0;
+  let timerInterval    = null;
+  let timeLeft         = 20;
+  let isMixedMode      = false;
+  let allProblems      = [];   // flat array of { prob, cat, topicName } for mixed mode
+  let activeTab        = 'mixed';
+
   const TIMER_DURATION = 20;
-  const CIRCUMFERENCE = 327; // matches CSS stroke-dasharray (≈ 2π × 52)
+  const CIRCUMFERENCE  = 327; // 2π × 52
+
+  // ── Build flat problem list for mixed mode ──
+  function buildAllProblems() {
+    allProblems = [];
+    TOPICS.forEach(topic => {
+      topic.subtopics.forEach(sub => {
+        sub.categories.forEach(cat => {
+          cat.problems.forEach(prob => {
+            allProblems.push({ prob, cat, topicName: topic.name, topicId: topic.id });
+          });
+        });
+      });
+    });
+  }
+
+  // ── Tab switching ──
+  function switchTab(tab) {
+    activeTab = tab;
+    tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+    mixedScreen.classList.toggle('active', tab === 'mixed');
+    homeScreen.classList.toggle('active', tab === 'topics');
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
 
   // ── Build topic tree ──
   function buildTree() {
@@ -112,8 +146,9 @@
     return a;
   }
 
-  // ── Start Practice ──
+  // ── Start Category Practice (Topic Browser) ──
   function startPractice(cat) {
+    isMixedMode = false;
     activeCategory = cat;
     shuffledProblems = shuffle(cat.problems);
     problemIndex = 0;
@@ -124,7 +159,23 @@
     scoreEl.textContent = '0';
     totalEl.textContent = '0';
 
+    tabBar.style.display = 'none';
     homeScreen.classList.remove('active');
+    practiceScreen.classList.add('active');
+
+    loadProblem();
+  }
+
+  // ── Start Mixed Practice ──
+  function startMixedPractice() {
+    isMixedMode = true;
+    score = 0;
+    total = 0;
+    scoreEl.textContent = '0';
+    totalEl.textContent = '0';
+
+    tabBar.style.display = 'none';
+    mixedScreen.classList.remove('active');
     practiceScreen.classList.add('active');
 
     loadProblem();
@@ -132,10 +183,17 @@
 
   // ── Load Problem ──
   function loadProblem() {
-    if (problemIndex >= shuffledProblems.length) {
-      // Wrap around (infinite practice)
-      shuffledProblems = shuffle(activeCategory.problems);
+    if (isMixedMode) {
+      const item = allProblems[Math.floor(Math.random() * allProblems.length)];
+      activeCategory = item.cat;
+      shuffledProblems = [item.prob];
       problemIndex = 0;
+      categoryTitle.textContent = `Unit ${item.topicId}: ${item.topicName}  ›  ${item.cat.id} – ${item.cat.name}`;
+    } else {
+      if (problemIndex >= shuffledProblems.length) {
+        shuffledProblems = shuffle(activeCategory.problems);
+        problemIndex = 0;
+      }
     }
 
     const prob = shuffledProblems[problemIndex];
@@ -179,19 +237,14 @@
     timerArc.style.strokeDashoffset = offset;
   }
 
-  function stopTimer() {
-    clearInterval(timerInterval);
-  }
+  function stopTimer() { clearInterval(timerInterval); }
 
   // ── Check Answer ──
   function checkAnswer() {
     stopTimer();
     const raw = answerInput.value.trim();
     const prob = shuffledProblems[problemIndex];
-
-    // Normalize answers: strip spaces, handle fractions
     const normalize = (v) => String(v).replace(/\s/g, '').toLowerCase();
-
     const isCorrect = normalize(raw) === normalize(prob.a);
     showFeedback(isCorrect ? 'correct' : 'wrong', prob.a);
   }
@@ -217,14 +270,26 @@
 
     document.getElementById('problem-card').style.display = 'none';
     feedbackCard.classList.remove('hidden');
-    feedbackCard.className = type; // correct / wrong / timeout
+    feedbackCard.className = type;
   }
 
   // ── Next Problem ──
   function nextProblem() {
-    problemIndex++;
+    if (!isMixedMode) problemIndex++;
     loadProblem();
   }
+
+  // ── Back button ──
+  backBtn.addEventListener('click', () => {
+    stopTimer();
+    practiceScreen.classList.remove('active');
+    tabBar.style.display = '';
+    if (isMixedMode) {
+      mixedScreen.classList.add('active');
+    } else {
+      homeScreen.classList.add('active');
+    }
+  });
 
   // ── Event Listeners ──
   submitBtn.addEventListener('click', checkAnswer);
@@ -236,12 +301,9 @@
     showFeedback('timeout', null);
   });
   nextBtn.addEventListener('click', nextProblem);
-  backBtn.addEventListener('click', () => {
-    stopTimer();
-    practiceScreen.classList.remove('active');
-    homeScreen.classList.add('active');
-  });
+  startMixedBtn.addEventListener('click', startMixedPractice);
 
   // ── Init ──
+  buildAllProblems();
   buildTree();
 })();

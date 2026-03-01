@@ -119,6 +119,7 @@ header h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px;
   transition: border-color .2s, background .2s, transform .15s;
   min-width: 180px;
   flex: 1;
+  color: var(--text);
 }
 .category-btn:hover {
   border-color: var(--accent);
@@ -279,6 +280,53 @@ header h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px;
 /* timer warning */
 .timer-warn .timer-fill { stroke: var(--yellow); }
 .timer-danger .timer-fill { stroke: var(--red); }
+
+/* ── Tab Bar ── */
+#tab-bar {
+  display: flex;
+  border-bottom: 2px solid var(--surface2);
+  margin: 24px 0 0;
+}
+.tab-btn {
+  flex: 1;
+  padding: 13px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Mixed Home ── */
+.mixed-start-area {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+.mixed-intro {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto 36px;
+  line-height: 1.6;
+}
+.start-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border: none;
+  padding: 18px 52px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+}
+.start-btn:hover { opacity: .88; transform: translateY(-2px); }
 
 /* ── Responsive ── */
 @media (max-width: 520px) {

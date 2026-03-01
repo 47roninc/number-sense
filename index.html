@@ -8,8 +8,26 @@
 </head>
 <body>
   <div id="app">
-    <!-- Home / Topic Browser -->
-    <div id="home-screen" class="screen active">
+    <!-- Tab Bar (hidden during practice) -->
+    <nav id="tab-bar">
+      <button class="tab-btn active" data-tab="mixed">Mixed Practice</button>
+      <button class="tab-btn" data-tab="topics">Topic Browser</button>
+    </nav>
+
+    <!-- Mixed Practice Home (Tab 1 / Main Tab) -->
+    <div id="mixed-screen" class="screen active">
+      <header>
+        <h1>Number Sense UIL Practice</h1>
+        <p class="subtitle">Based on Heath Number Sense Tricks Manual</p>
+      </header>
+      <div class="mixed-start-area">
+        <p class="mixed-intro">Randomly practice problems drawn from all units. The current unit will be shown at the top of each question.</p>
+        <button id="start-mixed-btn" class="start-btn">Start Mixed Practice</button>
+      </div>
+    </div>
+
+    <!-- Topic Browser (Tab 2) -->
+    <div id="home-screen" class="screen">
       <header>
         <h1>Number Sense UIL Practice</h1>
         <p class="subtitle">Based on Heath Number Sense Tricks Manual</p>
@@ -17,7 +35,7 @@
       <div id="topic-tree"></div>
     </div>
 
-    <!-- Practice Screen -->
+    <!-- Practice Screen (shared by both modes) -->
     <div id="practice-screen" class="screen">
       <header class="practice-header">
         <button id="back-btn">&#8592; Back</button>

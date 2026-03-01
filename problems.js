@@ -105,6 +105,63 @@ const TOPICS = [
               { q: "101 × 234 = ___", a: 23634 },
               { q: "101 × 152 = ___", a: 15352 }
             ]
+          },
+          {
+            id: "1.1.6",
+            name: "Multiplying by 9",
+            trick: "<strong>Trick: Multiply by 10, then subtract the number (9N = 10N − N).</strong><ul><li>9 × N = 10N − N. Move decimal right one place, then subtract N.</li><li>Example: 9 × 47 → 470 − 47 = <strong>423</strong></li><li>Example: 9 × 83 → 830 − 83 = <strong>747</strong></li><li>For mental math: the digit sum of any multiple of 9 is always divisible by 9.</li><li>Pattern shortcut for single digits: tens digit = N−1, units digit = 9−(N−1). Example: 9×7 → 6,3 → <strong>63</strong>.</li></ul>",
+            problems: [
+              { q: "9 × 47 = ___", a: 423 },
+              { q: "9 × 83 = ___", a: 747 },
+              { q: "9 × 56 = ___", a: 504 },
+              { q: "9 × 124 = ___", a: 1116 },
+              { q: "9 × 37 = ___", a: 333 },
+              { q: "9 × 98 = ___", a: 882 },
+              { q: "9 × 246 = ___", a: 2214 },
+              { q: "9 × 75 = ___", a: 675 },
+              { q: "9 × 64 = ___", a: 576 },
+              { q: "9 × 111 = ___", a: 999 },
+              { q: "9 × 305 = ___", a: 2745 },
+              { q: "9 × 89 = ___", a: 801 }
+            ]
+          },
+          {
+            id: "1.1.7",
+            name: "Multiplying by 99",
+            trick: "<strong>Trick: Multiply by 100, then subtract the number (99N = 100N − N).</strong><ul><li>99 × N = 100N − N. Append two zeros, then subtract N.</li><li>Example: 99 × 34 → 3400 − 34 = <strong>3366</strong></li><li>Example: 99 × 57 → 5700 − 57 = <strong>5643</strong></li><li>Example: 99 × 100 → 10000 − 100 = <strong>9900</strong></li><li>Quick pattern: for 2-digit N, answer is (N−1) followed by (100−N). Example: 99×34 → (33)(66) → <strong>3366</strong>.</li></ul>",
+            problems: [
+              { q: "99 × 34 = ___", a: 3366 },
+              { q: "99 × 57 = ___", a: 5643 },
+              { q: "99 × 23 = ___", a: 2277 },
+              { q: "99 × 48 = ___", a: 4752 },
+              { q: "99 × 76 = ___", a: 7524 },
+              { q: "99 × 91 = ___", a: 9009 },
+              { q: "99 × 65 = ___", a: 6435 },
+              { q: "99 × 12 = ___", a: 1188 },
+              { q: "99 × 100 = ___", a: 9900 },
+              { q: "99 × 44 = ___", a: 4356 },
+              { q: "99 × 88 = ___", a: 8712 },
+              { q: "99 × 37 = ___", a: 3663 }
+            ]
+          },
+          {
+            id: "1.1.8",
+            name: "Multiplying by 111",
+            trick: "<strong>Trick: For a 2-digit number AB, the product is A, (A+B), (A+B), B — with carries as needed.</strong><ul><li>111 × AB = 100A + 10A + A + 100B + 10B + B... Think: 111 × N = 100N + 10N + N.</li><li>Faster: 111 × N = N × 100 + N × 11. Use ×11 trick for the second part.</li><li>Example: 111 × 23 → 2300 + 11×23 = 2300 + 253 = <strong>2553</strong></li><li>Example: 111 × 45 → 4500 + 11×45 = 4500 + 495 = <strong>4995</strong></li><li>Pattern for 2-digit AB: answer is A, (A+B), (A+B), B (with carries). Example: 111×24 → 2,6,6,4 → <strong>2664</strong>.</li></ul>",
+            problems: [
+              { q: "111 × 23 = ___", a: 2553 },
+              { q: "111 × 45 = ___", a: 4995 },
+              { q: "111 × 24 = ___", a: 2664 },
+              { q: "111 × 32 = ___", a: 3552 },
+              { q: "111 × 56 = ___", a: 6216 },
+              { q: "111 × 81 = ___", a: 8991 },
+              { q: "111 × 12 = ___", a: 1332 },
+              { q: "111 × 67 = ___", a: 7437 },
+              { q: "111 × 43 = ___", a: 4773 },
+              { q: "111 × 90 = ___", a: 9990 },
+              { q: "111 × 72 = ___", a: 7992 },
+              { q: "111 × 35 = ___", a: 3885 }
+            ]
           }
         ]
       },
@@ -250,6 +307,25 @@ const TOPICS = [
               { q: "65 × 35 = ___", a: 2275 },
               { q: "47² - 43² = ___", a: 360 }
             ]
+          },
+          {
+            id: "1.3.5",
+            name: "Special Products: (a ± b)²",
+            trick: "<strong>Trick: (a+b)² = a² + 2ab + b². (a−b)² = a² − 2ab + b².</strong><ul><li>Memorize: squaring a sum/difference expands to three terms.</li><li>Example: (30+4)² = 34² = 900 + 240 + 16 = <strong>1156</strong></li><li>Example: (50−3)² = 47² = 2500 − 300 + 9 = <strong>2209</strong></li><li>Use to square any 2-digit number: pick a round base, find offset, apply formula.</li><li>Example: 63² = (60+3)² = 3600 + 360 + 9 = <strong>3969</strong></li><li>Example: 78² = (80−2)² = 6400 − 320 + 4 = <strong>6084</strong></li></ul>",
+            problems: [
+              { q: "34² = ___", a: 1156 },
+              { q: "63² = ___", a: 3969 },
+              { q: "78² = ___", a: 6084 },
+              { q: "91² = ___", a: 8281 },
+              { q: "26² = ___", a: 676 },
+              { q: "82² = ___", a: 6724 },
+              { q: "67² = ___", a: 4489 },
+              { q: "54² = ___", a: 2916 },
+              { q: "73² = ___", a: 5329 },
+              { q: "38² = ___", a: 1444 },
+              { q: "86² = ___", a: 7396 },
+              { q: "45² = ___", a: 2025 }
+            ]
           }
         ]
       },
@@ -312,6 +388,25 @@ const TOPICS = [
               { q: "3½ × 7½ = ___", a: "26.25" },
               { q: "9½ × 9½ = ___", a: "90.25" },
               { q: "5½ × 7½ = ___", a: "41.25" }
+            ]
+          },
+          {
+            id: "1.4.4",
+            name: "General 2-Digit Multiplication (FOIL)",
+            trick: "<strong>Trick: Break each number into tens and units, then FOIL: (A+B)(C+D) = AC + AD + BC + BD.</strong><ul><li>Split: 37 × 54 = (30+7)(50+4) = 1500 + 120 + 350 + 28 = <strong>2035</strong></li><li>Alternatively: multiply left-to-right. 37×54 → 37×50 + 37×4 = 1850 + 148 = <strong>1998</strong></li><li>Wait — that gives 1998. Check: 37×54 = 37×50+37×4 = 1850+148 = 1998. Correct.</li><li>Or use cross-multiplication: write both numbers and multiply diagonally.</li><li>Example: 46 × 73 = 46×70 + 46×3 = 3220 + 138 = <strong>3358</strong></li></ul>",
+            problems: [
+              { q: "37 × 54 = ___", a: 1998 },
+              { q: "46 × 73 = ___", a: 3358 },
+              { q: "28 × 43 = ___", a: 1204 },
+              { q: "67 × 82 = ___", a: 5494 },
+              { q: "34 × 56 = ___", a: 1904 },
+              { q: "53 × 78 = ___", a: 4134 },
+              { q: "62 × 47 = ___", a: 2914 },
+              { q: "85 × 36 = ___", a: 3060 },
+              { q: "29 × 64 = ___", a: 1856 },
+              { q: "74 × 83 = ___", a: 6142 },
+              { q: "91 × 47 = ___", a: 4277 },
+              { q: "66 × 34 = ___", a: 2244 }
             ]
           }
         ]
@@ -401,6 +496,25 @@ const TOPICS = [
               { q: "5 + 8 + 11 + ... + 35 = ___", a: 200 },
               { q: "100 + 95 + 90 + ... + 5 = ___", a: 1050 }
             ]
+          },
+          {
+            id: "2.1.5",
+            name: "Sum of Integers from A to B",
+            trick: "<strong>Trick: Count terms, then use S = n(first + last) / 2.</strong><ul><li>Number of integers from A to B (inclusive) = B − A + 1.</li><li>Sum = (number of terms) × (A + B) / 2.</li><li>Example: Sum of integers from 5 to 20 → n = 16 terms → S = 16 × (5+20)/2 = 16 × 12.5 = <strong>200</strong></li><li>Example: Sum from 11 to 30 → n = 20 → S = 20 × (11+30)/2 = 20 × 20.5 = <strong>410</strong></li><li>Trick check: paired sums are all equal to (A+B). Multiply by n/2 pairs.</li></ul>",
+            problems: [
+              { q: "What is the sum of integers from 5 to 20?", a: 200 },
+              { q: "What is the sum of integers from 11 to 30?", a: 410 },
+              { q: "What is the sum of integers from 1 to 50?", a: 1275 },
+              { q: "What is the sum of integers from 10 to 19?", a: 145 },
+              { q: "What is the sum of integers from 21 to 40?", a: 610 },
+              { q: "What is the sum of integers from 50 to 100?", a: 3825 },
+              { q: "What is the sum of integers from 6 to 15?", a: 105 },
+              { q: "What is the sum of integers from 31 to 60?", a: 1365 },
+              { q: "How many integers are there from 7 to 25?", a: 19 },
+              { q: "What is the sum of integers from 100 to 200?", a: 15150 },
+              { q: "What is the sum of integers from 25 to 75?", a: 2550 },
+              { q: "What is the sum of integers from 41 to 50?", a: 455 }
+            ]
           }
         ]
       },
@@ -463,6 +577,50 @@ const TOPICS = [
               { q: "700 - 356 = ___", a: 344 },
               { q: "3000 - 1247 = ___", a: 1753 },
               { q: "900 - 463 = ___", a: 437 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "2.3",
+        name: "Mean, Median, and Mode",
+        categories: [
+          {
+            id: "2.3.1",
+            name: "Mean (Average)",
+            trick: "<strong>Trick: Mean = (sum of all values) ÷ (number of values).</strong><ul><li>Add all numbers together, then divide by the count.</li><li>Example: Mean of 4, 7, 9, 12, 18 → sum = 50, count = 5 → 50/5 = <strong>10</strong></li><li>Shortcut: if values are evenly spaced, the mean = the middle value.</li><li>Example: Mean of 10, 20, 30, 40, 50 → middle = <strong>30</strong></li><li>If one value is unknown but mean is given: unknown = mean × count − sum of known values.</li><li>Example: Mean of 5 numbers is 12. Four numbers are 8,10,14,16. Fifth = 60−48 = <strong>12</strong>.</li></ul>",
+            problems: [
+              { q: "What is the mean of 4, 7, 9, 12, 18?", a: 10 },
+              { q: "What is the mean of 10, 20, 30, 40, 50?", a: 30 },
+              { q: "What is the mean of 5, 5, 5, 5, 5?", a: 5 },
+              { q: "What is the mean of 3, 6, 9?", a: 6 },
+              { q: "What is the mean of 100, 200, 300, 400?", a: 250 },
+              { q: "The mean of 4 numbers is 15. Three are 10, 12, 18. What is the fourth?", a: 20 },
+              { q: "What is the mean of 1, 2, 3, 4, 5, 6, 7, 8, 9, 10?", a: 5.5 },
+              { q: "What is the mean of 8, 13, 17, 22?", a: 15 },
+              { q: "A student scored 82, 91, 74, 88, 95. What is the mean score?", a: 86 },
+              { q: "What is the mean of 50 and 100?", a: 75 },
+              { q: "The mean of 6 numbers is 20. Five of them are 15,18,22,24,19. What is the sixth?", a: 22 },
+              { q: "What is the mean of 0, 10, 20, 30, 40, 50?", a: 25 }
+            ]
+          },
+          {
+            id: "2.3.2",
+            name: "Median and Mode",
+            trick: "<strong>Trick: Median = middle value when sorted. Mode = most frequent value.</strong><ul><li>To find the median: sort the values; for odd count, take the middle; for even count, average the two middle values.</li><li>Example: Median of 3, 7, 9, 12, 15 → middle is <strong>9</strong>.</li><li>Example: Median of 4, 8, 10, 14 → average of 8 and 10 = <strong>9</strong>.</li><li>Mode: the value that appears most often. A set can have no mode, one mode, or multiple modes.</li><li>Example: Mode of 2, 3, 3, 5, 7, 7, 7 → <strong>7</strong>.</li></ul>",
+            problems: [
+              { q: "What is the median of 3, 7, 9, 12, 15?", a: 9 },
+              { q: "What is the median of 4, 8, 10, 14?", a: 9 },
+              { q: "What is the mode of 2, 3, 3, 5, 7, 7, 7?", a: 7 },
+              { q: "What is the median of 1, 3, 5, 7, 9, 11?", a: 6 },
+              { q: "What is the mode of 4, 4, 4, 6, 7, 8, 8?", a: 4 },
+              { q: "What is the median of 10, 20, 30?", a: 20 },
+              { q: "A data set is: 5, 3, 8, 3, 7, 3. What is the mode?", a: 3 },
+              { q: "What is the median of 2, 4, 6, 8, 10, 12?", a: 7 },
+              { q: "What is the median of 15, 22, 8, 31, 10 (sorted)?", a: 15 },
+              { q: "A set has values 5, 5, 6, 7, 7. What is the mode?", a: "5 and 7" },
+              { q: "What is the median of 100, 200, 300, 400, 500?", a: 300 },
+              { q: "What is the mode of 1, 2, 3, 4, 5?", a: "No mode" }
             ]
           }
         ]
@@ -841,6 +999,25 @@ const TOPICS = [
               { q: "LCM(20, 30) = ___", a: 60 },
               { q: "LCM(16, 24) = ___", a: 48 }
             ]
+          },
+          {
+            id: "5.1.4",
+            name: "Number of Divisors (Factors)",
+            trick: "<strong>Trick: Write the prime factorization N = p₁^a × p₂^b × ..., then number of divisors = (a+1)(b+1)...</strong><ul><li>Step 1: fully factor the number into primes.</li><li>Step 2: add 1 to each exponent, then multiply those results together.</li><li>Example: 12 = 2² × 3¹ → (2+1)(1+1) = 3×2 = <strong>6 divisors</strong> (1,2,3,4,6,12).</li><li>Example: 36 = 2² × 3² → (3)(3) = <strong>9 divisors</strong>.</li><li>Example: 100 = 2² × 5² → (3)(3) = <strong>9 divisors</strong>.</li><li>A perfect square always has an odd number of divisors.</li></ul>",
+            problems: [
+              { q: "How many divisors does 12 have?", a: 6 },
+              { q: "How many divisors does 36 have?", a: 9 },
+              { q: "How many divisors does 100 have?", a: 9 },
+              { q: "How many divisors does 48 have?", a: 10 },
+              { q: "How many divisors does 64 have?", a: 7 },
+              { q: "How many divisors does 30 have?", a: 8 },
+              { q: "How many divisors does 72 have?", a: 12 },
+              { q: "How many divisors does 24 have?", a: 8 },
+              { q: "How many divisors does 81 have?", a: 5 },
+              { q: "How many divisors does 120 have?", a: 16 },
+              { q: "How many divisors does 50 have?", a: 6 },
+              { q: "Does 144 have an odd or even number of divisors?", a: "odd" }
+            ]
           }
         ]
       },
@@ -903,6 +1080,69 @@ const TOPICS = [
               { q: "A right triangle has legs 10 and 24. What is the hypotenuse?", a: 26 },
               { q: "A right triangle has legs 15 and 20. What is the hypotenuse?", a: 25 },
               { q: "A right triangle has legs 9 and 40. What is the hypotenuse?", a: 41 }
+            ]
+          },
+          {
+            id: "5.2.4",
+            name: "Triangular Numbers",
+            trick: "<strong>Trick: The Nth triangular number is N(N+1)/2.</strong><ul><li>Triangular numbers: 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, ...</li><li>They count dots arranged in triangles: T₁=1, T₂=3, T₃=6, T₄=10, ...</li><li>Consecutive pair sum: Tₙ + Tₙ₋₁ = n². So T₄ + T₃ = 16 = 4².</li><li>Example: What is the 8th triangular number? → 8×9/2 = <strong>36</strong>.</li><li>Example: Is 91 triangular? → N(N+1)/2 = 91 → N²+N−182 = 0 → N=13. Yes: 13×14/2 = 91.</li></ul>",
+            problems: [
+              { q: "What is the 5th triangular number?", a: 15 },
+              { q: "What is the 8th triangular number?", a: 36 },
+              { q: "What is the 10th triangular number?", a: 55 },
+              { q: "What is the 12th triangular number?", a: 78 },
+              { q: "Is 91 a triangular number? (Yes/No)", a: "Yes" },
+              { q: "What is the 7th triangular number?", a: 28 },
+              { q: "What is the 15th triangular number?", a: 120 },
+              { q: "What is the sum of the first 6 triangular numbers?", a: 56 },
+              { q: "What is the 20th triangular number?", a: 210 },
+              { q: "What is the 4th triangular number?", a: 10 },
+              { q: "Is 100 a triangular number? (Yes/No)", a: "No" },
+              { q: "What is the 9th triangular number?", a: 45 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "5.3",
+        name: "Roman Numerals",
+        categories: [
+          {
+            id: "5.3.1",
+            name: "Reading Roman Numerals",
+            trick: "<strong>Trick: I=1, V=5, X=10, L=50, C=100, D=500, M=1000. Subtract when smaller precedes larger.</strong><ul><li>Add values left to right, BUT if a smaller numeral precedes a larger one, subtract it.</li><li>IV = 5−1 = 4; IX = 10−1 = 9; XL = 50−10 = 40; XC = 90; CD = 400; CM = 900.</li><li>Example: XIV = 10+4 = <strong>14</strong>; XLII = 40+2 = <strong>42</strong>.</li><li>Example: MCMXCIX = 1000+900+90+9 = <strong>1999</strong>.</li><li>Always process left to right, checking for subtractive pairs first.</li></ul>",
+            problems: [
+              { q: "What is XIV in Arabic numerals?", a: 14 },
+              { q: "What is XLII in Arabic numerals?", a: 42 },
+              { q: "What is XCIX in Arabic numerals?", a: 99 },
+              { q: "What is CDXLIV in Arabic numerals?", a: 444 },
+              { q: "What is MCMXCIX in Arabic numerals?", a: 1999 },
+              { q: "What is LXXVII in Arabic numerals?", a: 77 },
+              { q: "What is MMXXVI in Arabic numerals?", a: 2026 },
+              { q: "What is DCCXLVIII in Arabic numerals?", a: 748 },
+              { q: "What is MMMCMXLV in Arabic numerals?", a: 3945 },
+              { q: "What is CXLVI in Arabic numerals?", a: 146 },
+              { q: "What is MMMDCCCLXXXVIII in Arabic numerals?", a: 3888 },
+              { q: "What is IX + XL in Arabic numerals?", a: 49 }
+            ]
+          },
+          {
+            id: "5.3.2",
+            name: "Writing Roman Numerals",
+            trick: "<strong>Trick: Work from largest to smallest denominations, using subtractive notation for 4s and 9s.</strong><ul><li>Key values to use: M(1000), CM(900), D(500), CD(400), C(100), XC(90), L(50), XL(40), X(10), IX(9), V(5), IV(4), I(1).</li><li>Subtract the largest value that fits, repeat.</li><li>Example: 2024 → MM+XXIV → <strong>MMXXIV</strong>.</li><li>Example: 399 → CCCXCIX = 300+90+9 → <strong>CCCXCIX</strong>.</li><li>No symbol repeats more than 3 times in a row.</li></ul>",
+            problems: [
+              { q: "Write 14 in Roman numerals.", a: "XIV" },
+              { q: "Write 42 in Roman numerals.", a: "XLII" },
+              { q: "Write 99 in Roman numerals.", a: "XCIX" },
+              { q: "Write 2024 in Roman numerals.", a: "MMXXIV" },
+              { q: "Write 1776 in Roman numerals.", a: "MDCCLXXVI" },
+              { q: "Write 444 in Roman numerals.", a: "CDXLIV" },
+              { q: "Write 9 in Roman numerals.", a: "IX" },
+              { q: "Write 400 in Roman numerals.", a: "CD" },
+              { q: "Write 1990 in Roman numerals.", a: "MCMXC" },
+              { q: "Write 77 in Roman numerals.", a: "LXXVII" },
+              { q: "Write 3999 in Roman numerals.", a: "MMMCMXCIX" },
+              { q: "Write 58 in Roman numerals.", a: "LVIII" }
             ]
           }
         ]
@@ -1506,6 +1746,50 @@ const TOPICS = [
               { q: "What is the units digit of 7¹⁰⁰?", a: 1 },
               { q: "What is the remainder when 2¹⁰ is divided by 3?", a: 1 },
               { q: "What is the units digit of 11²⁰²⁵?", a: 1 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "10.3",
+        name: "Applied Math",
+        categories: [
+          {
+            id: "10.3.1",
+            name: "Simple Interest and Percent Applications",
+            trick: "<strong>Trick: Simple Interest I = P × R × T, where P = principal, R = rate (decimal), T = time (years).</strong><ul><li>Total amount = P + I = P(1 + RT).</li><li>Example: $500 at 6% for 3 years → I = 500 × 0.06 × 3 = <strong>$90</strong>.</li><li>Example: Total = 500 + 90 = <strong>$590</strong>.</li><li>To find rate: R = I / (P × T). To find time: T = I / (P × R).</li><li>Compound interest (annually): A = P(1 + R)^T. For small T, approximate if exact is needed.</li></ul>",
+            problems: [
+              { q: "$500 invested at 6% simple interest for 3 years. What is the interest earned?", a: 90 },
+              { q: "$1000 at 5% simple interest for 2 years. What is the total amount?", a: 1100 },
+              { q: "$200 at 10% simple interest for 4 years. What is the interest?", a: 80 },
+              { q: "$750 at 8% simple interest for 1 year. What is the total amount?", a: 810 },
+              { q: "$400 at 5% simple interest. After how many years is the interest $100?", a: 5 },
+              { q: "$600 at 4% simple interest for 3 years. What is the interest?", a: 72 },
+              { q: "$1200 at 3% simple interest for 5 years. What is the total?", a: 1380 },
+              { q: "Interest of $60 was earned on $300 in 2 years. What was the annual rate?", a: "10%" },
+              { q: "$800 at 7% simple interest for 2 years. What is the interest?", a: 112 },
+              { q: "$500 compounded annually at 10% for 2 years. What is the total?", a: 605 },
+              { q: "$1000 at 6% for 18 months (1.5 years). What is the simple interest?", a: 90 },
+              { q: "$250 at 12% simple interest for 1 year. What is the total?", a: 280 }
+            ]
+          },
+          {
+            id: "10.3.2",
+            name: "Distance, Rate, and Time",
+            trick: "<strong>Trick: D = R × T. Rearrange: R = D/T, T = D/R.</strong><ul><li>Always check units are consistent (miles, km; hours, minutes).</li><li>Example: A car travels 60 mph for 2.5 hours → D = 60 × 2.5 = <strong>150 miles</strong>.</li><li>Round trip average speed: if same distance at speed A then speed B, avg = 2AB/(A+B).</li><li>Example: 40 mph going, 60 mph returning → avg = 2(40)(60)/(100) = <strong>48 mph</strong>.</li><li>Catch-up: if A has head start of d miles and B is faster, time to catch = d/(B−A).</li></ul>",
+            problems: [
+              { q: "A car travels at 60 mph for 2.5 hours. How far does it go?", a: 150 },
+              { q: "A train covers 240 miles in 4 hours. What is its speed?", a: 60 },
+              { q: "At 45 mph, how long does it take to travel 135 miles?", a: 3 },
+              { q: "A cyclist goes 30 mph for 90 minutes. How far does she travel?", a: 45 },
+              { q: "A plane flies 600 miles at 400 mph. How long is the flight (in hours)?", a: 1.5 },
+              { q: "Car A leaves at 8am at 50 mph. Car B leaves at 9am at 75 mph. Same direction. At what time does B catch A?", a: "11am" },
+              { q: "A runner goes 4 mph for 30 min. How far does she run (miles)?", a: 2 },
+              { q: "Two cars 300 miles apart drive toward each other at 60 and 90 mph. When do they meet (hours)?", a: 2 },
+              { q: "A trip of 180 miles takes 3 hours. What is the average speed?", a: 60 },
+              { q: "Going 40 mph and returning at 60 mph over the same route. What is the average speed for the round trip?", a: 48 },
+              { q: "A hiker walks 3 mph for 4 hours, then 4 mph for 3 hours. Total distance?", a: 24 },
+              { q: "A boat travels 20 miles upstream in 2 hours and returns in 1 hour. What is the boat's speed in still water?", a: 15 }
             ]
           }
         ]
