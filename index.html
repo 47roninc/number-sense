@@ -14,15 +14,21 @@
       <button class="tab-btn" data-tab="topics">Topic Browser</button>
     </nav>
 
-    <!-- Mixed Practice Home (Tab 1 / Main Tab) -->
+    <!-- Mixed Practice Home (Tab 1) -->
     <div id="mixed-screen" class="screen active">
       <header>
         <h1>Number Sense UIL Practice</h1>
         <p class="subtitle">Based on Heath Number Sense Tricks Manual</p>
       </header>
-      <div class="mixed-start-area">
-        <p class="mixed-intro">Randomly practice problems drawn from all units. The current unit will be shown at the top of each question.</p>
-        <button id="start-mixed-btn" class="start-btn">Start Mixed Practice</button>
+      <div class="mixed-controls">
+        <div class="mixed-top-row">
+          <button id="start-mixed-btn" class="start-btn">&#9654; Start Mixed Practice</button>
+          <div class="sel-btns">
+            <button id="select-all-btn" class="sel-btn">All</button>
+            <button id="select-none-btn" class="sel-btn">None</button>
+          </div>
+        </div>
+        <div id="topic-filters"></div>
       </div>
     </div>
 
@@ -35,7 +41,7 @@
       <div id="topic-tree"></div>
     </div>
 
-    <!-- Practice Screen (shared by both modes) -->
+    <!-- Practice Screen (shared) -->
     <div id="practice-screen" class="screen">
       <header class="practice-header">
         <button id="back-btn">&#8592; Back</button>
@@ -51,15 +57,16 @@
       </div>
       <div id="problem-card">
         <div id="problem-text"></div>
-        <input type="text" id="answer-input" placeholder="Answer..." autocomplete="off" inputmode="decimal" />
+        <input type="text" id="answer-input" placeholder="Answer…" autocomplete="off" inputmode="decimal" />
         <div class="btn-row">
           <button id="submit-btn">Submit</button>
-          <button id="skip-btn">Skip / Show Trick</button>
+          <button id="skip-btn">Skip</button>
         </div>
       </div>
       <div id="feedback-card" class="hidden">
         <div id="feedback-icon"></div>
         <div id="feedback-msg"></div>
+        <div id="feedback-question"></div>
         <div id="trick-box">
           <h3>Trick</h3>
           <div id="trick-text"></div>
